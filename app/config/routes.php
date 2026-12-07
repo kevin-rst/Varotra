@@ -20,7 +20,7 @@ use flight\net\Router;
 $router->group('', function(Router $router) use ($app) {
 
 	$router->get('/', function() use ($app) {
-		$app->redirect('/login');
+		$app->redirect('/visiteur');
 	});
 
 	$router->get('/register', [ RegisterController::class, 'showRegister' ]);
@@ -36,38 +36,6 @@ $router->group('', function(Router $router) use ($app) {
 	$router->get('/resetMdp', [ LoginController::class, 'showMdpForm' ]);
 
 	$router->get('/logout', [ LoginController::class, 'logout' ]);
-
-	$router->group('/utilisateur', function(Router $router) use ($app) {
-
-		$router->get('', [HomeController::class, 'utilisateur']);
-	});
-	
-	$router->get('/', function () use ($app) {
-		$app->render('visiteur/index');
-	});
-
-	$router->group('/admin', function(Router $router) use ($app) {
-
-		$router->get('', [HomeController::class, 'admin']);
-
-	});
-	// test autorisation
-	$router->get('/login/@role', function ($role) use ($app) {
-		init_session();
-
-		$_SESSION['user'] = [
-			'role' => $role
-		];
-
-		echo "Logged in as $role";
-	});
-
-	$router->get('/logout', function () use ($app) {
-		init_session();
-		session_destroy();
-
-		$app->redirect('/');
-	});
 
 	$router->group('/admin', function(Router $router) use ($app) {
 		$router->get('', function () use ($app) {
@@ -91,6 +59,6 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('', function () use ($app) {
 			$app->render('visiteur/index');
 		});
-	}, [AuthMiddleware::class, new RoleMiddleware($app, ['visiteur'])]);
+	});
 
 }, [ SecurityHeadersMiddleware::class ]);

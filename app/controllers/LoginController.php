@@ -56,6 +56,8 @@ class LoginController {
             } else if ($user['role_id'] == $rolemodel->getRoleByLibelle('gestionnaire')['id']) {
                 $url = '/gestionnaire';
                 $_SESSION['user']['role'] = 'gestionnaire';
+            } else {
+                $url = '/visiteur';
             }
 
             $this->app->redirect($url);
