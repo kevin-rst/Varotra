@@ -1,4 +1,4 @@
-INSERT INTO role (libelle) VALUES ("admin"), ("gestionnaire"), ("utilisateur"), ("visiteur");
+INSERT INTO role (libelle) VALUES ("admin"), ("gestionnaire"), ("utilisateur");
 
 -- mdp: okokOKOK1!
 INSERT INTO user (

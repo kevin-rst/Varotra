@@ -50,10 +50,14 @@ class LoginController {
             if ($user['role_id'] == $role) {
                 $url = '/utilisateur';
                 $_SESSION['user']['role'] = 'utilisateur';
-            } else {
+            } else if ($user['role_id'] == $rolemodel->getRoleByLibelle('admin')['id']) {
                 $url = '/admin';
                 $_SESSION['user']['role'] = 'admin';
+            } else if ($user['role_id'] == $rolemodel->getRoleByLibelle('gestionnaire')['id']) {
+                $url = '/gestionnaire';
+                $_SESSION['user']['role'] = 'gestionnaire';
             }
+
             $this->app->redirect($url);
             return;
         }
