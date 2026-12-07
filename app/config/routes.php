@@ -20,7 +20,7 @@ use flight\net\Router;
 $router->group('', function(Router $router) use ($app) {
 
 	$router->get('/', function () use ($app) {
-		$app->render('index');
+		$app->render('visiteur/index');
 	});
 
 	// test autorisation
@@ -41,16 +41,28 @@ $router->group('', function(Router $router) use ($app) {
 		$app->redirect('/');
 	});
 
-	$router->get('/auth', function () use ($app) {
-		echo "You're authenticated!";
-	})->addMiddleware(AuthMiddleware::class);
+	$router->group('/admin', function(Router $router) use ($app) {
+		$router->get('', function () use ($app) {
+			$app->render('admin/index');
+		});
+	}, [AuthMiddleware::class, new RoleMiddleware($app, ['admin'])]);
 
-	$router->get('/admin', function () use ($app) {
-		echo "Welcome, admin!";
-	})->addMiddleware([AuthMiddleware::class, new RoleMiddleware($app, ['admin'])]);
+	$router->group('/gestionnaire', function(Router $router) use ($app) {
+		$router->get('', function () use ($app) {
+			$app->render('gestionnaire/index');
+		});
+	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire'])]);
 
-	$router->get('/utilisateur', function () use ($app) {
-		echo "Welcome, utilisateur!";
-	})->addMiddleware([AuthMiddleware::class, new RoleMiddleware($app, ['admin', 'utilisateur'])]);
+	$router->group('/utilisateur', function(Router $router) use ($app) {
+		$router->get('', function () use ($app) {
+			$app->render('utilisateur/index');
+		});
+	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
+
+	$router->group('/visiteur', function(Router $router) use ($app) {
+		$router->get('', function () use ($app) {
+			$app->render('visiteur/index');
+		});
+	}, [AuthMiddleware::class, new RoleMiddleware($app, ['visiteur'])]);
 
 }, [ SecurityHeadersMiddleware::class ]);

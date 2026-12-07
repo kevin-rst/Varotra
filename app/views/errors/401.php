@@ -20,7 +20,7 @@ if (isset($_SESSION['user']['role'])) {
 <body>
     <div class="container mt-5">
         <h1 class="text-center">401 - Unauthorized</h1>
-        <p class="text-center">You're not authorized to access this page.</p>
+        <p class="text-center">You need to be logged in to access this page.</p>
 
         <p class="text-center">
             <a href="<?= BASE_URL ?><?= $home ?>" class="btn btn-primary">Go to Home</a>

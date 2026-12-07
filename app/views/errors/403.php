@@ -20,7 +20,7 @@ if (isset($_SESSION['user']['role'])) {
 <body>
     <div class="container mt-5">
         <h1 class="text-center">403 - Forbidden</h1>
-        <p class="text-center">You're forbidden from accessing this page.</p>
+        <p class="text-center">You don't have permission to access this page.</p>
 
         <p class="text-center">
             <a href="<?= BASE_URL ?><?= $home ?>" class="btn btn-primary">Go to Home</a>

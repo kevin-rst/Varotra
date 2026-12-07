@@ -1,0 +1,134 @@
+# CONCEPTION 
+ROLE ('admin', 'gestionnaire', 'utilisateur', 'visiteur')
+
+## MENU ET INTERFACE
+- visiteur 
+    - Liste des produits
+        - Informations
+        - Actions
+            - Voir
+                -> Redirection vers fiche produit
+    - Fiche produit
+        - Informations
+        
+- utilisateur
+    - Menu
+        - Produits
+            - Liste des produits
+                - Informations
+                - Actions
+                    - Voir 
+                        -> Redirection vers fiche produit
+            - Fiche produit
+                - Informations
+        - Clients
+            - Liste des clients
+                - Informations
+                - Actions
+                    - Voir
+                        -> Redirection vers fiche client
+                    - Modifier
+                    - Activer / Désactiver
+            - Fiche client
+                - Informations
+                - Actions 
+                    - Modifier
+                    - Activer / Désactiver
+            - Formulaire d'insertion de client
+        - Commandes
+            - Liste des commandes
+                - Informations
+                - Actions
+                    - Voir 
+                        -> Redirection vers fiche commande
+                    - Modifier 
+                        - Uniquement ses commandes
+            - Fiche commande
+                - Informations
+                - Actions
+                    - Modifier
+                        - Uniquement ses commandes
+            - Formulaire d'insertion de commandes
+                - Saisie multiple des lignes de commande
+        - Profil
+            - Informations personnelles
+            - Changement d'informations et de mot de passe
+
+- gestionnaire
+    - Menu
+        - Dashboard
+            - Statistique (nombre de client, nombre de produit, nombre de commande, CA, ...)
+            - Graphe 
+                - Commandes de chaque produit dans une période  
+        - Produits
+            - Liste des produits
+                - Informations
+                - Actions
+                    - Voir 
+                        -> Redirection vers fiche produit
+                    - Modifier
+                    - Activer / Désactiver
+            - Fiche produit
+                - Informations
+                - Actions
+                    - Modifier
+                    - Activer / Désactiver
+            - Formulaire d'insertion de produit
+        - Clients
+            - Liste des clients
+                - Informations
+                - Actions
+                    - Voir
+                        -> Redirection vers fiche client
+                    - Modifier
+                    - Activer / Désactiver
+            - Fiche client
+                - Informations
+                - Actions 
+                    - Modifier
+                    - Activer / Désactiver
+                - Historique de commande du client
+        - Commandes
+            - Liste des commandes
+                - Informations
+                - Actions
+                    - Voir 
+                        -> Redirection vers fiche commande
+                    - Modifier 
+            - Fiche commande
+                - Informations
+                - Actions
+                    - Modifier
+        - Profil
+            - Informations personnelles
+            - Changement d'informations et de mot de passe
+
+- admin
+    - Menu
+        - Dashboard
+            - Statistique sur les utilisateurs (nombre total, ...)
+        - Utilisateurs
+            - Liste des utilisateurs (hors admin)
+                - Informations
+                - Actions
+                    - Voir
+                        -> Redirection vers fiche utilisateur
+                    - Modifier 
+                        - Peut modifier mếme le rôle 
+                    - Activer / Désactiver
+            - Fiche utilisateur
+                - Informations
+                - Actions
+                    - Modifier
+                        - Peut modifier même le rôle de l'utilisateur
+                    - Activer / Désactiver
+            - Formulaire de création d'utilisateur
+        - Audit
+            - Liste des logs 
+        - Profil
+            - Informations personnelles
+            - Changement d'informations et de mot de passe
+        
+        
+                    
+        
