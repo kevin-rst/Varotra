@@ -60,6 +60,7 @@ class LoginController {
                 $url = '/visiteur';
             }
 
+            setFlash('success', 'Connexion réussie.');
             $this->app->redirect($url);
             return;
         }
@@ -73,8 +74,9 @@ class LoginController {
 
     public function logout() {
 		init_session();
-
 		session_destroy();
+
+        setFlash('success', 'Déconnexion réussie.');
 		$this->app->redirect('/');
 	}
 
@@ -142,6 +144,7 @@ class LoginController {
             $model->updatePassword($_SESSION['reset_email'], $passwordHash);
 
             session_destroy();
+            setFlash('success', 'Mot de passe réinitialisé avec succès.');
             $this->app->redirect('/login');
             return;
         }
