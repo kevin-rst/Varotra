@@ -5,6 +5,8 @@ require_once __DIR__ . '/../utils/utils.php';
 use app\controllers\HomeController;
 use app\controllers\LoginController;
 use app\controllers\RegisterController;
+use app\controllers\ErrorController;
+use app\controllers\CustomerController;
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
@@ -47,12 +49,22 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('', function () use ($app) {
 			$app->render('gestionnaire/index');
 		});
+
+		$router->group('/clients', function(Router $router) use ($app) {
+			$router->get('/@id', [CustomerController::class, 'show']);
+		});
+
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire'])]);
 
 	$router->group('/utilisateur', function(Router $router) use ($app) {
 		$router->get('', function () use ($app) {
 			$app->render('utilisateur/index');
 		});
+
+		$router->group('/clients', function(Router $router) use ($app) {
+			$router->get('/@id', [CustomerController::class, 'show']);
+		});
+
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
 
 	$router->group('/visiteur', function(Router $router) use ($app) {
