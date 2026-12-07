@@ -18,9 +18,10 @@
                 <p class="card-text"><strong>Email:</strong> <?= e($client['email']) ?></p>
                 <p class="card-text"><strong>Téléphone:</strong> <?= e($client['telephone']) ?></p>
                 <p class="card-text"><strong>Adresse:</strong> <?= e($client['adresse']) ?></p>
+                <p class="card-text"><strong>Statut:</strong> <?= $client['actif'] ? 'Actif' : 'Inactif' ?></p>
 
                 <div>
-                    <a href="#"><button>Modifier</button></a>
+                    <a href="<?= BASE_URL ?>/utilisateur/clients/showForm/<?= e($client['id']) ?>"><button>Modifier</button></a>
                     <a href="<?= BASE_URL ?>/utilisateur/clients/basculer-statut">
                         <button><?= $client['actif'] ? 'Désactiver' : 'Activer' ?></button>
                     </a>
