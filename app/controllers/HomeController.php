@@ -15,4 +15,14 @@ class HomeController {
     {
         $this->app->render('index');
     }
+
+    public function utilisateur() 
+    {
+        $this->app->render('utilisateur/index');
+    }
+
+    public function admin() 
+    {
+        $this->app->render('admin/index');
+    }
 }
