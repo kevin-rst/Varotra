@@ -7,6 +7,7 @@ use app\controllers\LoginController;
 use app\controllers\RegisterController;
 use app\controllers\ErrorController;
 use app\controllers\CustomerController;
+use app\controllers\ProfileController;
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
@@ -43,6 +44,15 @@ $router->group('', function(Router $router) use ($app) {
 		$router->get('', function () use ($app) {
 			$app->render('admin/index');
 		});
+
+		$router->group('/profile', function(Router $router) {
+			$router->get('', [ProfileController::class, 'index']);
+			$router->get('/showForm/@id', [ProfileController::class, 'showForm']);
+			$router->post('/save', [ProfileController::class, 'save']);
+			$router->get('/showMdpForm/@id', [ProfileController::class, 'showMdpForm']);
+			$router->post('/saveMdp', [ProfileController::class, 'saveMdp']);
+		});
+		
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['admin'])]);
 
 	$router->group('/gestionnaire', function(Router $router) use ($app) {
@@ -54,6 +64,14 @@ $router->group('', function(Router $router) use ($app) {
 			$router->post('', [CustomerController::class, 'save']);
 			$router->get('/showForm/@id', [CustomerController::class, 'showForm']);
 			$router->get('/@id', [CustomerController::class, 'show']);
+		});
+
+		$router->group('/profile', function(Router $router) {
+			$router->get('', [ProfileController::class, 'index']);
+			$router->get('/showForm/@id', [ProfileController::class, 'showForm']);
+			$router->post('/save', [ProfileController::class, 'save']);
+			$router->get('/showMdpForm/@id', [ProfileController::class, 'showMdpForm']);
+			$router->post('/saveMdp', [ProfileController::class, 'saveMdp']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire'])]);
@@ -68,6 +86,14 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/showForm', [CustomerController::class, 'showForm']);
 			$router->get('/showForm/@id', [CustomerController::class, 'showForm']);
 			$router->get('/@id', [CustomerController::class, 'show']);
+		});
+
+		$router->group('/profile', function(Router $router) {
+			$router->get('', [ProfileController::class, 'index']);
+			$router->get('/showForm/@id', [ProfileController::class, 'showForm']);
+			$router->post('/save', [ProfileController::class, 'save']);
+			$router->get('/showMdpForm/@id', [ProfileController::class, 'showMdpForm']);
+			$router->post('/saveMdp', [ProfileController::class, 'saveMdp']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);

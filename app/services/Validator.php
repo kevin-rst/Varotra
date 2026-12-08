@@ -158,7 +158,7 @@ class Validator
         return ['ok' => $ok ,'errors' => $errors, 'values' => $values];
     }
 
-    public static function validateProfil(array $input, UserModel $utilisateurModel)
+    public static function validateProfile(array $input, UserModel $userModel)
     {
         $errors = [
             'nom' => '',
@@ -180,9 +180,9 @@ class Validator
         elseif (!filter_var($values['email'], FILTER_VALIDATE_EMAIL))
             $errors['email'] = "L'email n'est pas valide (ex: utilisateur@exemple.com).";
 
-        $utilisateur = $utilisateurModel->findById($values['id']);
+        $utilisateur = $userModel->findById($values['id']);
 
-        if ($utilisateurModel && $errors['email'] === '' && $utilisateur['email'] !== $values['email'] && $utilisateurModel->emailExists($values['email'])) {
+        if ($userModel && $errors['email'] === '' && $utilisateur['email'] !== $values['email'] && $userModel->emailExists($values['email'])) {
             $errors['email'] = "Cet email est déjà utilisé.";
         }
 
