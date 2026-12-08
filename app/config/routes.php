@@ -91,7 +91,7 @@ $router->group('', function(Router $router) use ($app) {
 		});
     
 		$router->group('/commands', function(Router $router) {
-      $router->get('/@id', [OrderCollectionController::class, 'show']);
+      		$router->get('/@id', [OrderCollectionController::class, 'show']);
 			$router->get('', [OrderCollectionController::class, 'list']);
 		});
 
@@ -127,8 +127,8 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/activate/@id', [ProductController::class, 'basculer']);
 		});
 
-		$router->group('/commandes', function(Router $router) {
-      $router->get('/@id', [OrderCollectionController::class, 'show']);
+		$router->group('/commands', function(Router $router) {
+     		$router->get('/@id', [OrderCollectionController::class, 'show']);
 			$router->get('', [OrderCollectionController::class, 'list']);
 		});
 
