@@ -94,6 +94,9 @@ $router->group('', function(Router $router) use ($app) {
 		});
     
 		$router->group('/commands', function(Router $router) {
+			$router->post('', [OrderCollectionController::class, 'save']);
+			$router->get('/showForm', [OrderCollectionController::class, 'showForm']);
+			$router->get('/showForm/@id', [OrderCollectionController::class, 'showForm']);
       		$router->get('/@id', [OrderCollectionController::class, 'show']);
 			$router->get('', [OrderCollectionController::class, 'list']);
 		});
@@ -131,6 +134,9 @@ $router->group('', function(Router $router) use ($app) {
 		});
 
 		$router->group('/commands', function(Router $router) {
+			$router->post('', [OrderCollectionController::class, 'save']);
+			$router->get('/showForm', [OrderCollectionController::class, 'showForm']);
+			$router->get('/showForm/@id', [OrderCollectionController::class, 'showForm']);
      		$router->get('/@id', [OrderCollectionController::class, 'show']);
 			$router->get('', [OrderCollectionController::class, 'list']);
 		});

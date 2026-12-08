@@ -45,9 +45,11 @@ CREATE TABLE product (
 CREATE TABLE order_collection (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     customer_id INTEGER NOT NULL,
+    user_id INTEGER,
     date_commande DATETIME NOT NULL,
     montant_total DECIMAL(10, 2) NOT NULL,
-    FOREIGN KEY (customer_id) REFERENCES customer(id)
+    FOREIGN KEY (customer_id) REFERENCES customer(id),
+    FOREIGN KEY (user_id) REFERENCES user(id)
 );
 
 CREATE TABLE order_line (

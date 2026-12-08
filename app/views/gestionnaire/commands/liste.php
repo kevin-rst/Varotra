@@ -11,6 +11,9 @@
     <?php include_once __DIR__ . '/../../menu/gestionnaire.php'; ?>
     <h1>Liste des commandes</h1>
 
+    <button><a href="<?= BASE_URL ?>/gestionnaire/commands/showForm">Ajouter une commande</a></button>
+    <br><br>
+
     <form method="GET" action="<?= BASE_URL ?>/gestionnaire/commands">
         <label for="search-customer-name">Nom du client :</label>
         <input id="search-customer-name" type="text" name="search_customer_name" value="<?= htmlspecialchars($filters['search_customer_name']) ?>">
@@ -44,6 +47,7 @@
                 <th>Client</th>
                 <th data-type="date">Date</th>
                 <th data-type="number">Montant total</th>
+                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -53,10 +57,16 @@
                     <td><?= htmlspecialchars($order['customer_name']) ?></td>
                     <td><?= htmlspecialchars($order['date_commande']) ?></td>
                     <td><?= htmlspecialchars((string) $order['montant_total']) ?></td>
+                    <td>
+                        <a href="<?= BASE_URL ?>/gestionnaire/commands/<?= $order['id'] ?>">Voir</a>
+                        <?php if (!empty($order['can_edit'])): ?>
+                            <a href="<?= BASE_URL ?>/gestionnaire/commands/showForm/<?= $order['id'] ?>">Modifier</a>
+                        <?php endif; ?>
+                    </td>
                 </tr>
             <?php endforeach; ?>
             <?php if (!$orders): ?>
-                <tr><td colspan="4">Aucune commande trouvée.</td></tr>
+                <tr><td colspan="5">Aucune commande trouvée.</td></tr>
             <?php endif; ?>
         </tbody>
     </table>
