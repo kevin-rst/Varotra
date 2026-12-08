@@ -63,7 +63,7 @@ class OrderCollectionController
 
         init_session();
         $role = $_SESSION['user']['role'];
-        $view = $role === 'utilisateur' ? 'utilisateur/commandes/liste' : 'gestionnaire/commands/liste';
+        $view = $role === 'utilisateur' ? 'utilisateur/commands/liste' : 'gestionnaire/commands/liste';
 
         $this->app->render($view, [
             'orders' => $orders,

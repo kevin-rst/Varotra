@@ -11,7 +11,7 @@
     <?php include_once __DIR__ . '/../../menu/utilisateur.php'; ?>
     <h1>Liste des commandes</h1>
 
-    <form method="GET" action="<?= BASE_URL ?>/utilisateur/commandes">
+    <form method="GET" action="<?= BASE_URL ?>/utilisateur/commands">
         <label for="search-customer-name">Nom du client :</label>
         <input id="search-customer-name" type="text" name="search_customer_name" value="<?= htmlspecialchars($filters['search_customer_name']) ?>">
         <?php if ($errors['search_customer_name']): ?><span class="text-danger"><?= htmlspecialchars($errors['search_customer_name']) ?></span><?php endif; ?>
@@ -33,7 +33,7 @@
         <?php if ($errors['search_total_max']): ?><span class="text-danger"><?= htmlspecialchars($errors['search_total_max']) ?></span><?php endif; ?>
 
         <button type="submit">Filtrer</button>
-        <a href="<?= BASE_URL ?>/utilisateur/commandes">Effacer les filtres</a>
+        <a href="<?= BASE_URL ?>/utilisateur/commands">Effacer les filtres</a>
     </form>
 
     <p><?= (int) $totalOrders ?> commande(s)</p>
@@ -49,7 +49,7 @@
         <tbody>
             <?php foreach ($orders as $order): ?>
                 <tr>
-                    <td><?= htmlspecialchars((string) $order['id']) ?></td>
+                    <td><a href="<?= BASE_URL ?>/utilisateur/commands/<?= $order['id'] ?>"><?= htmlspecialchars((string) $order['id']) ?></a></td>
                     <td><?= htmlspecialchars((string) $order['customer_name']) ?></td>
                     <td><?= htmlspecialchars($order['date_commande']) ?></td>
                     <td><?= htmlspecialchars((string) $order['montant_total']) ?></td>

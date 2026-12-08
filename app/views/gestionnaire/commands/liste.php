@@ -49,7 +49,7 @@
         <tbody>
             <?php foreach ($orders as $order): ?>
                 <tr>
-                    <td><?= htmlspecialchars((string) $order['id']) ?></td>
+                    <td><a href="<?= BASE_URL ?>/gestionnaire/commands/<?= $order['id'] ?>"><?= htmlspecialchars((string) $order['id']) ?></a></td>
                     <td><?= htmlspecialchars($order['customer_name']) ?></td>
                     <td><?= htmlspecialchars($order['date_commande']) ?></td>
                     <td><?= htmlspecialchars((string) $order['montant_total']) ?></td>
