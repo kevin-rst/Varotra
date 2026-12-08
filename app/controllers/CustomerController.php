@@ -26,4 +26,16 @@ class CustomerController {
             'customers' => $customers,
         ]);
     }
+
+    public function basculer($id)
+    {
+        $pdo = $this->app->db();
+        $model = new CustomerModel($pdo);
+        $model->switch($id);
+
+        init_session();
+        $role = $_SESSION['user']['role'];
+
+        $this->app->redirect($role . '/clients');
+    }
 }

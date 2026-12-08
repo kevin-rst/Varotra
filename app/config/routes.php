@@ -58,6 +58,8 @@ $router->group('', function(Router $router) use ($app) {
 		$router->group('/clients', function(Router $router) use ($app) {
 			// $router->get("/@id", [CustomerController::class, 'show']);
 			$router->get('', [CustomerController::class, 'list']);
+			$router->get('/deactivate/@id', [CustomerController::class, 'basculer']);
+			$router->get('/activate/@id', [CustomerController::class, 'basculer']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
