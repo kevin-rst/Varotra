@@ -22,9 +22,11 @@
 
                 <div>
                     <a href="<?= BASE_URL ?>/gestionnaire/products/showForm/<?= e($product['id']) ?>"><button>Modifier</button></a>
-                    <a href="<?= BASE_URL ?>/gestionnaire/products/basculer-statut">
-                        <button><?= $product['actif'] ? 'Désactiver' : 'Activer' ?></button>
-                    </a>
+                    <?php if ($product['actif']): ?>
+                        <a href="<?= BASE_URL ?>/gestionnaire/products/deactivate/<?= e($product['id']) ?>"><button>Désactiver</button></a>
+                    <?php else: ?>
+                        <a href="<?= BASE_URL ?>/gestionnaire/products/activate/<?= e($product['id']) ?>"><button>Activer</button></a>
+                    <?php endif; ?>
                 </div>
             </div>
 

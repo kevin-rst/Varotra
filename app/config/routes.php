@@ -80,6 +80,9 @@ $router->group('', function(Router $router) use ($app) {
 		});
 
 		$router->group('/products', function(Router $router) use ($app) {
+			$router->post('', [ProductController::class, 'save']);
+			$router->get('/showForm', [ProductController::class, 'showForm']);
+			$router->get('/showForm/@id', [ProductController::class, 'showForm']);
 			$router->get('/@id', [ProductController::class, 'show']);
 			$router->get('', [ProductController::class, 'list']);
 			$router->get('/deactivate/@id', [ProductController::class, 'basculer']);

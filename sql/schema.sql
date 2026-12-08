@@ -88,6 +88,6 @@ CREATE TABLE suppression_client (
 
 CREATE VIEW v_product AS
 SELECT 
-    p.id, p.nom, p.description, p.prix_unitaire, p.actif, c.libelle AS category, p.stock
+    p.id, p.nom, p.description, p.prix_unitaire, p.actif, c.id AS category_id, c.libelle AS category, p.stock
 FROM product p
 JOIN category c ON p.category_id = c.id;
