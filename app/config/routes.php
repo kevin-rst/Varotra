@@ -8,6 +8,7 @@ use app\controllers\RegisterController;
 use app\controllers\ErrorController;
 use app\controllers\CustomerController;
 use app\controllers\ProfileController;
+use app\controllers\ProductController;
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
@@ -74,6 +75,10 @@ $router->group('', function(Router $router) use ($app) {
 			$router->post('/saveMdp', [ProfileController::class, 'saveMdp']);
 		});
 
+		$router->group('/products', function(Router $router) use ($app) {
+			$router->get('/@id', [ProductController::class, 'show']);
+		});
+
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire'])]);
 
 	$router->group('/utilisateur', function(Router $router) use ($app) {
@@ -96,11 +101,19 @@ $router->group('', function(Router $router) use ($app) {
 			$router->post('/saveMdp', [ProfileController::class, 'saveMdp']);
 		});
 
+		$router->group('/products', function(Router $router) use ($app) {
+			$router->get('/@id', [ProductController::class, 'show']);
+		});
+
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
 
 	$router->group('/visiteur', function(Router $router) use ($app) {
 		$router->get('', function () use ($app) {
 			$app->render('visiteur/index');
+		});
+
+		$router->group('/products', function(Router $router) use ($app) {
+			$router->get('/@id', [ProductController::class, 'show']);
 		});
 	});
 
