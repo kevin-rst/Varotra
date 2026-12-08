@@ -59,6 +59,10 @@
                         <?php endif; ?>
                     </tbody>
                 </table>
+
+                <?php if (!empty($canEdit)): ?>
+                    <a href="<?= BASE_URL ?>/utilisateur/commands/showForm/<?= e($order['id']) ?>" class="btn btn-primary">Modifier</a>
+                <?php endif; ?>
             </div>
             <div class="card-footer">
                 <a href="<?= BASE_URL ?>/utilisateur/commands" class="btn btn-secondary">Retour à la liste</a>

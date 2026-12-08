@@ -25,6 +25,32 @@ class OrderCollectionModel {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
+    public function findCustomers(): array
+    {
+        $query = "SELECT id, nom FROM customer WHERE actif = 1 ORDER BY nom ASC";
+        $stmt = $this->db->query($query);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function findProducts(): array
+    {
+        $query = "SELECT id, nom, prix_unitaire, stock, actif FROM product ORDER BY nom ASC";
+        $stmt = $this->db->query($query);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function findProductById(int $id): ?array
+    {
+        $query = "SELECT id, nom, prix_unitaire, stock, actif FROM product WHERE id = ?";
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$id]);
+
+        $product = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $product ?: null;
+    }
+
     public function findLinesByOrderId($orderId)
     {
         $query = "SELECT ol.id, ol.product_id, ol.quantite, ol.prix_unitaire,
@@ -79,6 +105,144 @@ class OrderCollectionModel {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function canUserEditOrder(int $orderId, int $userId, string $role): bool
+    {
+        if ($role === 'gestionnaire') {
+            return true;
+        }
+
+        if ($role !== 'utilisateur') {
+            return false;
+        }
+
+                $query = "SELECT 1
+                                    FROM order_collection oc
+                                    WHERE oc.id = :order_id
+                                        AND oc.user_id = :user_id
+                                    LIMIT 1";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $stmt->bindValue(':order_id', $orderId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchColumn() !== false;
+    }
+
+    public function insertWithLines(array $values, array $lines, int $userId): int
+    {
+        $this->db->beginTransaction();
+
+        try {
+            $insertOrder = $this->db->prepare(
+                "INSERT INTO order_collection (customer_id, user_id, date_commande, montant_total) VALUES (?, ?, ?, ?)"
+            );
+
+            $insertOrder->execute([
+                (int) $values['customer_id'],
+                $userId,
+                $values['date_commande'],
+                (float) $values['montant_total'],
+            ]);
+
+            $orderId = (int) $this->db->lastInsertId();
+
+            $insertLine = $this->db->prepare(
+                "INSERT INTO order_line (order_id, product_id, quantite, prix_unitaire) VALUES (?, ?, ?, ?)"
+            );
+            $decreaseStock = $this->db->prepare("UPDATE product SET stock = stock - ? WHERE id = ?");
+
+            foreach ($lines as $line) {
+                $insertLine->execute([
+                    $orderId,
+                    (int) $line['product_id'],
+                    (int) $line['quantite'],
+                    (float) $line['prix_unitaire'],
+                ]);
+
+                $decreaseStock->execute([
+                    (int) $line['quantite'],
+                    (int) $line['product_id'],
+                ]);
+            }
+
+            $this->logAction(
+                $userId,
+                "Ajout commande #{$orderId} - client #" . (int) $values['customer_id'] . " - total " . (float) $values['montant_total']
+            );
+
+            $this->db->commit();
+
+            return $orderId;
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            throw $e;
+        }
+    }
+
+    public function updateWithLines(int $orderId, array $values, array $lines, int $userId): void
+    {
+        $this->db->beginTransaction();
+
+        try {
+            $existingLines = $this->findLinesByOrderId($orderId);
+
+            $restoreStock = $this->db->prepare("UPDATE product SET stock = stock + ? WHERE id = ?");
+            foreach ($existingLines as $line) {
+                $restoreStock->execute([
+                    (int) $line['quantite'],
+                    (int) $line['product_id'],
+                ]);
+            }
+
+            $deleteLines = $this->db->prepare("DELETE FROM order_line WHERE order_id = ?");
+            $deleteLines->execute([$orderId]);
+
+            $updateOrder = $this->db->prepare(
+                "UPDATE order_collection SET customer_id = ?, date_commande = ?, montant_total = ? WHERE id = ?"
+            );
+            $updateOrder->execute([
+                (int) $values['customer_id'],
+                $values['date_commande'],
+                (float) $values['montant_total'],
+                $orderId,
+            ]);
+
+            $insertLine = $this->db->prepare(
+                "INSERT INTO order_line (order_id, product_id, quantite, prix_unitaire) VALUES (?, ?, ?, ?)"
+            );
+            $decreaseStock = $this->db->prepare("UPDATE product SET stock = stock - ? WHERE id = ?");
+
+            foreach ($lines as $line) {
+                $insertLine->execute([
+                    $orderId,
+                    (int) $line['product_id'],
+                    (int) $line['quantite'],
+                    (float) $line['prix_unitaire'],
+                ]);
+
+                $decreaseStock->execute([
+                    (int) $line['quantite'],
+                    (int) $line['product_id'],
+                ]);
+            }
+
+            $this->logAction(
+                $userId,
+                "Modification commande #{$orderId} - client #" . (int) $values['customer_id'] . " - total " . (float) $values['montant_total']
+            );
+
+            $this->db->commit();
+        } catch (\Throwable $e) {
+            if ($this->db->inTransaction()) {
+                $this->db->rollBack();
+            }
+            throw $e;
+        }
+    }
+
     private function buildFilters($filters)
     {
         $conditions = [];
@@ -113,5 +277,12 @@ class OrderCollectionModel {
             $conditions ? ' WHERE ' . implode(' AND ', $conditions) : '',
             $params
         ];
+    }
+
+    private function logAction(int $userId, string $action): void
+    {
+        $query = "INSERT INTO audit_log (user_id, action, date_action) VALUES (?, ?, datetime('now'))";
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$userId, $action]);
     }
 }
