@@ -32,3 +32,14 @@ INSERT INTO customer (
     '0330000000',
     'Ambohimalaza Miray'
 );
+
+
+INSERT INTO customer (
+    nom, email, telephone, adresse
+) VALUES
+(
+    'Maria',
+    'maria@gmail.com',
+    '0330000001',
+    'Ambohimalaza Miray'
+);

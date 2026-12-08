@@ -16,8 +16,18 @@ class CustomerController {
     public function list() 
     {
         $pdo = $this->app->db();
+
+        $req = $this->app->request();
+
+        $data = [
+            'search_nom' => $req->query->search_nom,
+            'search_email' => $req->query->search_email,
+            'search_telephone' => $req->query->search_telephone,
+            'search_adresse' => $req->query->search_adresse,
+        ];
+
         $model = new CustomerModel($pdo);
-        $customers = $model->findAll();
+        $customers = $model->findAll($data);
 
         init_session();
         $role = $_SESSION['user']['role'];

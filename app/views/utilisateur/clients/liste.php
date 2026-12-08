@@ -4,17 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Liste - Clients</title>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap.min.css">
+    <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
     <h1>Liste des clients</h1>
 
-    <table>
+    <form method="GET" action="<?= BASE_URL ?>/utilisateur/clients">
+        <label for="search-name">Nom :</label>
+        <input type="text" name="search_nom" placeholder="Rechercher par nom" value="<?= isset($_GET['search_nom']) ? htmlspecialchars($_GET['search_nom']) : '' ?>">
+        
+        <label for="search-email">Email :</label>
+        <input type="text" name="search_email" placeholder="Rechercher par email" value="<?= isset($_GET['search_email']) ? htmlspecialchars($_GET['search_email']) : '' ?>">
+        
+        <label for="search-telephone">Téléphone :</label>
+        <input type="text" name="search_telephone" placeholder="Rechercher par téléphone" value="<?= isset($_GET['search_telephone']) ? htmlspecialchars($_GET['search_telephone']) : '' ?>">
+
+        <label for="search-adresse">Adresse :</label>
+        <input type="text" name="search_adresse" placeholder="Rechercher par adresse" value="<?= isset($_GET['search_adresse']) ? htmlspecialchars($_GET['search_adresse']) : '' ?>">
+
+        <button type="submit">Rechercher</button>
+    </form>
+
+    <table class="table table-striped js-sortable">
         <thead>
             <tr>
                 <th>ID</th>
                 <th>Nom</th>
                 <th>Email</th>
-                <th>telephone</th>
+                <th>Telephone</th>
                 <th>Adresse</th>
                 <th>Actions</th>
             </tr>
@@ -39,5 +57,6 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    <script src="<?= BASE_URL ?>/public/assets/js/sort.js"></script>
 </body>
 </html>

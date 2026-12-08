@@ -11,11 +11,38 @@ class CustomerModel {
         $this->db = $db;
     }
 
-    public function findAll() 
+    public function findAll($data) 
     {
-        $query = "SELECT * FROM customer";
+        $query = "SELECT * FROM customer WHERE 1=1";
+
+        if (!empty($data['search_nom'])) {
+            $query .= " AND nom LIKE :nom";
+        }
+        if (!empty($data['search_email'])) {
+            $query .= " AND email LIKE :email";
+        }
+        if (!empty($data['search_telephone'])) {
+            $query .= " AND telephone LIKE :telephone";
+        }
+        if (!empty($data['search_adresse'])) {
+            $query .= " AND adresse LIKE :adresse";
+        }
 
         $stmt = $this->db->prepare($query);
+        
+        if (!empty($data['search_nom'])) {
+            $stmt->bindValue(':nom', '%' . $data['search_nom'] . '%');
+        }
+        if (!empty($data['search_email'])) {
+            $stmt->bindValue(':email', '%' . $data['search_email'] . '%');
+        }
+        if (!empty($data['search_telephone'])) {
+            $stmt->bindValue(':telephone', '%' . $data['search_telephone'] . '%');
+        }
+        if (!empty($data['search_adresse'])) {
+            $stmt->bindValue(':adresse', '%' . $data['search_adresse'] . '%');
+        }
+
         $stmt->execute();
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
