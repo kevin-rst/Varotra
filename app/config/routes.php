@@ -12,6 +12,7 @@ use app\controllers\ProductController;
 use app\controllers\VisiteurController;
 use app\controllers\OrderCollectionController;
 use app\controllers\DashboardController;
+use app\controllers\AdminUserController;
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
@@ -49,6 +50,16 @@ $router->group('', function(Router $router) use ($app) {
 			$app->render('admin/index');
 		});
 		$router->get('/dashboard', [DashboardController::class, 'admin']);
+
+		$router->group('/users', function(Router $router) {
+			$router->post('', [AdminUserController::class, 'save']);
+			$router->get('/showForm', [AdminUserController::class, 'showForm']);
+			$router->get('/showForm/@id', [AdminUserController::class, 'showForm']);
+			$router->get('/deactivate/@id', [AdminUserController::class, 'deactivate']);
+			$router->get('/activate/@id', [AdminUserController::class, 'activate']);
+			$router->get('/@id', [AdminUserController::class, 'show']);
+			$router->get('', [AdminUserController::class, 'list']);
+		});
 
 		$router->group('/profile', function(Router $router) {
 			$router->get('', [ProfileController::class, 'index']);
