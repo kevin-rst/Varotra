@@ -17,8 +17,6 @@ CREATE TABLE user (
     FOREIGN KEY (role_id) REFERENCES role(id)
 );
 
-ALTER TABLE user ADD COLUMN actif BOOLEAN NOT NULL DEFAULT 1 CHECK (actif IN (0, 1));
-
 CREATE TABLE customer (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nom VARCHAR(20) NOT NULL,
@@ -39,6 +37,8 @@ CREATE TABLE product (
     description TEXT,
     prix_unitaire DECIMAL(10, 2) NOT NULL,
     category_id INTEGER NOT NULL,
+    stock INTEGER NOT NULL DEFAULT 0,
+    actif BOOLEAN NOT NULL DEFAULT 1 CHECK (actif IN (0, 1)),
     FOREIGN KEY (category_id) REFERENCES category(id)
 );
 
@@ -85,3 +85,9 @@ CREATE TABLE suppression_client (
     FOREIGN KEY (user_id) REFERENCES user(id),
     FOREIGN KEY (customer_id) REFERENCES customer(id)
 );
+
+CREATE VIEW v_product AS
+SELECT 
+    p.id, p.nom, p.description, p.prix_unitaire, p.actif, c.libelle AS category, p.stock
+FROM product p
+JOIN category c ON p.category_id = c.id;
