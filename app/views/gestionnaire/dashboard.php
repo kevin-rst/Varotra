@@ -3,68 +3,106 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard gestionnaire</title>
+    <title>Dashboard gestionnaire — Varotra</title>
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/varotra.css">
     <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <?php include_once __DIR__ . '/../menu/gestionnaire.php'; ?>
 
-    <main class="container mt-4">
-        <h1 class="mb-4">Dashboard gestionnaire</h1>
-        <div class="row g-3 mb-4">
-            <div class="col-sm-6 col-xl-3">
-                <div class="card h-100"><div class="card-body">
-                    <h2 class="h5 card-title">Clients</h2>
-                    <p class="display-6 mb-0"><?= (int) $statistics['clients'] ?></p>
-                </div></div>
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Dashboard gestionnaire</h1>
+                <div class="page-breadcrumb">Accueil / <span>Dashboard</span></div>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="card h-100"><div class="card-body">
-                    <h2 class="h5 card-title">Produits</h2>
-                    <p class="display-6 mb-0"><?= (int) $statistics['produits'] ?></p>
-                </div></div>
+            <a href="<?= BASE_URL ?>/gestionnaire/commands/showForm" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-lg"></i>
+                Nouvelle commande
+            </a>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-label">Clients</div>
+                    <div class="kpi-icon bg-blue-soft">
+                        <i class="bi bi-people"></i>
+                    </div>
+                </div>
+                <div class="kpi-value"><?= (int) $statistics['clients'] ?></div>
+                <div class="kpi-sub">Clients enregistrés</div>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="card h-100"><div class="card-body">
-                    <h2 class="h5 card-title">Commandes</h2>
-                    <p class="display-6 mb-0"><?= (int) $statistics['commandes'] ?></p>
-                </div></div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-label">Produits</div>
+                    <div class="kpi-icon bg-teal-soft">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                </div>
+                <div class="kpi-value"><?= (int) $statistics['produits'] ?></div>
+                <div class="kpi-sub">Références catalogue</div>
             </div>
-            <div class="col-sm-6 col-xl-3">
-                <div class="card h-100"><div class="card-body">
-                    <h2 class="h5 card-title">Chiffre d’affaires</h2>
-                    <p class="display-6 mb-0"><?= htmlspecialchars(number_format((float) $statistics['chiffre_affaires'], 2, ',', ' ')) ?></p>
-                </div></div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-label">Commandes</div>
+                    <div class="kpi-icon bg-amber-soft">
+                        <i class="bi bi-receipt"></i>
+                    </div>
+                </div>
+                <div class="kpi-value"><?= (int) $statistics['commandes'] ?></div>
+                <div class="kpi-sub">Commandes enregistrées</div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-header">
+                    <div class="kpi-label">Chiffre d’affaires</div>
+                    <div class="kpi-icon bg-green-soft">
+                        <i class="bi bi-cash-stack"></i>
+                    </div>
+                </div>
+                <div class="kpi-value"><?= htmlspecialchars(number_format((float) $statistics['chiffre_affaires'], 2, ',', ' ')) ?></div>
+                <div class="kpi-sub">Total cumulé</div>
             </div>
         </div>
 
-        <section class="mb-4">
-            <h2 class="h4">Commandes par produit</h2>
-            <form method="GET" action="<?= BASE_URL ?>/gestionnaire/dashboard" class="row g-3 align-items-end mb-3">
+        <section class="v-card">
+            <div class="v-card-header">
+                <h2 class="v-card-title">
+                    <i class="bi bi-bar-chart-line text-primary"></i>
+                    Commandes par produit
+                </h2>
+            </div>
+
+            <form method="GET" action="<?= BASE_URL ?>/gestionnaire/dashboard" class="row g-3 align-items-end mb-4">
                 <div class="col-sm-4">
                     <label class="form-label" for="date-from">Date de début</label>
                     <input class="form-control" id="date-from" type="date" name="date_from" value="<?= htmlspecialchars($dateFrom) ?>">
-                    <?php if ($errors['date_from']): ?><div class="text-danger"><?= htmlspecialchars($errors['date_from']) ?></div><?php endif; ?>
+                    <?php if ($errors['date_from']): ?><div class="text-danger small mt-1"><?= htmlspecialchars($errors['date_from']) ?></div><?php endif; ?>
                 </div>
                 <div class="col-sm-4">
                     <label class="form-label" for="date-to">Date de fin</label>
                     <input class="form-control" id="date-to" type="date" name="date_to" value="<?= htmlspecialchars($dateTo) ?>">
-                    <?php if ($errors['date_to']): ?><div class="text-danger"><?= htmlspecialchars($errors['date_to']) ?></div><?php endif; ?>
+                    <?php if ($errors['date_to']): ?><div class="text-danger small mt-1"><?= htmlspecialchars($errors['date_to']) ?></div><?php endif; ?>
                 </div>
-                <div class="col-sm-4">
-                    <button class="btn btn-primary" type="submit">Appliquer</button>
+                <div class="col-sm-4 d-flex gap-2">
+                    <button class="btn btn-primary" type="submit">
+                        <i class="bi bi-funnel"></i>
+                        Appliquer
+                    </button>
                     <a class="btn btn-outline-secondary" href="<?= BASE_URL ?>/gestionnaire/dashboard">Toutes les dates</a>
                 </div>
             </form>
 
             <?php if ($productOrderCounts): ?>
-                <div class="card"><div class="card-body">
-                    <canvas id="product-orders-chart" aria-label="Nombre de commandes par produit" role="img"></canvas>
-                </div></div>
+                <canvas id="product-orders-chart" aria-label="Nombre de commandes par produit" role="img"></canvas>
             <?php else: ?>
-                <p>Aucun produit à afficher.</p>
+                <div class="text-muted text-center py-4">Aucun produit à afficher.</div>
             <?php endif; ?>
         </section>
     </main>
@@ -81,9 +119,10 @@
                     datasets: [{
                         label: 'Nombre de commandes',
                         data: orderCounts,
-                        backgroundColor: 'rgba(13, 110, 253, 0.65)',
-                        borderColor: 'rgb(13, 110, 253)',
-                        borderWidth: 1
+                        backgroundColor: 'rgba(13, 148, 136, 0.72)',
+                        borderColor: 'rgb(13, 148, 136)',
+                        borderWidth: 1,
+                        borderRadius: 6
                     }]
                 },
                 options: {

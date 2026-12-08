@@ -3,35 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Commande - Détail</title>
+    <title>Détail commande — Varotra</title>
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/varotra.css">
     <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
     <?php include_once __DIR__ . '/../../menu/gestionnaire.php'; ?>
 
-    <div class="container mt-5">
-        <h1 class="text-center">Détails de la commande n°<?= e($order['id']) ?></h1>
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Détails de la commande n°<?= e($order['id']) ?></h1>
+                <div class="page-breadcrumb">Accueil / Commandes / <span>Commande #<?= e($order['id']) ?></span></div>
+            </div>
+            <div class="d-flex gap-2">
+                <?php if (!empty($canEdit)): ?>
+                    <a href="<?= BASE_URL ?>/gestionnaire/commands/showForm/<?= e($order['id']) ?>" class="btn btn-primary btn-sm">
+                        <i class="bi bi-pencil"></i>
+                        Modifier
+                    </a>
+                <?php endif; ?>
+                <a href="<?= BASE_URL ?>/gestionnaire/commands" class="btn btn-outline-secondary btn-sm">
+                    <i class="bi bi-arrow-left"></i>
+                    Retour à la liste
+                </a>
+            </div>
+        </div>
 
-        <div class="card mt-4">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h5 class="card-title">Informations de la commande</h5>
-                        <p><strong>Date :</strong> <?= e($order['date_commande']) ?></p>
-                        <p><strong>Montant total :</strong> <?= e(number_format((float)$order['montant_total'], 2, '.', '')) ?> Ar</p>
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="v-card h-100">
+                    <div class="form-section-title">
+                        <i class="bi bi-receipt"></i>
+                        Informations de la commande
                     </div>
-                    <div class="col-md-6">
-                        <h5 class="card-title">Informations du client</h5>
-                        <p><strong>Nom :</strong> <?= e($order['customer_nom']) ?></p>
-                        <p><strong>Email :</strong> <?= e($order['customer_email']) ?></p>
-                        <p><strong>Téléphone :</strong> <?= e($order['customer_telephone']) ?></p>
-                        <p><strong>Adresse :</strong> <?= e($order['customer_adresse']) ?></p>
+                    <div class="detail-list" style="grid-template-columns: 1fr;">
+                        <div class="detail-item">
+                            <div class="detail-item-label">Date</div>
+                            <div class="detail-item-value"><?= e($order['date_commande']) ?></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label">Montant total</div>
+                            <div class="detail-item-value text-primary fs-5"><?= e(number_format((float)$order['montant_total'], 2, '.', '')) ?> Ar</div>
+                        </div>
                     </div>
                 </div>
+            </div>
 
-                <h5 class="mt-4">Lignes de commande</h5>
-                <table class="table table-striped">
+            <div class="col-md-6">
+                <div class="v-card h-100">
+                    <div class="form-section-title">
+                        <i class="bi bi-person"></i>
+                        Informations du client
+                    </div>
+                    <div class="detail-list">
+                        <div class="detail-item">
+                            <div class="detail-item-label">Nom</div>
+                            <div class="detail-item-value"><?= e($order['customer_nom']) ?></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label">Email</div>
+                            <div class="detail-item-value"><?= e($order['customer_email']) ?></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label">Téléphone</div>
+                            <div class="detail-item-value"><?= e($order['customer_telephone']) ?></div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label">Adresse</div>
+                            <div class="detail-item-value"><?= e($order['customer_adresse']) ?></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <div class="px-4 py-3 border-bottom">
+                <h2 class="v-card-title">
+                    <i class="bi bi-list-ul text-primary"></i>
+                    Lignes de commande
+                </h2>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -44,30 +101,23 @@
                     <tbody>
                         <?php if (empty($orderLines)): ?>
                             <tr>
-                                <td colspan="5" class="text-center">Aucune ligne de commande</td>
+                                <td colspan="5" class="text-center text-muted py-4">Aucune ligne de commande</td>
                             </tr>
                         <?php else: ?>
                             <?php foreach ($orderLines as $line): ?>
                                 <tr>
-                                    <td><?= e($line['id']) ?></td>
-                                    <td><?= e($line['product_nom']) ?></td>
-                                    <td><?= e($line['quantite']) ?></td>
+                                    <td class="text-muted">#<?= e($line['id']) ?></td>
+                                    <td class="fw-semibold"><?= e($line['product_nom']) ?></td>
+                                    <td><span class="v-badge v-badge-blue"><?= e($line['quantite']) ?></span></td>
                                     <td><?= e(number_format((float)$line['prix_unitaire'], 2, '.', '')) ?> Ar</td>
-                                    <td><?= e(number_format((float)$line['sous_total'], 2, '.', '')) ?> Ar</td>
+                                    <td class="fw-semibold"><?= e(number_format((float)$line['sous_total'], 2, '.', '')) ?> Ar</td>
                                 </tr>
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </tbody>
                 </table>
-
-                <?php if (!empty($canEdit)): ?>
-                    <a href="<?= BASE_URL ?>/gestionnaire/commands/showForm/<?= e($order['id']) ?>" class="btn btn-primary">Modifier</a>
-                <?php endif; ?>
-            </div>
-            <div class="card-footer">
-                <a href="<?= BASE_URL ?>/gestionnaire/commands" class="btn btn-secondary">Retour à la liste</a>
             </div>
         </div>
-    </div>
+    </main>
 </body>
 </html>

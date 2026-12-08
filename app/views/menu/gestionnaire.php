@@ -1,27 +1,103 @@
-<?php 
+<?php
 require_once __DIR__ . '/../../utils/utils.php';
 $flashSuccess = getFlash('success');
 $flashError = getFlash('error');
+$userName = $_SESSION['user']['nom'] ?? 'Gestionnaire';
 ?>
+<aside class="sidebar" id="appSidebar">
+    <a href="<?= BASE_URL ?>/gestionnaire" class="sidebar-brand">
+        <div class="logo-icon">
+            <i class="bi bi-shop"></i>
+        </div>
+        <div>
+            <div class="brand-name">Varotra</div>
+            <div class="brand-sub">Gestion commerciale</div>
+        </div>
+    </a>
 
-<header>
-    <nav>
-        <a href="<?= BASE_URL ?>/gestionnaire"><button>Accueil</button></a>
-        <a href="<?= BASE_URL ?>/gestionnaire/dashboard"><button>Dashboard</button></a>
-        <a href="<?= BASE_URL ?>/gestionnaire/products"><button>Produits</button></a>
-        <a href="<?= BASE_URL ?>/gestionnaire/clients"><button>Clients</button></a>
-        <a href="<?= BASE_URL ?>/gestionnaire/commands"><button>Commandes</button></a>
-        <a href="<?= BASE_URL ?>/gestionnaire/profile"><button>Profil</button></a>
-        <a href="<?= BASE_URL ?>/logout"><button>Déconnexion</button></a>
+    <div class="sidebar-section">Navigation</div>
+    <nav class="sidebar-nav">
+        <a href="<?= BASE_URL ?>/gestionnaire" class="nav-item">
+            <i class="bi bi-house"></i>
+            <span>Accueil</span>
+        </a>
+        <a href="<?= BASE_URL ?>/gestionnaire/dashboard" class="nav-item">
+            <i class="bi bi-speedometer2"></i>
+            <span>Dashboard</span>
+        </a>
     </nav>
 
-    <?php if ($flashSuccess): ?>
-        <div class="alert alert-success" role="alert">
-            <?= e($flashSuccess) ?>
-        </div>
-    <?php elseif ($flashError): ?>
-        <div class="alert alert-danger" role="alert">
-            <?= e($flashError) ?>
-        </div>
-    <?php endif; ?>
+    <div class="sidebar-section">Commerce</div>
+    <nav class="sidebar-nav">
+        <a href="<?= BASE_URL ?>/gestionnaire/products" class="nav-item">
+            <i class="bi bi-box-seam"></i>
+            <span>Produits</span>
+        </a>
+        <a href="<?= BASE_URL ?>/gestionnaire/clients" class="nav-item">
+            <i class="bi bi-people"></i>
+            <span>Clients</span>
+        </a>
+        <a href="<?= BASE_URL ?>/gestionnaire/commands" class="nav-item">
+            <i class="bi bi-receipt"></i>
+            <span>Commandes</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-section">Compte</div>
+    <nav class="sidebar-nav">
+        <a href="<?= BASE_URL ?>/gestionnaire/profile" class="nav-item">
+            <i class="bi bi-person-circle"></i>
+            <span>Profil</span>
+        </a>
+        <a href="<?= BASE_URL ?>/logout" class="nav-item">
+            <i class="bi bi-box-arrow-right"></i>
+            <span>Déconnexion</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+        <a href="<?= BASE_URL ?>/gestionnaire/profile" class="user-row">
+            <div class="avatar"><?= e(strtoupper(substr((string) $userName, 0, 2))) ?></div>
+            <div class="user-info">
+                <div class="name"><?= e($userName) ?></div>
+                <div class="role">Gestionnaire</div>
+            </div>
+        </a>
+    </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<header class="topbar">
+    <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
+        <i class="bi bi-list fs-5"></i>
+    </button>
+    <div class="topbar-title">Varotra — Gestionnaire</div>
+    <div class="topbar-actions">
+        <a href="<?= BASE_URL ?>/gestionnaire/profile" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-person-circle"></i>
+            <span class="d-none d-sm-inline">Profil</span>
+        </a>
+        <a href="<?= BASE_URL ?>/logout" class="btn btn-sm btn-outline-danger">
+            <i class="bi bi-box-arrow-right"></i>
+            <span class="d-none d-sm-inline">Déconnexion</span>
+        </a>
+    </div>
 </header>
+
+<?php if ($flashSuccess): ?>
+    <div class="app-flash">
+        <div class="alert alert-success d-flex align-items-center gap-2 mb-0" role="alert">
+            <i class="bi bi-check-circle-fill"></i>
+            <span><?= e($flashSuccess) ?></span>
+        </div>
+    </div>
+<?php elseif ($flashError): ?>
+    <div class="app-flash">
+        <div class="alert alert-danger d-flex align-items-center gap-2 mb-0" role="alert">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <span><?= e($flashError) ?></span>
+        </div>
+    </div>
+<?php endif; ?>
+
+<script src="<?= BASE_URL ?>/public/assets/js/varotra.js"></script>
