@@ -20,4 +20,11 @@ class RoleModel {
 
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    public function findAssignableRoles(): array
+    {
+        $query = "SELECT id, libelle FROM role WHERE libelle <> 'admin' ORDER BY libelle";
+
+        return $this->db->query($query)->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
