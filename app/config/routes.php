@@ -12,6 +12,7 @@ use app\controllers\ProductController;
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
+use app\controllers\VisiteurController;
 use flight\Engine;
 use flight\net\Router;
 
@@ -80,6 +81,9 @@ $router->group('', function(Router $router) use ($app) {
 
 		$router->group('/products', function(Router $router) use ($app) {
 			$router->get('/@id', [ProductController::class, 'show']);
+			$router->get('', [ProductController::class, 'list']);
+			$router->get('/deactivate/@id', [ProductController::class, 'basculer']);
+			$router->get('/activate/@id', [ProductController::class, 'basculer']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire'])]);
@@ -109,17 +113,19 @@ $router->group('', function(Router $router) use ($app) {
 
 		$router->group('/products', function(Router $router) use ($app) {
 			$router->get('/@id', [ProductController::class, 'show']);
+			$router->get('', [ProductController::class, 'list']);
+			$router->get('/deactivate/@id', [ProductController::class, 'basculer']);
+			$router->get('/activate/@id', [ProductController::class, 'basculer']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
 
 	$router->group('/visiteur', function(Router $router) use ($app) {
-		$router->get('', function () use ($app) {
-			$app->render('visiteur/index');
-		});
+		$router->get('', [VisiteurController::class, 'index']);
 
 		$router->group('/products', function(Router $router) use ($app) {
 			$router->get('/@id', [ProductController::class, 'show']);
+			$router->get('', [ProductController::class, 'list']);
 		});
 	});
 

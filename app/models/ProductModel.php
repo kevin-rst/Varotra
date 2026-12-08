@@ -13,8 +13,141 @@ class ProductModel {
 
     public function findById($id)
     {
-        $stmt = $this->db->prepare('SELECT * FROM v_product WHERE id = ?');
-        $stmt->execute([$id]);
+        $query = "SELECT * FROM v_product WHERE id = ?";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([(int)$id]);
+
         return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    public function findAll(array $data, int $limit, int $offset): array
+    {
+        $sql = "SELECT * FROM v_product WHERE 1=1";
+
+        $params = [];
+
+        if (!empty($data['search_nom'])) {
+            $sql .= " AND nom LIKE :nom";
+            $params['nom'] = '%' . $data['search_nom'] . '%';
+        }
+
+        if (!empty($data['search_prix'])) {
+            $sql .= " AND prix_unitaire LIKE :prix_unitaire";
+            $params['prix_unitaire'] = '%' . $data['search_prix'] . '%';
+        }
+
+        if (!empty($data['search_category'])) {
+            $sql .= " AND category LIKE :category";
+            $params['category'] = '%' . $data['search_category'] . '%';
+        }
+
+        $stockMin = $data['stock_min'] ?? '';
+        $stockMax = $data['stock_max'] ?? '';
+
+        if ($stockMin !== '' && $stockMax !== '') {
+
+            $sql .= " AND stock BETWEEN :stock_min AND :stock_max";
+            $params['stock_min'] = $stockMin;
+            $params['stock_max'] = $stockMax;
+
+        } elseif ($stockMin !== '') {
+
+            $sql .= " AND stock >= :stock_min";
+            $params['stock_min'] = $stockMin;
+
+        } elseif ($stockMax !== '') {
+
+            $sql .= " AND stock <= :stock_max";
+            $params['stock_max'] = $stockMax;
+        }
+
+        $sql .= " ORDER BY id DESC LIMIT :limit OFFSET :offset";
+
+        $stmt = $this->db->prepare($sql);
+
+        foreach ($params as $key => $value) {
+            $stmt->bindValue(':' . $key, $value);
+        }
+
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function switch($id)
+    {
+        $product = $this->findById($id);
+
+        if ($product['actif'] == 0)
+        {
+            $query = "UPDATE product SET actif = 1 WHERE id = ".$id;
+        } else {
+            $query = "UPDATE product SET actif = 0 WHERE id = ".$id;
+        }
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute();
+    }
+
+    public function countAll(array $data): int
+    {
+        $sql = "SELECT COUNT(*) FROM v_product WHERE 1=1";
+
+        $params = [];
+
+        if (!empty($data['search_nom'])) {
+            $sql .= " AND nom LIKE :nom";
+            $params['nom'] = '%' . $data['search_nom'] . '%';
+        }
+
+        if (!empty($data['search_prix'])) {
+            $sql .= " AND prix_unitaire LIKE :prix_unitaire";
+            $params['prix_unitaire'] = '%' . $data['search_prix'] . '%';
+        }
+
+        if (!empty($data['search_category'])) {
+            $sql .= " AND category LIKE :category";
+            $params['category'] = '%' . $data['search_category'] . '%';
+        }
+
+        $stockMin = $data['stock_min'] ?? '';
+        $stockMax = $data['stock_max'] ?? '';
+
+        if ($stockMin !== '' && $stockMax !== '') {
+
+            $sql .= " AND stock BETWEEN :stock_min AND :stock_max";
+            $params['stock_min'] = $stockMin;
+            $params['stock_max'] = $stockMax;
+
+        } elseif ($stockMin !== '') {
+
+            $sql .= " AND stock >= :stock_min";
+            $params['stock_min'] = $stockMin;
+
+        } elseif ($stockMax !== '') {
+
+            $sql .= " AND stock <= :stock_max";
+            $params['stock_max'] = $stockMax;
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    public function getPaginated($limit, $offset)
+    {
+        $query = "SELECT * FROM v_product LIMIT :limit OFFSET :offset";
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':limit', (int)$limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', (int)$offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
