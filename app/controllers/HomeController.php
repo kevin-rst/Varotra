@@ -1,6 +1,9 @@
 <?php
 
 namespace app\controllers;
+
+require_once __DIR__ . '/../utils/utils.php';
+
 use flight\Engine;
 
 class HomeController {

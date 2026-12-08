@@ -1,7 +1,9 @@
 <?php
 
 namespace app\controllers;
-include_once __DIR__ . '/../utils/utils.php';
+
+require_once __DIR__ . '/../utils/utils.php';
+
 use flight\Engine;
 
 class VisiteurController {

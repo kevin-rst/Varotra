@@ -115,11 +115,11 @@ class OrderCollectionModel {
             return false;
         }
 
-                $query = "SELECT 1
-                                    FROM order_collection oc
-                                    WHERE oc.id = :order_id
-                                        AND oc.user_id = :user_id
-                                    LIMIT 1";
+        $query = "SELECT 1
+        FROM order_collection oc
+        WHERE oc.id = :order_id
+            AND oc.user_id = :user_id
+        LIMIT 1";
 
         $stmt = $this->db->prepare($query);
         $stmt->bindValue(':user_id', $userId, PDO::PARAM_INT);

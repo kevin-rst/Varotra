@@ -55,10 +55,24 @@ class CustomerController {
     {
         $pdo = $this->app->db();
         $model = new CustomerModel($pdo);
+
+        $customer = $model->findById($id);
+        if (!$customer) {
+            $errorController = new ErrorController($this->app);
+            $errorController->notFound();
+            return;
+        }
+
         $model->switch($id);
 
         init_session();
         $role = $_SESSION['user']['role'];
+
+        if ((int) $customer['actif'] === 1) {
+            setFlash('success', 'Client désactivé avec succès.');
+        } else {
+            setFlash('success', 'Client activé avec succès.');
+        }
 
         $this->app->redirect($role . '/clients');
     }

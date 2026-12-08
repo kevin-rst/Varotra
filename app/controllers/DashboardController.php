@@ -2,6 +2,8 @@
 
 namespace app\controllers;
 
+require_once __DIR__ . '/../utils/utils.php';
+
 use app\models\DashboardModel;
 use DateTime;
 use flight\Engine;

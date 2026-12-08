@@ -152,10 +152,24 @@ class ProductController {
     {
         $pdo = $this->app->db();
         $model = new ProductModel($pdo);
+
+        $product = $model->findById($id);
+        if (!$product) {
+            $errorController = new ErrorController($this->app);
+            $errorController->notFound();
+            return;
+        }
+
         $model->switch($id);
 
         init_session();
         $role = $_SESSION['user']['role'];
+
+        if ((int) $product['actif'] === 1) {
+            setFlash('success', 'Produit désactivé avec succès.');
+        } else {
+            setFlash('success', 'Produit activé avec succès.');
+        }
 
         $this->app->redirect($role . '/products');
     }
