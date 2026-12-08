@@ -91,3 +91,8 @@ SELECT
     p.id, p.nom, p.description, p.prix_unitaire, p.actif, c.id AS category_id, c.libelle AS category, p.stock
 FROM product p
 JOIN category c ON p.category_id = c.id;
+
+CREATE VIEW v_order AS
+SELECT o.id, o.customer_id, o.date_commande, o.montant_total, c.nom AS customer_name, c.email AS customer_email
+FROM order_collection o
+JOIN customer c ON o.customer_id = c.id;

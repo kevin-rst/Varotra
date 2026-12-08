@@ -89,9 +89,10 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/deactivate/@id', [ProductController::class, 'basculer']);
 			$router->get('/activate/@id', [ProductController::class, 'basculer']);
 		});
-
-		$router->group('/commands', function(Router $router) use ($app) {
-			$router->get('/@id', [OrderCollectionController::class, 'show']);
+    
+		$router->group('/commands', function(Router $router) {
+      $router->get('/@id', [OrderCollectionController::class, 'show']);
+			$router->get('', [OrderCollectionController::class, 'list']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire'])]);
@@ -126,8 +127,9 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/activate/@id', [ProductController::class, 'basculer']);
 		});
 
-		$router->group('/commands', function(Router $router) use ($app) {
-			$router->get('/@id', [OrderCollectionController::class, 'show']);
+		$router->group('/commandes', function(Router $router) {
+      $router->get('/@id', [OrderCollectionController::class, 'show']);
+			$router->get('', [OrderCollectionController::class, 'list']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
