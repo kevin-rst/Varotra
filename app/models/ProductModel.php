@@ -99,8 +99,8 @@ class ProductModel {
             $params['category'] = '%' . $data['search_category'] . '%';
         }
 
-        $stockMin = $data['stock_min'] ?? '';
-        $stockMax = $data['stock_max'] ?? '';
+        $stockMin = $data['search_stock_min'] ?? '';
+        $stockMax = $data['search_stock_max'] ?? '';
 
         if ($stockMin !== '' && $stockMax !== '') {
 
@@ -171,8 +171,8 @@ class ProductModel {
             $params['category'] = '%' . $data['search_category'] . '%';
         }
 
-        $stockMin = $data['stock_min'] ?? '';
-        $stockMax = $data['stock_max'] ?? '';
+        $stockMin = $data['search_stock_min'] ?? '';
+        $stockMax = $data['search_stock_max'] ?? '';
 
         if ($stockMin !== '' && $stockMax !== '') {
 
