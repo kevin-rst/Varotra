@@ -9,10 +9,11 @@ use app\controllers\ErrorController;
 use app\controllers\CustomerController;
 use app\controllers\ProfileController;
 use app\controllers\ProductController;
+use app\controllers\VisiteurController;
+use app\controllers\OrderCollectionController;
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
-use app\controllers\VisiteurController;
 use flight\Engine;
 use flight\net\Router;
 
@@ -89,6 +90,10 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/activate/@id', [ProductController::class, 'basculer']);
 		});
 
+		$router->group('/commands', function(Router $router) use ($app) {
+			$router->get('/@id', [OrderCollectionController::class, 'show']);
+		});
+
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire'])]);
 
 	$router->group('/utilisateur', function(Router $router) use ($app) {
@@ -119,6 +124,10 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('', [ProductController::class, 'list']);
 			$router->get('/deactivate/@id', [ProductController::class, 'basculer']);
 			$router->get('/activate/@id', [ProductController::class, 'basculer']);
+		});
+
+		$router->group('/commands', function(Router $router) use ($app) {
+			$router->get('/@id', [OrderCollectionController::class, 'show']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
