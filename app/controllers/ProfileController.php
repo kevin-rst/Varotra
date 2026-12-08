@@ -1,0 +1,139 @@
+<?php
+
+namespace app\controllers;
+
+require_once __DIR__ . '/../utils/utils.php';
+
+use flight\Engine;
+use app\models\UserModel;
+use app\models\NotificationModel;
+use app\services\Validator;
+
+class ProfileController {
+    protected Engine $app;
+
+    public function __construct($app) 
+    {
+        $this->app = $app;
+    }
+
+    public function index() 
+    {
+        init_session();
+
+        $userModel = new UserModel($this->app->db());
+
+        $utilisateur = $userModel->findById($_SESSION['user']['id']); 
+
+        $role = $_SESSION['user']['role'];
+        $this->app->render($role . '/profiles/index', [
+            'utilisateur' => $utilisateur
+        ]);
+    }
+
+    public function showForm($id) 
+    {
+        init_session();
+
+        $userModel = new UserModel($this->app->db());
+        $utilisateur = $userModel->findById($id);
+
+        if (!$utilisateur) {
+            $errorController = new ErrorController($this->app);
+            $errorController->notFound();
+            return;
+        }
+
+        $role = $_SESSION['user']['role'];
+        $this->app->render($role . '/profiles/form', [
+            'values' => ['id' => $utilisateur['id'], 'nom' => $utilisateur['nom'], 'email' => $utilisateur['email'], 'confirm_password' => ''],
+            'errors' => ['nom' => '', 'email' => '', 'confirm_password' => ''],
+            'success' => false
+        ]);
+    }
+
+    public function showMdpForm($id)
+    {
+        init_session();
+
+        $userModel = new UserModel($this->app->db());
+        $utilisateur = $userModel->findById($id);
+
+        if (!$utilisateur) {
+            $errorController = new ErrorController($this->app);
+            $errorController->notFound();
+            return;
+        }
+
+        $role = $_SESSION['user']['role'];
+        $this->app->render($role . '/profiles/mdp_form', [
+            'values' => ['id' => $utilisateur['id'], 'current_password' => '', 'new_password' => '', 'confirm_new_password' => ''],
+            'errors' => ['current_password' => '', 'new_password' => '', 'confirm_new_password' => ''],
+            'success' => false
+        ]);
+    }
+
+    public function save()
+    {
+        $userModel = new UserModel($this->app->db());
+
+        $request = $this->app->request();
+        $input = [
+            'id' => $request->data->id,
+            'nom' => $request->data->nom,
+            'email' => $request->data->email,
+            'confirm_password' => $request->data->confirm_password
+        ];
+
+        $res = Validator::validateProfile($input, $userModel);
+        
+        init_session();
+        $role = $_SESSION['user']['role'];
+
+        if ($res['ok']) {
+            $userModel->updateProfile($res['values']);
+
+            setFlash('success', 'Profil modifié avec succès.');
+            $this->app->redirect($role . '/profile');
+            return;
+        }
+
+        $this->app->render($role . '/profiles/form', [
+            'values' => $res['values'],
+            'errors' => $res['errors'],
+            'success' => false
+        ]);
+    }
+
+    public function saveMdp()
+    {
+        $userModel = new UserModel($this->app->db());
+
+        $request = $this->app->request();
+        $input = [
+            'id' => $request->data->id,
+            'current_password' => $request->data->current_password,
+            'new_password' => $request->data->new_password,
+            'confirm_new_password' => $request->data->confirm_new_password
+        ];
+
+        $res = Validator::validateMdp($input, $userModel);
+        
+        init_session();
+        $role = $_SESSION['user']['role'];
+
+        if ($res['ok']) {
+            $userModel->updatePasswordById($res['values']['id'], password_hash($res['values']['new_password'], PASSWORD_DEFAULT));
+
+            setFlash('success', 'Mot de passe changé avec succès.');
+            $this->app->redirect($role . '/profile');
+            return;
+        }
+
+        $this->app->render($role . '/profiles/mdp_form', [
+            'values' => $res['values'],
+            'errors' => $res['errors'],
+            'success' => false
+        ]);
+    }
+}

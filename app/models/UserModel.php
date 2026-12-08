@@ -21,7 +21,7 @@ class UserModel {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function updateProfil($values) 
+    public function updateProfile($values) 
     {
         $query = "UPDATE user SET nom = ?, email = ? WHERE id = ?";
 
@@ -77,5 +77,13 @@ class UserModel {
 
         $stmt = $this->db->prepare($query);
         return $stmt->execute([$newPasswordHash, (string)$email]);
+    }
+
+    public function updatePasswordById($id, $newPasswordHash)
+    {
+        $query = "UPDATE user SET mot_de_passe = ? WHERE id = ?";
+
+        $stmt = $this->db->prepare($query);
+        return $stmt->execute([$newPasswordHash, (int)$id]);
     }
 }
