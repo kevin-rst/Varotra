@@ -12,6 +12,7 @@ use app\controllers\ProductController;
 use app\controllers\VisiteurController;
 use app\controllers\OrderCollectionController;
 use app\controllers\DashboardController;
+use app\controllers\AuditLogController;
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
@@ -49,6 +50,7 @@ $router->group('', function(Router $router) use ($app) {
 			$app->render('admin/index');
 		});
 		$router->get('/dashboard', [DashboardController::class, 'admin']);
+		$router->get('/logs', [AuditLogController::class, 'list']);
 
 		$router->group('/profile', function(Router $router) {
 			$router->get('', [ProfileController::class, 'index']);
@@ -58,6 +60,11 @@ $router->group('', function(Router $router) use ($app) {
 			$router->post('/saveMdp', [ProfileController::class, 'saveMdp']);
 		});
 		
+		$router->group('/logs', function(Router $router) {
+			$router->get('', [AuditLogController::class, 'index']);
+			$router->get('/show/@id', [AuditLogController::class, 'show']);
+		});
+
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['admin'])]);
 
 	$router->group('/gestionnaire', function(Router $router) use ($app) {
