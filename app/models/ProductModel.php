@@ -54,12 +54,13 @@ class ProductModel {
 
     public function update($values)
     {
-        $stmt = $this->db->prepare('UPDATE product SET nom = ?, description = ?, prix_unitaire = ?, category_id = ? WHERE id = ?');
+        $stmt = $this->db->prepare('UPDATE product SET nom = ?, description = ?, prix_unitaire = ?, category_id = ?, stock = ? WHERE id = ?');
         return $stmt->execute([
             $values['nom'],
             $values['description'],
             $values['prix_unitaire'],
             $values['category_id'],
+            $values['stock'],
             $values['id']
         ]);
     }
@@ -71,7 +72,7 @@ class ProductModel {
             $query = "INSERT INTO audit_log (user_id, action, date_action) VALUES (?, ?, datetime('now'))";
 
             $stmt = $this->db->prepare($query);
-            $action = 'Modification du produit ID: ' . $values['id'] . " - Nouveau nom: " . $values['nom'] . "(Description: " . $values['description'] . ", Prix unitaire: " . $values['prix_unitaire'] . ", Catégorie ID: " . $values['category_id'] . ")";
+            $action = 'Modification du produit ID: ' . $values['id'] . " - Nouveau nom: " . $values['nom'] . "(Description: " . $values['description'] . ", Prix unitaire: " . $values['prix_unitaire'] . ", Catégorie ID: " . $values['category_id'] . ", Stock: " . $values['stock'] . ")";
 
             $stmt->execute([$userId, $action]);
         }

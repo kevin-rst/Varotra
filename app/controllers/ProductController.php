@@ -57,7 +57,7 @@ class ProductController {
             $this->app->render($role . '/products/form', [
                 'categories' => $categories,
                 'values' => $product,
-                'errors' => ['nom' => '', 'description' => '', 'prix_unitaire' => '', 'category_id' => ''],
+                'errors' => ['nom' => '', 'description' => '', 'prix_unitaire' => '', 'category_id' => '', 'stock' => ''],
                 'success' => false
             ]);
             return;
@@ -81,7 +81,8 @@ class ProductController {
             'nom' => $request->data->nom,
             'description' => $request->data->description,
             'prix_unitaire' => $request->data->prix_unitaire,
-            'category_id' => $request->data->category_id
+            'category_id' => $request->data->category_id,
+            'stock' => $request->data->stock
         ];
 
         $res = ProductValidator::validate($input, $model);

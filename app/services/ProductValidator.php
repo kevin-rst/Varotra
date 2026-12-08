@@ -13,7 +13,8 @@ class ProductValidator
             'nom' => '',
             'description' => '',
             'prix_unitaire' => '',
-            'category_id' => ''
+            'category_id' => '',
+            'stock' => ''
         ];
 
         $values = [
@@ -21,7 +22,8 @@ class ProductValidator
             'nom' => trim((string)$input['nom'] ?? ''),
             'description' => trim((string)$input['description'] ?? ''),
             'prix_unitaire' => $input['prix_unitaire'] ?? 0.0,
-            'category_id' => $input['category_id'] ?? null
+            'category_id' => $input['category_id'] ?? null,
+            'stock' => $input['stock'] ?? 0
         ];
 
         if (empty($values['nom'])) {
@@ -42,6 +44,10 @@ class ProductValidator
 
         if (empty($values['category_id'])) {
             $errors['category_id'] = 'La catégorie est requise.';
+        }
+
+        if (!is_numeric($values['stock']) || $values['stock'] < 0) {
+            $errors['stock'] = 'Le stock doit être un nombre positif ou nul.';
         }
 
         if ($productModel) {

@@ -42,6 +42,17 @@
                     <?= e($errors['prix_unitaire'] ?? '') ?>
                 </div>
             </div>
+
+            <?php if ($values['id']): ?>
+                <div class="mb-3">
+                    <label for="stock" class="form-label">Stock</label>
+                    <input type="number" class="form-control <?= cls_invalid($errors, 'stock') ?>" id="stock" name="stock" value="<?= e($values['stock']) ?>" required>
+                    <div class="invalid-feedback">
+                        <?= e($errors['stock'] ?? '') ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+
             <div class="mb-3">
                 <label for="category_id" class="form-label">Catégorie</label>
                 <select class="form-select <?= cls_invalid($errors, 'category_id') ?>" id="category_id" name="category_id" required>

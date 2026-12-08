@@ -11,7 +11,7 @@
     <?php include_once __DIR__ . '/../../menu/visiteur.php'; ?>
     <h1>Liste des produits</h1>
 
-    <form method="GET" action="<?= BASE_URL ?>/utilisateur/products">
+    <form method="GET" action="<?= BASE_URL ?>/visiteur/products">
         <label for="search-name">Nom :</label>
         <input type="text" name="search_nom" placeholder="Rechercher par nom" value="<?= isset($_GET['search_nom']) ? htmlspecialchars($_GET['search_nom']) : '' ?>">
         

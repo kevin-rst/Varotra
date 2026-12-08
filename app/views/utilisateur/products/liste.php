@@ -30,10 +30,6 @@
         <button type="submit">Rechercher</button>
     </form>
 
-    <br><br>
-    <button><a href="<?= BASE_URL ?>/utilisateur/products/showForm">Ajouter un produit</a></button>
-    <br><br>
-
     <table class="table table-striped js-sortable">
         <thead>
             <tr>
@@ -42,7 +38,6 @@
                 <th>PU</th>
                 <th>Category</th>
                 <th>Stock</th>
-                <th>Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -53,14 +48,6 @@
                     <td><?= htmlspecialchars($product['prix_unitaire']) ?></td>
                     <td><?= htmlspecialchars($product['category']) ?></td>
                     <td><?= htmlspecialchars($product['stock']) ?></td>
-                    <td>
-                        <a href="<?= BASE_URL ?>/utilisateur/products/showForm/<?= $product['id'] ?>">Modifier</a>
-                        <?php if ($product['actif']): ?>
-                            <a href="<?= BASE_URL ?>/utilisateur/products/deactivate/<?= $product['id'] ?>">Désactiver</a>
-                        <?php else: ?>
-                            <a href="<?= BASE_URL ?>/utilisateur/products/activate/<?= $product['id'] ?>">Activer</a>
-                        <?php endif; ?>
-                    </td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
