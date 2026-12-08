@@ -8,6 +8,7 @@
     <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
+    <?php include_once __DIR__ . '/../../menu/utilisateur.php'; ?>
     <h1>Liste des clients</h1>
 
     <form method="GET" action="<?= BASE_URL ?>/utilisateur/clients">
