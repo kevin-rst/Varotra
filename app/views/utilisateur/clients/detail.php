@@ -22,9 +22,11 @@
 
                 <div>
                     <a href="<?= BASE_URL ?>/utilisateur/clients/showForm/<?= e($client['id']) ?>"><button>Modifier</button></a>
-                    <a href="<?= BASE_URL ?>/utilisateur/clients/basculer-statut">
-                        <button><?= $client['actif'] ? 'Désactiver' : 'Activer' ?></button>
-                    </a>
+                    <?php if ($client['actif']): ?>
+                        <a href="<?= BASE_URL ?>/utilisateur/clients/deactivate/<?= $client['id'] ?>">Désactiver</a>
+                    <?php else: ?>
+                        <a href="<?= BASE_URL ?>/utilisateur/clients/activate/<?= $client['id'] ?>">Activer</a>
+                    <?php endif; ?>
                 </div>
             </div>
 

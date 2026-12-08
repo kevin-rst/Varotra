@@ -27,6 +27,10 @@
         <button type="submit">Rechercher</button>
     </form>
 
+    <br><br>
+    <button><a href="<?= BASE_URL ?>/gestionnaire/clients/showForm">Ajouter un client</a></button>
+    <br><br>
+
     <table class="table table-striped js-sortable">
         <thead>
             <tr>
@@ -41,17 +45,17 @@
         <tbody>
             <?php foreach ($customers as $customer): ?>
                 <tr>
-                    <td><?= htmlspecialchars($customer['id']) ?></td>
+                    <td><a href="<?= BASE_URL ?>/gestionnaire/clients/<?= htmlspecialchars($customer['id']) ?>"><?= htmlspecialchars($customer['id']) ?></a></td>
                     <td><?= htmlspecialchars($customer['nom']) ?></td>
                     <td><?= htmlspecialchars($customer['email']) ?></td>
                     <td><?= htmlspecialchars($customer['telephone']) ?></td>
                     <td><?= htmlspecialchars($customer['adresse']) ?></td>
                     <td>
-                        <a href="/gestionnaire/clients/edit/<?= $customer['id'] ?>">Modifier</a>
+                        <a href="<?= BASE_URL ?>/gestionnaire/clients/showForm/<?= $customer['id'] ?>">Modifier</a>
                         <?php if ($customer['actif']): ?>
-                            <a href="/gestionnaire/clients/deactivate/<?= $customer['id'] ?>">Désactiver</a>
+                            <a href="<?= BASE_URL ?>/gestionnaire/clients/deactivate/<?= $customer['id'] ?>">Désactiver</a>
                         <?php else: ?>
-                            <a href="/gestionnaire/clients/activate/<?= $customer['id'] ?>">Activer</a>
+                            <a href="<?= BASE_URL ?>/gestionnaire/clients/activate/<?= $customer['id'] ?>">Activer</a>
                         <?php endif; ?>
                     </td>
                 </tr>

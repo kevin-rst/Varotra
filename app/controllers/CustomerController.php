@@ -3,6 +3,8 @@
 namespace app\controllers;
 use flight\Engine;
 use app\models\CustomerModel;
+use app\models\OrderCollectionModel;
+use app\services\CustomerValidator;
 require_once __DIR__ . '/../utils/utils.php';
 
 class CustomerController {
