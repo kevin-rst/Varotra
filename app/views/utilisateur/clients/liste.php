@@ -57,6 +57,35 @@
             <?php endforeach; ?>
         </tbody>
     </table>
+    <nav>
+        <ul class="pagination">
+
+            <li class="page-item <?= $page <= 1 ? 'disabled' : '' ?>">
+                <a class="page-link"
+                href="?page=<?= $page - 1 ?>">
+                    Précédent
+                </a>
+            </li>
+
+            <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+
+                <li class="page-item <?= $page == $i ? 'active' : '' ?>">
+                    <a class="page-link" href="?page=<?= $i ?>">
+                        <?= $i ?>
+                    </a>
+                </li>
+
+            <?php endfor; ?>
+
+            <li class="page-item <?= $page >= $totalPages ? 'disabled' : '' ?>">
+                <a class="page-link"
+                href="?page=<?= $page + 1 ?>">
+                    Suivant
+                </a>
+            </li>
+
+        </ul>
+    </nav>
     <script src="<?= BASE_URL ?>/public/assets/js/sort.js"></script>
 </body>
 </html>

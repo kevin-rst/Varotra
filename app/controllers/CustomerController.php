@@ -13,27 +13,39 @@ class CustomerController {
         $this->app = $app;
     }
 
-    public function list() 
+    public function list()
     {
         $pdo = $this->app->db();
-
         $req = $this->app->request();
 
         $data = [
-            'search_nom' => $req->query->search_nom,
-            'search_email' => $req->query->search_email,
-            'search_telephone' => $req->query->search_telephone,
-            'search_adresse' => $req->query->search_adresse,
+            'search_nom' => $req->query->search_nom ?? '',
+            'search_email' => $req->query->search_email ?? '',
+            'search_telephone' => $req->query->search_telephone ?? '',
+            'search_adresse' => $req->query->search_adresse ?? '',
         ];
 
+        $limit = 1;
+        $page = max(1, (int) ($req->query->page ?? 1));
+
         $model = new CustomerModel($pdo);
-        $customers = $model->findAll($data);
+
+        $totalCustomers = $model->countAll($data);
+        $totalPages = (int) ceil($totalCustomers / $limit);
+        $page = min($page, max(1, $totalPages));
+        $offset = ($page - 1) * $limit;
+
+        $customers = $model->findAll($data, $limit, $offset);
 
         init_session();
         $role = $_SESSION['user']['role'];
 
         $this->app->render($role . '/clients/liste', [
             'customers' => $customers,
+            'page' => $page,
+            'totalPages' => $totalPages,
+            'totalCustomers' => $totalCustomers,
+            'filters' => $data,
         ]);
     }
 

@@ -11,37 +11,42 @@ class CustomerModel {
         $this->db = $db;
     }
 
-    public function findAll($data) 
+    public function findAll($data, $limit, $offset)
     {
-        $query = "SELECT * FROM customer WHERE 1=1";
+        $sql = "SELECT * FROM customer WHERE 1=1";
+
+        $params = [];
 
         if (!empty($data['search_nom'])) {
-            $query .= " AND nom LIKE :nom";
-        }
-        if (!empty($data['search_email'])) {
-            $query .= " AND email LIKE :email";
-        }
-        if (!empty($data['search_telephone'])) {
-            $query .= " AND telephone LIKE :telephone";
-        }
-        if (!empty($data['search_adresse'])) {
-            $query .= " AND adresse LIKE :adresse";
+            $sql .= " AND nom LIKE :nom";
+            $params['nom'] = '%' . $data['search_nom'] . '%';
         }
 
-        $stmt = $this->db->prepare($query);
-        
-        if (!empty($data['search_nom'])) {
-            $stmt->bindValue(':nom', '%' . $data['search_nom'] . '%');
-        }
         if (!empty($data['search_email'])) {
-            $stmt->bindValue(':email', '%' . $data['search_email'] . '%');
+            $sql .= " AND email LIKE :email";
+            $params['email'] = '%' . $data['search_email'] . '%';
         }
+
         if (!empty($data['search_telephone'])) {
-            $stmt->bindValue(':telephone', '%' . $data['search_telephone'] . '%');
+            $sql .= " AND telephone LIKE :telephone";
+            $params['telephone'] = '%' . $data['search_telephone'] . '%';
         }
+
         if (!empty($data['search_adresse'])) {
-            $stmt->bindValue(':adresse', '%' . $data['search_adresse'] . '%');
+            $sql .= " AND adresse LIKE :adresse";
+            $params['adresse'] = '%' . $data['search_adresse'] . '%';
         }
+
+        $sql .= " ORDER BY id DESC LIMIT :limit OFFSET :offset";
+
+        $stmt = $this->db->prepare($sql);
+
+        foreach ($params as $key => $value) {
+            $stmt->bindValue(':' . $key, $value);
+        }
+
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
 
         $stmt->execute();
 
@@ -70,5 +75,48 @@ class CustomerModel {
 
         $stmt = $this->db->prepare($query);
         $stmt->execute();
+    }
+
+    public function countAll(array $data): int
+    {
+        $sql = "SELECT COUNT(*) FROM customer WHERE 1=1";
+
+        $params = [];
+
+        if (!empty($data['search_nom'])) {
+            $sql .= " AND nom LIKE :nom";
+            $params['nom'] = '%' . $data['search_nom'] . '%';
+        }
+
+        if (!empty($data['search_email'])) {
+            $sql .= " AND email LIKE :email";
+            $params['email'] = '%' . $data['search_email'] . '%';
+        }
+
+        if (!empty($data['search_telephone'])) {
+            $sql .= " AND telephone LIKE :telephone";
+            $params['telephone'] = '%' . $data['search_telephone'] . '%';
+        }
+
+        if (!empty($data['search_adresse'])) {
+            $sql .= " AND adresse LIKE :adresse";
+            $params['adresse'] = '%' . $data['search_adresse'] . '%';
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+
+        return (int) $stmt->fetchColumn();
+    }
+
+    public function getPaginated($limit, $offset)
+    {
+        $query = "SELECT * FROM customer LIMIT :limit OFFSET :offset";
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':limit', (int)$limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', (int)$offset, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
