@@ -33,6 +33,17 @@ INSERT INTO customer (
     'Ambohimalaza Miray'
 );
 
+
+INSERT INTO customer (
+    nom, email, telephone, adresse
+) VALUES
+(
+    'Maria',
+    'maria@gmail.com',
+    '0330000001',
+    'Ambohimalaza Miray'
+);
+
 INSERT INTO category (libelle) VALUES ("Électronique"), ("Vêtements"), ("Maison"), ("Livres");
 
 INSERT INTO product (

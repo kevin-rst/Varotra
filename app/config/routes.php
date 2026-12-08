@@ -65,6 +65,9 @@ $router->group('', function(Router $router) use ($app) {
 			$router->post('', [CustomerController::class, 'save']);
 			$router->get('/showForm/@id', [CustomerController::class, 'showForm']);
 			$router->get('/@id', [CustomerController::class, 'show']);
+			$router->get('', [CustomerController::class, 'list']);
+			$router->get('/deactivate/@id', [CustomerController::class, 'basculer']);
+			$router->get('/activate/@id', [CustomerController::class, 'basculer']);
 		});
 
 		$router->group('/profile', function(Router $router) {
@@ -91,6 +94,9 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/showForm', [CustomerController::class, 'showForm']);
 			$router->get('/showForm/@id', [CustomerController::class, 'showForm']);
 			$router->get('/@id', [CustomerController::class, 'show']);
+			$router->get('', [CustomerController::class, 'list']);
+			$router->get('/deactivate/@id', [CustomerController::class, 'basculer']);
+			$router->get('/activate/@id', [CustomerController::class, 'basculer']);
 		});
 
 		$router->group('/profile', function(Router $router) {
