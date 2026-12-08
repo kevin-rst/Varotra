@@ -21,7 +21,8 @@ CREATE TABLE customer (
     nom VARCHAR(20) NOT NULL,
     email VARCHAR(50) NOT NULL UNIQUE,
     telephone VARCHAR(15) NOT NULL UNIQUE,
-    adresse VARCHAR(100) NOT NULL
+    adresse VARCHAR(100) NOT NULL,
+    actif BOOLEAN NOT NULL DEFAULT 1 CHECK (actif IN (0, 1))
 );
 
 CREATE TABLE category (
@@ -81,3 +82,6 @@ CREATE TABLE suppression_client (
     FOREIGN KEY (user_id) REFERENCES user(id),
     FOREIGN KEY (customer_id) REFERENCES customer(id)
 );
+
+ALTER TABLE product ADD COLUMN actif BOOLEAN NOT NULL DEFAULT 1 CHECK (actif IN (0, 1));
+ALTER TABLE customer ADD COLUMN actif BOOLEAN NOT NULL DEFAULT 1 CHECK (actif IN (0, 1));
