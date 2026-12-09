@@ -27,7 +27,7 @@ class CustomerController {
             'search_adresse' => $req->query->search_adresse ?? '',
         ];
 
-        $limit = 1;
+        $limit = 10;
         $page = max(1, (int) ($req->query->page ?? 1));
 
         $model = new CustomerModel($pdo);

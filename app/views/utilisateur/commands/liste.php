@@ -3,92 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste des commandes</title>
+    <title>Liste des commandes — Varotra</title>
     <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/varotra.css">
     <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
 </head>
 <body>
     <?php include_once __DIR__ . '/../../menu/utilisateur.php'; ?>
-    <h1>Liste des commandes</h1>
 
-    <button><a href="<?= BASE_URL ?>/utilisateur/commands/showForm">Ajouter une commande</a></button>
-    <br><br>
+    <main>
+        <div class="page-header">
+            <div>
+                <h1>Liste des commandes</h1>
+                <div class="page-breadcrumb">Accueil / <span>Commandes</span></div>
+            </div>
+            <a href="<?= BASE_URL ?>/utilisateur/commands/showForm" class="btn btn-primary btn-sm">
+                <i class="bi bi-plus-lg"></i>
+                Ajouter une commande
+            </a>
+        </div>
 
-    <form method="GET" action="<?= BASE_URL ?>/utilisateur/commands">
-        <label for="search-customer-name">Nom du client :</label>
-        <input id="search-customer-name" type="text" name="search_customer_name" value="<?= htmlspecialchars($filters['search_customer_name']) ?>">
-        <?php if ($errors['search_customer_name']): ?><span class="text-danger"><?= htmlspecialchars($errors['search_customer_name']) ?></span><?php endif; ?>
+        <div class="v-card mb-4">
+            <form method="GET" action="<?= BASE_URL ?>/utilisateur/commands" class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label for="search-customer-name" class="form-label">Nom du client</label>
+                    <input id="search-customer-name" class="form-control" type="text" name="search_customer_name" value="<?= htmlspecialchars($filters['search_customer_name']) ?>" placeholder="Rechercher un client">
+                    <?php if ($errors['search_customer_name']): ?><div class="text-danger small mt-1"><?= htmlspecialchars($errors['search_customer_name']) ?></div><?php endif; ?>
+                </div>
+                <div class="col-md-2">
+                    <label for="search-date-from" class="form-label">Du</label>
+                    <input id="search-date-from" class="form-control" type="date" name="search_date_from" value="<?= htmlspecialchars($filters['search_date_from']) ?>">
+                    <?php if ($errors['search_date_from']): ?><div class="text-danger small mt-1"><?= htmlspecialchars($errors['search_date_from']) ?></div><?php endif; ?>
+                </div>
+                <div class="col-md-2">
+                    <label for="search-date-to" class="form-label">Au</label>
+                    <input id="search-date-to" class="form-control" type="date" name="search_date_to" value="<?= htmlspecialchars($filters['search_date_to']) ?>">
+                    <?php if ($errors['search_date_to']): ?><div class="text-danger small mt-1"><?= htmlspecialchars($errors['search_date_to']) ?></div><?php endif; ?>
+                </div>
+                <div class="col-md-2">
+                    <label for="search-total-min" class="form-label">Montant min.</label>
+                    <input id="search-total-min" class="form-control" type="number" min="0" step="0.01" name="search_total_min" value="<?= htmlspecialchars($filters['search_total_min']) ?>" placeholder="0.00">
+                    <?php if ($errors['search_total_min']): ?><div class="text-danger small mt-1"><?= htmlspecialchars($errors['search_total_min']) ?></div><?php endif; ?>
+                </div>
+                <div class="col-md-2">
+                    <label for="search-total-max" class="form-label">Montant max.</label>
+                    <input id="search-total-max" class="form-control" type="number" min="0" step="0.01" name="search_total_max" value="<?= htmlspecialchars($filters['search_total_max']) ?>" placeholder="0.00">
+                    <?php if ($errors['search_total_max']): ?><div class="text-danger small mt-1"><?= htmlspecialchars($errors['search_total_max']) ?></div><?php endif; ?>
+                </div>
+                <div class="col-12 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="bi bi-funnel"></i>
+                        Filtrer
+                    </button>
+                    <a href="<?= BASE_URL ?>/utilisateur/commands" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Effacer les filtres
+                    </a>
+                </div>
+            </form>
+        </div>
 
-        <label for="search-date-from">Du :</label>
-        <input id="search-date-from" type="date" name="search_date_from" value="<?= htmlspecialchars($filters['search_date_from']) ?>">
-        <?php if ($errors['search_date_from']): ?><span class="text-danger"><?= htmlspecialchars($errors['search_date_from']) ?></span><?php endif; ?>
-
-        <label for="search-date-to">Au :</label>
-        <input id="search-date-to" type="date" name="search_date_to" value="<?= htmlspecialchars($filters['search_date_to']) ?>">
-        <?php if ($errors['search_date_to']): ?><span class="text-danger"><?= htmlspecialchars($errors['search_date_to']) ?></span><?php endif; ?>
-
-        <label for="search-total-min">Montant min. :</label>
-        <input id="search-total-min" type="number" min="0" step="0.01" name="search_total_min" value="<?= htmlspecialchars($filters['search_total_min']) ?>">
-        <?php if ($errors['search_total_min']): ?><span class="text-danger"><?= htmlspecialchars($errors['search_total_min']) ?></span><?php endif; ?>
-
-        <label for="search-total-max">Montant max. :</label>
-        <input id="search-total-max" type="number" min="0" step="0.01" name="search_total_max" value="<?= htmlspecialchars($filters['search_total_max']) ?>">
-        <?php if ($errors['search_total_max']): ?><span class="text-danger"><?= htmlspecialchars($errors['search_total_max']) ?></span><?php endif; ?>
-
-        <button type="submit">Filtrer</button>
-        <a href="<?= BASE_URL ?>/utilisateur/commands">Effacer les filtres</a>
-    </form>
-
-    <p><?= (int) $totalOrders ?> commande(s)</p>
-    <table class="table table-striped js-sortable">
-        <thead>
-            <tr>
-                <th data-type="number">N° commande</th>
-                <th>Client</th>
-                <th data-type="date">Date</th>
-                <th data-type="number">Montant total</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($orders as $order): ?>
-                <tr>
-                    <td><a href="<?= BASE_URL ?>/utilisateur/commands/<?= $order['id'] ?>"><?= htmlspecialchars((string) $order['id']) ?></a></td>
-                    <td><?= htmlspecialchars((string) $order['customer_name']) ?></td>
-                    <td><?= htmlspecialchars($order['date_commande']) ?></td>
-                    <td><?= htmlspecialchars((string) $order['montant_total']) ?></td>
-                    <td>
-                        <a href="<?= BASE_URL ?>/utilisateur/commands/<?= $order['id'] ?>">Voir</a>
-                        <?php if (!empty($order['can_edit'])): ?>
-                            <a href="<?= BASE_URL ?>/utilisateur/commands/showForm/<?= $order['id'] ?>">Modifier</a>
+        <div class="table-card">
+            <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom bg-light">
+                <span class="small fw-semibold text-muted"><?= (int) $totalOrders ?> commande(s)</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle js-sortable">
+                    <thead>
+                        <tr>
+                            <th data-type="number">N° commande</th>
+                            <th>Client</th>
+                            <th data-type="date">Date</th>
+                            <th data-type="number">Montant total</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($orders as $order): ?>
+                            <tr>
+                                <td><a href="<?= BASE_URL ?>/utilisateur/commands/<?= $order['id'] ?>" class="fw-semibold text-decoration-none">#<?= htmlspecialchars((string) $order['id']) ?></a></td>
+                                <td class="fw-semibold"><?= htmlspecialchars($order['customer_name']) ?></td>
+                                <td class="text-muted"><?= htmlspecialchars($order['date_commande']) ?></td>
+                                <td><span class="v-badge v-badge-teal"><?= htmlspecialchars((string) $order['montant_total']) ?></span></td>
+                                <td>
+                                    <div class="td-actions">
+                                        <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/commands/<?= $order['id'] ?>" title="Voir">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                        <?php if (!empty($order['can_edit'])): ?>
+                                            <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/commands/showForm/<?= $order['id'] ?>" title="Modifier">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+                                        <?php endif; ?>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        <?php if (!$orders): ?>
+                            <tr><td colspan="5" class="text-center text-muted py-4">Aucune commande trouvée.</td></tr>
                         <?php endif; ?>
-                    </td>
-                </tr>
-            <?php endforeach; ?>
-            <?php if (!$orders): ?>
-                <tr><td colspan="5">Aucune commande trouvée.</td></tr>
-            <?php endif; ?>
-        </tbody>
-    </table>
+                    </tbody>
+                </table>
+            </div>
 
-    <nav aria-label="Pagination des commandes">
-        <ul class="pagination">
-            <?php $previousQuery = http_build_query(array_merge($filters, ['page' => max(1, $page - 1)])); ?>
-            <li class="page-item <?= $page <= 1 ? 'disabled' : '' ?>">
-                <a class="page-link" href="?<?= htmlspecialchars($previousQuery) ?>">Précédent</a>
-            </li>
-            <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-                <?php $pageQuery = http_build_query(array_merge($filters, ['page' => $i])); ?>
-                <li class="page-item <?= $page === $i ? 'active' : '' ?>">
-                    <a class="page-link" href="?<?= htmlspecialchars($pageQuery) ?>"><?= $i ?></a>
-                </li>
-            <?php endfor; ?>
-            <?php $nextQuery = http_build_query(array_merge($filters, ['page' => min($totalPages, $page + 1)])); ?>
-            <li class="page-item <?= $page >= $totalPages ? 'disabled' : '' ?>">
-                <a class="page-link" href="?<?= htmlspecialchars($nextQuery) ?>">Suivant</a>
-            </li>
-        </ul>
-    </nav>
+            <div class="d-flex align-items-center justify-content-between px-3 py-3 border-top flex-wrap gap-2">
+                <span class="small text-muted">Page <?= (int) $page ?> sur <?= max(1, (int) $totalPages) ?></span>
+                <nav aria-label="Pagination des commandes">
+                    <ul class="pagination pagination-sm mb-0">
+                        <?php $previousQuery = http_build_query(array_merge($filters, ['page' => max(1, $page - 1)])); ?>
+                        <li class="page-item <?= $page <= 1 ? 'disabled' : '' ?>">
+                            <a class="page-link" href="?<?= htmlspecialchars($previousQuery) ?>">Précédent</a>
+                        </li>
+                        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
+                            <?php $pageQuery = http_build_query(array_merge($filters, ['page' => $i])); ?>
+                            <li class="page-item <?= $page === $i ? 'active' : '' ?>">
+                                <a class="page-link" href="?<?= htmlspecialchars($pageQuery) ?>"><?= $i ?></a>
+                            </li>
+                        <?php endfor; ?>
+                        <?php $nextQuery = http_build_query(array_merge($filters, ['page' => min($totalPages, $page + 1)])); ?>
+                        <li class="page-item <?= $page >= $totalPages ? 'disabled' : '' ?>">
+                            <a class="page-link" href="?<?= htmlspecialchars($nextQuery) ?>">Suivant</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
     <script src="<?= BASE_URL ?>/public/assets/js/sort.js"></script>
 </body>
 </html>

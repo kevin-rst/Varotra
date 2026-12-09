@@ -86,6 +86,7 @@ $router->group('', function(Router $router) use ($app) {
 
 		$router->group('/clients', function(Router $router) use ($app) {
 			$router->post('', [CustomerController::class, 'save']);
+			$router->get('/showForm', [CustomerController::class, 'showForm']);
 			$router->get('/showForm/@id', [CustomerController::class, 'showForm']);
 			$router->get('/@id', [CustomerController::class, 'show']);
 			$router->get('', [CustomerController::class, 'list']);
