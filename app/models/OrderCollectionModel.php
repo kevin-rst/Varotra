@@ -317,6 +317,22 @@ class OrderCollectionModel {
             $params['total_max'] = $filters['search_total_max'];
         }
 
+        if (!empty($filters['overdue'])) {
+            $conditions[] = "date_livraison_prevue IS NOT NULL
+                AND datetime(date_livraison_prevue) < datetime('now')
+                AND COALESCE(
+                    (
+                        SELECT os.libelle
+                        FROM order_history oh
+                        JOIN order_status os ON os.id = oh.status_id
+                        WHERE oh.order_id = v_order.id
+                        ORDER BY oh.date_status DESC, oh.id DESC
+                        LIMIT 1
+                    ),
+                    'Creee'
+                ) NOT IN ('Validee', 'Annulee')";
+        }
+
         return [
             $conditions ? ' WHERE ' . implode(' AND ', $conditions) : '',
             $params

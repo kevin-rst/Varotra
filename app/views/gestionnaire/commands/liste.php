@@ -64,6 +64,13 @@
             </form>
         </div>
 
+        <?php if (!empty($filters['overdue'])): ?>
+            <div class="alert alert-danger d-flex align-items-center justify-content-between gap-2 mb-3" role="alert">
+                <span><i class="bi bi-clock-history me-1"></i> Filtre actif : commandes en retard de livraison.</span>
+                <a href="<?= BASE_URL ?>/gestionnaire/commands" class="btn btn-sm btn-outline-dark">Voir toutes les commandes</a>
+            </div>
+        <?php endif; ?>
+
         <div class="table-card">
             <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom bg-light">
                 <span class="small fw-semibold text-muted"><?= (int) $totalOrders ?> commande(s)</span>

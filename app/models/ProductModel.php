@@ -78,10 +78,9 @@ class ProductModel {
         }
     }
 
-    public function findAll(array $data, int $limit, int $offset): array
+    private function buildProductWhere(array $data): array
     {
-        $sql = "SELECT * FROM v_product WHERE 1=1";
-
+        $sql = "";
         $params = [];
 
         if (!empty($data['search_nom'])) {
@@ -103,23 +102,28 @@ class ProductModel {
         $stockMax = $data['search_stock_max'] ?? '';
 
         if ($stockMin !== '' && $stockMax !== '') {
-
             $sql .= " AND stock BETWEEN :stock_min AND :stock_max";
             $params['stock_min'] = $stockMin;
             $params['stock_max'] = $stockMax;
-
         } elseif ($stockMin !== '') {
-
             $sql .= " AND stock >= :stock_min";
             $params['stock_min'] = $stockMin;
-
         } elseif ($stockMax !== '') {
-
             $sql .= " AND stock <= :stock_max";
             $params['stock_max'] = $stockMax;
         }
 
-        $sql .= " ORDER BY id DESC LIMIT :limit OFFSET :offset";
+        if (!empty($data['low_stock'])) {
+            $sql .= " AND deleted_at IS NULL AND actif = 1 AND stock < (SELECT c.seuil_stock_bas FROM category c WHERE c.id = v_product.category_id)";
+        }
+
+        return [$sql, $params];
+    }
+
+    public function findAll(array $data, int $limit, int $offset): array
+    {
+        [$whereSql, $params] = $this->buildProductWhere($data);
+        $sql = "SELECT * FROM v_product WHERE 1=1" . $whereSql . " ORDER BY id DESC LIMIT :limit OFFSET :offset";
 
         $stmt = $this->db->prepare($sql);
 
@@ -152,44 +156,8 @@ class ProductModel {
 
     public function countAll(array $data): int
     {
-        $sql = "SELECT COUNT(*) FROM v_product WHERE 1=1";
-
-        $params = [];
-
-        if (!empty($data['search_nom'])) {
-            $sql .= " AND nom LIKE :nom";
-            $params['nom'] = '%' . $data['search_nom'] . '%';
-        }
-
-        if (!empty($data['search_prix'])) {
-            $sql .= " AND prix_unitaire LIKE :prix_unitaire";
-            $params['prix_unitaire'] = '%' . $data['search_prix'] . '%';
-        }
-
-        if (!empty($data['search_category'])) {
-            $sql .= " AND category LIKE :category";
-            $params['category'] = '%' . $data['search_category'] . '%';
-        }
-
-        $stockMin = $data['search_stock_min'] ?? '';
-        $stockMax = $data['search_stock_max'] ?? '';
-
-        if ($stockMin !== '' && $stockMax !== '') {
-
-            $sql .= " AND stock BETWEEN :stock_min AND :stock_max";
-            $params['stock_min'] = $stockMin;
-            $params['stock_max'] = $stockMax;
-
-        } elseif ($stockMin !== '') {
-
-            $sql .= " AND stock >= :stock_min";
-            $params['stock_min'] = $stockMin;
-
-        } elseif ($stockMax !== '') {
-
-            $sql .= " AND stock <= :stock_max";
-            $params['stock_max'] = $stockMax;
-        }
+        [$whereSql, $params] = $this->buildProductWhere($data);
+        $sql = "SELECT COUNT(*) FROM v_product WHERE 1=1" . $whereSql;
 
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);

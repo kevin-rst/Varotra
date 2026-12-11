@@ -59,6 +59,13 @@
             </form>
         </div>
 
+        <?php if (!empty($filters['low_stock'])): ?>
+            <div class="alert alert-warning d-flex align-items-center justify-content-between gap-2 mb-3" role="alert">
+                <span><i class="bi bi-exclamation-triangle-fill me-1"></i> Filtre actif : produits en alerte de stock bas (stock &lt; seuil de catégorie).</span>
+                <a href="<?= BASE_URL ?>/gestionnaire/products" class="btn btn-sm btn-outline-dark">Voir tous les produits</a>
+            </div>
+        <?php endif; ?>
+
         <div class="table-card">
             <div class="table-responsive">
                 <table class="table table-hover align-middle js-sortable">

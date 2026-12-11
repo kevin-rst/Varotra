@@ -202,16 +202,19 @@ class OrderCollectionController
             'search_total_max' => $request->query->search_total_max ?? '',
         ]);
 
+        $filters = $result['values'];
+        $filters['overdue'] = ($request->query->overdue ?? '') === '1' ? '1' : '';
+
         $limit = 10;
         $model = new OrderCollectionModel($this->app->db());
-        $totalOrders = $model->countAll($result['values']);
+        $totalOrders = $model->countAll($filters);
         $totalPages = max(1, (int) ceil($totalOrders / $limit));
         $requestedPage = $request->query->page ?? '1';
         $requestedPage = is_scalar($requestedPage) && ctype_digit((string) $requestedPage)
             ? (int) $requestedPage
             : 1;
         $page = min(max(1, $requestedPage), $totalPages);
-        $orders = $model->findAll($result['values'], $limit, ($page - 1) * $limit);
+        $orders = $model->findAll($filters, $limit, ($page - 1) * $limit);
 
         $orderHistoryModel = new OrderHistoryModel($this->app->db());
         foreach ($orders as &$order) {
@@ -236,7 +239,7 @@ class OrderCollectionController
             'page' => $page,
             'totalPages' => $totalPages,
             'totalOrders' => $totalOrders,
-            'filters' => $result['values'],
+            'filters' => $filters,
             'errors' => $result['errors'],
         ]);
     }

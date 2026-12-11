@@ -78,7 +78,12 @@
                     Alertes de stock bas
                 </h2>
                 <?php if (!empty($lowStockAlerts)): ?>
-                    <span class="v-badge v-badge-red"><?= count($lowStockAlerts) ?> produit(s) sous le seuil</span>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="v-badge v-badge-red"><?= count($lowStockAlerts) ?> produit(s) sous le seuil</span>
+                        <a href="<?= BASE_URL ?>/gestionnaire/products?low_stock=1" class="btn btn-sm btn-outline-warning">
+                            Voir la liste filtrée <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
                 <?php else: ?>
                     <span class="v-badge v-badge-green">Tout est OK</span>
                 <?php endif; ?>
@@ -129,7 +134,12 @@
                     Alertes de commandes en retard
                 </h2>
                 <?php if (!empty($overdueOrders)): ?>
-                    <span class="v-badge v-badge-red"><?= count($overdueOrders) ?> commande(s) en retard</span>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="v-badge v-badge-red"><?= count($overdueOrders) ?> commande(s) en retard</span>
+                        <a href="<?= BASE_URL ?>/gestionnaire/commands?overdue=1" class="btn btn-sm btn-outline-danger">
+                            Voir la liste filtrée <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
                 <?php else: ?>
                     <span class="v-badge v-badge-green">Aucun retard</span>
                 <?php endif; ?>
