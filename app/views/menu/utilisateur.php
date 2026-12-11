@@ -69,6 +69,8 @@ $userName = $_SESSION['user']['nom'] ?? 'Utilisateur';
     </button>
     <div class="topbar-title"><?= e(t('topbar_utilisateur')) ?></div>
     <div class="topbar-actions">
+        <?php $presence = getPresenceStatus(); ?>
+        <span class="v-badge <?= e($presence['class']) ?>"><?= e($presence['label']) ?></span>
         <a href="<?= BASE_URL ?>/utilisateur/profile" class="btn btn-sm btn-outline-secondary">
             <i class="bi bi-person-circle"></i>
             <span class="d-none d-sm-inline"><?= e(t('nav_profile')) ?></span>

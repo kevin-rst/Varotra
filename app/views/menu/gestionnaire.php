@@ -90,6 +90,8 @@ $userName = $_SESSION['user']['nom'] ?? 'Gestionnaire';
     </button>
     <div class="topbar-title"><?= e(t('topbar_gestionnaire')) ?></div>
     <div class="topbar-actions">
+        <?php $presence = getPresenceStatus(); ?>
+        <span class="v-badge <?= e($presence['class']) ?>"><?= e($presence['label']) ?></span>
         <a href="<?= BASE_URL ?>/gestionnaire/profile" class="btn btn-sm btn-outline-secondary">
             <i class="bi bi-person-circle"></i>
             <span class="d-none d-sm-inline"><?= e(t('nav_profile')) ?></span>
