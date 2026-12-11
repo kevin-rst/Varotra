@@ -42,6 +42,11 @@ CREATE TABLE product (
     FOREIGN KEY (category_id) REFERENCES category(id)
 );
 
+CREATE TABLE order_status (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    libelle VARCHAR(20) NOT NULL UNIQUE
+);
+
 CREATE TABLE order_collection (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     customer_id INTEGER NOT NULL,
@@ -60,6 +65,17 @@ CREATE TABLE order_line (
     prix_unitaire DECIMAL(10, 2) NOT NULL,
     FOREIGN KEY (order_id) REFERENCES order_collection(id),
     FOREIGN KEY (product_id) REFERENCES product(id)
+);
+
+CREATE TABLE order_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id INTEGER NOT NULL,
+    status_id INTEGER NOT NULL,
+    date_status DATETIME NOT NULL,
+    user_id INTEGER NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES order_collection(id),
+    FOREIGN KEY (status_id) REFERENCES order_status(id),
+    FOREIGN KEY (user_id) REFERENCES user(id)
 );
 
 CREATE TABLE audit_log (

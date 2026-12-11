@@ -6,6 +6,7 @@ require_once __DIR__ . '/../utils/utils.php';
 
 use flight\Engine;
 use app\models\OrderCollectionModel;
+use app\models\OrderHistoryModel;
 use app\services\OrderCollectionValidator;
 
 class OrderCollectionController
@@ -20,6 +21,8 @@ class OrderCollectionController
     public function show($id)
     {
         $model = new OrderCollectionModel($this->app->db());
+        $orderHistoryModel = new OrderHistoryModel($this->app->db());
+
         $order = $model->findById($id);
 
         if (!$order) {
@@ -28,6 +31,8 @@ class OrderCollectionController
             return;
         }
 
+        $order['most_recent_history'] = $orderHistoryModel->findMostRecentByOrderId((int) $id) ?: null;
+        $order['can_be_edited'] = $model->canBeEdited($order['most_recent_history']);
         $lines = $model->findLinesByOrderId($id);
 
         init_session();
@@ -200,6 +205,13 @@ class OrderCollectionController
         $page = min(max(1, $requestedPage), $totalPages);
         $orders = $model->findAll($result['values'], $limit, ($page - 1) * $limit);
 
+        $orderHistoryModel = new OrderHistoryModel($this->app->db());
+        foreach ($orders as &$order) {
+            $mostRecentHistory = $orderHistoryModel->findMostRecentByOrderId((int) $order['id']);
+            $order['most_recent_history'] = $mostRecentHistory ?: null;
+            $order['can_be_edited'] = $model->canBeEdited($mostRecentHistory);
+        }
+
         init_session();
         $role = $_SESSION['user']['role'];
         $userId = (int) ($_SESSION['user']['id'] ?? 0);
@@ -219,5 +231,53 @@ class OrderCollectionController
             'filters' => $result['values'],
             'errors' => $result['errors'],
         ]);
+    }
+
+    public function validateOrder($id)
+    {
+        init_session();
+        $role = $_SESSION['user']['role'];
+        $userId = (int) ($_SESSION['user']['id'] ?? 0);
+
+        $model = new OrderCollectionModel($this->app->db());
+        $order = $model->findById((int) $id);
+
+        if (!$order) {
+            (new ErrorController($this->app))->notFound();
+            return;
+        }
+
+        if (!$model->canUserEditOrder((int) $id, $userId, $role)) {
+            (new ErrorController($this->app))->forbidden();
+            return;
+        }
+
+        $model->validateOrder((int) $id, $userId);
+        setFlash('success', 'Commande validée avec succès.');
+        $this->app->redirect('/' . $role . '/commands');
+    }
+
+    public function cancelOrder($id)
+    {
+        init_session();
+        $role = $_SESSION['user']['role'];
+        $userId = (int) ($_SESSION['user']['id'] ?? 0);
+
+        $model = new OrderCollectionModel($this->app->db());
+        $order = $model->findById((int) $id);
+
+        if (!$order) {
+            (new ErrorController($this->app))->notFound();
+            return;
+        }
+
+        if (!$model->canUserEditOrder((int) $id, $userId, $role)) {
+            (new ErrorController($this->app))->forbidden();
+            return;
+        }
+
+        $model->cancelOrder((int) $id, $userId);
+        setFlash('success', 'Commande annulée avec succès.');
+        $this->app->redirect('/' . $role . '/commands');
     }
 }

@@ -76,6 +76,7 @@
                             <th>Client</th>
                             <th data-type="date">Date</th>
                             <th data-type="number">Montant total</th>
+                            <th>Statut</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
@@ -86,14 +87,20 @@
                                 <td class="fw-semibold"><?= htmlspecialchars($order['customer_name']) ?></td>
                                 <td class="text-muted"><?= htmlspecialchars($order['date_commande']) ?></td>
                                 <td><span class="v-badge v-badge-teal"><?= htmlspecialchars((string) $order['montant_total']) ?></span></td>
+                                <td><span class="badge bg-secondary"><?= $order['most_recent_history'] ? htmlspecialchars($order['most_recent_history']['status']) : 'Aucun statut' ?></span></td>
                                 <td>
                                     <div class="td-actions">
                                         <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/commands/<?= $order['id'] ?>" title="Voir">
                                             <i class="bi bi-eye"></i>
                                         </a>
-                                        <?php if (!empty($order['can_edit'])): ?>
+                                        <?php if (!empty($order['can_edit']) && $order['can_be_edited']): ?>
                                             <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/commands/showForm/<?= $order['id'] ?>" title="Modifier">
                                                 <i class="bi bi-pencil"></i>
+                                            </a>
+                                        <?php endif; ?>
+                                        <?php if (!empty($order['can_edit']) && $order['most_recent_history'] && $order['most_recent_history']['status'] === 'Creee'): ?>
+                                            <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/commands/validate/<?= $order['id'] ?>" title="Valider" onclick="return confirm('Êtes-vous sûr de vouloir valider cette commande ?');">
+                                                <i class="bi bi-check-circle"></i>
                                             </a>
                                         <?php endif; ?>
                                     </div>

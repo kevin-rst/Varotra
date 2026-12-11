@@ -33,6 +33,48 @@ class OrderCollectionModel {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
+    public function canBeEdited($mostRecentHistory): bool
+    {
+        if (!$mostRecentHistory) {
+            return true;
+        }
+
+        $status = $mostRecentHistory['status'];
+        return !in_array($status, ['Annulee', 'Validee'], true);
+    }
+
+    public function validateOrder($id, $userId) 
+    {
+        $query = "INSERT INTO order_history (order_id, status_id, date_status, user_id)
+                  VALUES (:order_id, (SELECT id FROM order_status WHERE libelle = 'Validee'), datetime('now'), :user_id)";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':order_id', $id, PDO::PARAM_INT);
+        $stmt->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $this->logAction(
+            $userId,
+            "Validation commande #{$id}"
+        );
+    }
+
+    public function cancelOrder($id, $userId) 
+    {
+        $query = "INSERT INTO order_history (order_id, status_id, date_status, user_id)
+                  VALUES (:order_id, (SELECT id FROM order_status WHERE libelle = 'Annulee'), datetime('now'), :user_id)";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->bindValue(':order_id', $id, PDO::PARAM_INT);
+        $stmt->bindValue(':user_id', $userId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $this->logAction(
+            $userId,
+            "Annulation commande #{$id}"
+        );
+    }
+
     public function findProducts(): array
     {
         $query = "SELECT id, nom, prix_unitaire, stock, actif FROM product ORDER BY nom ASC";

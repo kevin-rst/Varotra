@@ -108,26 +108,44 @@ INSERT INTO order_line (
     order_id, product_id, quantite, prix_unitaire
 ) VALUES
 (
-    1,
+    5,
     1,
     1,
     999.99
 ),
 (
-    1,
+    5,
     2,
     2,
     19.99
 ),
 (
-    2,
+    6,
     3,
     1,
     149.99
 ),
 (
-    2,
+    6,
     4,
     1,
     14.99
+);
+
+INSERT INTO order_status (libelle) VALUES ("Creee"), ("Validee"), ("Annulee");
+
+INSERT INTO order_history (
+    order_id, status_id, date_status, user_id
+) VALUES
+(
+    5,
+    1,
+    datetime('now'),
+    2
+),
+(
+    6,
+    1,
+    datetime('now'),
+    3
 );

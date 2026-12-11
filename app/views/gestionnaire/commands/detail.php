@@ -19,10 +19,20 @@
                 <div class="page-breadcrumb">Accueil / Commandes / <span>Commande #<?= e($order['id']) ?></span></div>
             </div>
             <div class="d-flex gap-2">
-                <?php if (!empty($canEdit)): ?>
+                <?php if (!empty($canEdit) && $order['can_be_edited']): ?>
                     <a href="<?= BASE_URL ?>/gestionnaire/commands/showForm/<?= e($order['id']) ?>" class="btn btn-primary btn-sm">
                         <i class="bi bi-pencil"></i>
                         Modifier
+                    </a>
+                <?php endif; ?>
+                <?php if (!empty($canEdit) && $order['most_recent_history'] && $order['most_recent_history']['status'] === 'Creee'): ?>
+                    <a href="<?= BASE_URL ?>/gestionnaire/commands/cancel/<?= e($order['id']) ?>" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir annuler cette commande ?');">
+                        <i class="bi bi-x-circle"></i>
+                        Annuler
+                    </a>
+                    <a href="<?= BASE_URL ?>/gestionnaire/commands/validate/<?= e($order['id']) ?>" class="btn btn-success btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir valider cette commande ?');">
+                        <i class="bi bi-check-circle"></i>
+                        Valider
                     </a>
                 <?php endif; ?>
                 <a href="<?= BASE_URL ?>/gestionnaire/commands" class="btn btn-outline-secondary btn-sm">
@@ -47,6 +57,16 @@
                         <div class="detail-item">
                             <div class="detail-item-label">Montant total</div>
                             <div class="detail-item-value text-primary fs-5"><?= e(number_format((float)$order['montant_total'], 2, '.', '')) ?> Ar</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-item-label">Statut</div>
+                            <div class="detail-item-value">
+                                <?php if ($order['most_recent_history']): ?>
+                                    <span class="badge bg-secondary"><?= e($order['most_recent_history']['status']) ?></span>
+                                <?php else: ?>
+                                    <span class="text-muted">Aucun statut</span>
+                                <?php endif; ?>
+                            </div>
                         </div>
                     </div>
                 </div>
