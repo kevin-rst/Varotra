@@ -71,6 +71,57 @@
             </div>
         </div>
 
+        <section class="v-card mb-4">
+            <div class="v-card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <h2 class="v-card-title mb-0">
+                    <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+                    Alertes de stock bas
+                </h2>
+                <?php if (!empty($lowStockAlerts)): ?>
+                    <span class="v-badge v-badge-red"><?= count($lowStockAlerts) ?> produit(s) sous le seuil</span>
+                <?php else: ?>
+                    <span class="v-badge v-badge-green">Tout est OK</span>
+                <?php endif; ?>
+            </div>
+
+            <?php if (!empty($lowStockAlerts)): ?>
+                <div class="alert alert-warning d-flex align-items-center gap-2 mb-3" role="alert">
+                    <i class="bi bi-bell-fill"></i>
+                    <span>Attention : <?= count($lowStockAlerts) ?> produit(s) ont un stock inférieur au seuil défini pour leur catégorie.</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Catégorie</th>
+                                <th>Produit</th>
+                                <th>Seuil</th>
+                                <th>Stock actuel</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($lowStockAlerts as $alert): ?>
+                                <tr>
+                                    <td><?= e($alert['categorie']) ?></td>
+                                    <td class="fw-semibold">
+                                        <a href="<?= BASE_URL ?>/gestionnaire/products/<?= (int) $alert['id'] ?>" class="text-decoration-none">
+                                            <?= e($alert['produit']) ?>
+                                        </a>
+                                    </td>
+                                    <td><?= (int) $alert['seuil'] ?></td>
+                                    <td>
+                                        <span class="v-badge v-badge-red"><?= (int) $alert['stock_actuel'] ?></span>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php else: ?>
+                <div class="text-muted text-center py-3">Aucun produit en alerte de stock bas.</div>
+            <?php endif; ?>
+        </section>
+
         <section class="v-card">
             <div class="v-card-header">
                 <h2 class="v-card-title">

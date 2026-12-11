@@ -43,10 +43,12 @@ class DashboardController
 
         $model = new DashboardModel($this->app->db());
         $productOrderCounts = $model->getProductOrderCounts($dateFrom, $dateTo);
+        $lowStockAlerts = $model->getLowStockAlerts();
 
         $this->app->render('gestionnaire/dashboard', [
             'statistics' => $model->getManagerStatistics(),
             'productOrderCounts' => $productOrderCounts,
+            'lowStockAlerts' => $lowStockAlerts,
             'dateFrom' => $dateFrom,
             'dateTo' => $dateTo,
             'errors' => ['date_from' => $errorFrom, 'date_to' => $errorTo],

@@ -74,4 +74,24 @@ class DashboardModel
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getLowStockAlerts(): array
+    {
+        $query = "
+            SELECT
+                p.id,
+                p.nom AS produit,
+                p.stock AS stock_actuel,
+                c.libelle AS categorie,
+                c.seuil_stock_bas AS seuil
+            FROM product p
+            JOIN category c ON c.id = p.category_id
+            WHERE p.deleted_at IS NULL
+              AND p.actif = 1
+              AND p.stock < c.seuil_stock_bas
+            ORDER BY (c.seuil_stock_bas - p.stock) DESC, p.stock ASC, p.nom ASC
+        ";
+
+        return $this->db->query($query)->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

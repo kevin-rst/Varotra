@@ -31,7 +31,8 @@ CREATE TABLE customer (
 
 CREATE TABLE category (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    libelle VARCHAR(50) NOT NULL UNIQUE
+    libelle VARCHAR(50) NOT NULL UNIQUE,
+    seuil_stock_bas INTEGER NOT NULL DEFAULT 10
 );
 
 CREATE TABLE product (
