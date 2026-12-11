@@ -1,0 +1,60 @@
+<?php
+require_once(__DIR__ . '/../../utils/utils.php');
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mot de passe oublié — Varotra</title>
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/public/assets/css/varotra.css">
+    <script src="<?= BASE_URL ?>/public/assets/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+        <a href="<?= BASE_URL ?>/visiteur" class="auth-logo">
+            <div class="logo-icon">
+                <i class="bi bi-shop"></i>
+            </div>
+            <div>
+                <h1>Varotra</h1>
+                <span>Gestion commerciale</span>
+            </div>
+        </a>
+
+        <h2>Mot de passe oublié</h2>
+        <p class="auth-subtitle">Entrez votre adresse e-mail pour réinitialiser votre mot de passe</p>
+
+        <?php if (!empty($success)): ?>
+            <div class="alert alert-success d-flex align-items-center gap-2" role="alert">
+                <i class="bi bi-check-circle-fill"></i>
+                <span><?= e($success) ?></span>
+            </div>
+        <?php endif; ?>
+
+        <form action="<?= BASE_URL ?>/reset" method="post">
+            <div class="mb-4">
+                <label for="email" class="form-label">Adresse e-mail</label>
+                <div class="input-icon-wrap">
+                    <i class="bi bi-envelope"></i>
+                    <input type="email" id="email" name="email" class="form-control <?= cls_invalid($errors, 'email') ?>" value="<?= e($values['email'] ?? '') ?>" placeholder="Votre adresse e-mail">
+                    <div class="invalid-feedback" id="email-error"><?= e($errors['email'] ?? '') ?></div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2">
+                <i class="bi bi-arrow-repeat"></i>
+                Réinitialiser le mot de passe
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <a href="<?= BASE_URL ?>/login"><i class="bi bi-arrow-left me-1"></i>Retour à la connexion</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
