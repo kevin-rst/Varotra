@@ -27,7 +27,7 @@ class OrderCollectionModel {
 
     public function findCustomers(): array
     {
-        $query = "SELECT id, nom FROM customer WHERE actif = 1 ORDER BY nom ASC";
+        $query = "SELECT id, nom FROM customer WHERE actif = 1 AND deleted_at is null ORDER BY nom ASC";
         $stmt = $this->db->query($query);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -35,7 +35,7 @@ class OrderCollectionModel {
 
     public function findProducts(): array
     {
-        $query = "SELECT id, nom, prix_unitaire, stock, actif FROM product ORDER BY nom ASC";
+        $query = "SELECT id, nom, prix_unitaire, stock, actif FROM product WHERE deleted_at is null ORDER BY nom ASC";
         $stmt = $this->db->query($query);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
