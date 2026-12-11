@@ -96,9 +96,18 @@ class AuditLogModel
             ? "Échec de connexion pour l'adresse : {$email}"
             : 'Échec de connexion avec des identifiants incomplets';
 
+        $this->logAction($userId, $action);
+    }
+
+    public function logAction(?int $userId, string $action): bool
+    {
+        $action = trim($action);
+        $action = preg_replace('/[\r\n\x00]/', ' ', $action) ?? '';
+        $action = mb_substr($action, 0, 255);
+
         $stmt = $this->db->prepare(
-            'INSERT INTO audit_log (user_id, action, date_action) VALUES (?, ?, datetime(\'now\'))'
+            "INSERT INTO audit_log (user_id, action, date_action) VALUES (?, ?, datetime('now'))"
         );
-        $stmt->execute([$userId, $action]);
+        return $stmt->execute([$userId, $action]);
     }
 }

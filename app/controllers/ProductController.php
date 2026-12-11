@@ -7,6 +7,7 @@ require_once __DIR__ . '/../utils/utils.php';
 use flight\Engine;
 use app\models\ProductModel;
 use app\models\CategoryModel;
+use app\models\AuditLogModel;
 use app\services\ProductValidator;
 
 class ProductController {
@@ -177,12 +178,19 @@ class ProductController {
     public function supprimer($id)
     {
         init_session();
-        $model = new ProductModel($this->app->db());
+        $pdo = $this->app->db();
+        $model = new ProductModel($pdo);
+        $product = $model->findById((int) $id);
         $model->deleteProduct($id);
 
-        if (isset($_SESSION['user']['id'])) {
-            $model->logSuppression((int) $_SESSION['user']['id'], (int) $id);
+        $userId = isset($_SESSION['user']['id']) ? (int) $_SESSION['user']['id'] : null;
+        if ($userId !== null) {
+            $model->logSuppression($userId, (int) $id);
         }
+
+        $auditLogModel = new AuditLogModel($pdo);
+        $label = $product ? " ({$product['nom']})" : '';
+        $auditLogModel->logAction($userId, "Suppression logique du produit #{$id}{$label}");
 
         setFlash('success', 'Produit déplacé dans la corbeille.');
         $role = $_SESSION['user']['role'];
@@ -202,8 +210,16 @@ class ProductController {
 
     public function restore($id)
     {
-        $model = new ProductModel($this->app->db());
+        init_session();
+        $pdo = $this->app->db();
+        $model = new ProductModel($pdo);
+        $product = $model->findById((int) $id);
         $model->restoreProduct((int) $id);
+
+        $userId = isset($_SESSION['user']['id']) ? (int) $_SESSION['user']['id'] : null;
+        $auditLogModel = new AuditLogModel($pdo);
+        $label = $product ? " ({$product['nom']})" : '';
+        $auditLogModel->logAction($userId, "Restauration du produit #{$id}{$label}");
 
         setFlash('success', 'Produit restauré avec succès.');
         $this->app->redirect('/gestionnaire/corbeille/products');
