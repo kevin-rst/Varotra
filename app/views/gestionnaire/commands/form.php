@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1><?= $values['id'] ? 'Modifier la commande' : 'Ajouter une commande' ?></h1>
+                <h1><?= e(t($values['id'] ? 'title_commands_edit' : 'title_commands_add')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Commandes / <span><?= $values['id'] ? 'Modifier' : 'Nouvelle' ?></span></div>
             </div>
             <a href="<?= BASE_URL ?>/gestionnaire/commands" class="btn btn-outline-secondary btn-sm">

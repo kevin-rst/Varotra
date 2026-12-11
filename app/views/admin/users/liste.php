@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Liste des utilisateurs</h1>
+                <h1><?= e(t('title_users_list')) ?></h1>
                 <div class="page-breadcrumb">Accueil / <span>Utilisateurs</span></div>
             </div>
             <a class="btn btn-primary btn-sm" href="<?= BASE_URL ?>/admin/users/showForm">

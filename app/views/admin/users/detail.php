@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Détail de l’utilisateur</h1>
+                <h1><?= e(t('title_users_detail')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Utilisateurs / <span>Détail</span></div>
             </div>
             <a class="btn btn-outline-secondary btn-sm" href="<?= BASE_URL ?>/admin/users">

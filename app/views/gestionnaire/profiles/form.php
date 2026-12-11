@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Modifier votre profil</h1>
+                <h1><?= e(t('title_profile_edit')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Profil / <span>Modifier</span></div>
             </div>
             <a href="<?= BASE_URL ?>/gestionnaire/profile" class="btn btn-outline-secondary btn-sm">

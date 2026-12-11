@@ -129,6 +129,14 @@ CREATE TABLE email_verification (
     FOREIGN KEY (user_id) REFERENCES user(id)
 );
 
+CREATE TABLE user_preference (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL UNIQUE,
+    language VARCHAR(10) NOT NULL DEFAULT 'fr',
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE CASCADE
+);
+
 CREATE VIEW v_product AS
 SELECT 
     p.id, p.nom, p.description, p.prix_unitaire, p.actif, c.id AS category_id, c.libelle AS category, p.stock, p.deleted_at

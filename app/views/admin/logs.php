@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Logs applicatifs</h1>
+                <h1><?= e(t('title_admin_logs')) ?></h1>
                 <div class="page-breadcrumb">Accueil / <span>Logs</span></div>
             </div>
             <a href="<?= BASE_URL ?>/admin/logs" class="btn btn-outline-secondary btn-sm">

@@ -4,6 +4,7 @@ namespace app\controllers;
 use flight\Engine;
 use app\services\Validator;
 use app\models\UserModel;
+use app\models\UserPreferenceModel;
 use app\models\RoleModel;
 use app\models\PasswordResetModel;
 use app\models\AuditLogModel;
@@ -49,6 +50,8 @@ class LoginController {
 
             $user = $model->getUserByEmail($res['values']['email']);
             $_SESSION['user']['id'] = $user['id'];
+            $prefModel = new UserPreferenceModel($pdo);
+            $_SESSION['user']['lang'] = $prefModel->getLanguageByUserId((int) $user['id']);
             
             if ($user['role_id'] == $role) {
                 $url = '/utilisateur';

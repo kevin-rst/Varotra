@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1><?= !empty($values['id']) ? 'Modifier le client' : 'Ajouter un client' ?></h1>
+                <h1><?= e(t(!empty($values['id']) ? 'title_clients_edit' : 'title_clients_add')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Clients / <span><?= !empty($values['id']) ? 'Modifier' : 'Nouveau' ?></span></div>
             </div>
             <a href="<?= BASE_URL ?>/utilisateur/clients" class="btn btn-outline-secondary btn-sm">

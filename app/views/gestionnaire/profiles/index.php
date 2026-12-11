@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Mon profil</h1>
+                <h1><?= e(t('title_profile')) ?></h1>
                 <div class="page-breadcrumb">Accueil / <span>Profil</span></div>
             </div>
         </div>
@@ -78,6 +78,33 @@
                     <div class="detail-item-value"><?= htmlspecialchars($utilisateur['actif'] ? 'Actif' : 'Inactif') ?></div>
                 </div>
             </div>
+        </div>
+
+        <div class="form-card mt-4">
+            <div class="form-section-title">
+                <i class="bi bi-translate"></i>
+                <?= e(t('pref_title')) ?>
+            </div>
+            <p class="text-muted small mb-3"><?= e(t('pref_help')) ?></p>
+            <form action="<?= BASE_URL ?>/gestionnaire/profile/preferences" method="post" class="row g-3 align-items-end">
+                <div class="col-md-6">
+                    <label for="language" class="form-label"><?= e(t('pref_language_label')) ?></label>
+                    <select name="language" id="language" class="form-select">
+                        <?php $currentLang = $preferences['language'] ?? getUserLang(); ?>
+                        <?php foreach (supportedLanguages() as $code => $label): ?>
+                            <option value="<?= e($code) ?>" <?= $currentLang === $code ? 'selected' : '' ?>>
+                                <?= e($label) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg"></i>
+                        <?= e(t('pref_save')) ?>
+                    </button>
+                </div>
+            </form>
         </div>
     </main>
 </body>

@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Détails de la commande n°<?= e($order['id']) ?></h1>
+                <h1><?= e(t('title_commands_detail')) ?><?= e($order['id']) ?></h1>
                 <div class="page-breadcrumb">Accueil / Commandes / <span>Commande #<?= e($order['id']) ?></span></div>
             </div>
             <div class="d-flex gap-2">

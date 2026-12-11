@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Détails du client</h1>
+                <h1><?= e(t('title_clients_detail')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Clients / <span>Détail</span></div>
             </div>
             <a href="<?= BASE_URL ?>/utilisateur/clients" class="btn btn-outline-secondary btn-sm">

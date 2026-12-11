@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Modifier votre mot de passe</h1>
+                <h1><?= e(t('title_profile_password')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Profil / <span>Mot de passe</span></div>
             </div>
             <a href="<?= BASE_URL ?>/utilisateur/profile" class="btn btn-outline-secondary btn-sm">

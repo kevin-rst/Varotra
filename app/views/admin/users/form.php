@@ -16,7 +16,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1><?= $editing ? 'Modifier un utilisateur' : 'Ajouter un utilisateur' ?></h1>
+                <h1><?= e(t($editing ? 'title_users_edit' : 'title_users_add')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Utilisateurs / <span><?= $editing ? 'Modifier' : 'Nouveau' ?></span></div>
             </div>
             <a href="<?= BASE_URL ?>/admin/users" class="btn btn-outline-secondary btn-sm">

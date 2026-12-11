@@ -74,6 +74,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->post('/save', [ProfileController::class, 'save']);
 			$router->get('/showMdpForm/@id', [ProfileController::class, 'showMdpForm']);
 			$router->post('/saveMdp', [ProfileController::class, 'saveMdp']);
+			$router->post('/preferences', [ProfileController::class, 'savePreferences']);
 		});
 		
 		$router->group('/logs', function(Router $router) {
@@ -106,6 +107,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->post('/save', [ProfileController::class, 'save']);
 			$router->get('/showMdpForm/@id', [ProfileController::class, 'showMdpForm']);
 			$router->post('/saveMdp', [ProfileController::class, 'saveMdp']);
+			$router->post('/preferences', [ProfileController::class, 'savePreferences']);
 		});
 
 		$router->group('/products', function(Router $router) use ($app) {
@@ -153,6 +155,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->post('/save', [ProfileController::class, 'save']);
 			$router->get('/showMdpForm/@id', [ProfileController::class, 'showMdpForm']);
 			$router->post('/saveMdp', [ProfileController::class, 'saveMdp']);
+			$router->post('/preferences', [ProfileController::class, 'savePreferences']);
 		});
 
 		$router->group('/products', function(Router $router) use ($app) {
