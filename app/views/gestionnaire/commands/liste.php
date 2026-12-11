@@ -75,6 +75,7 @@
                             <th data-type="number">N° commande</th>
                             <th>Client</th>
                             <th data-type="date">Date</th>
+                            <th data-type="date">Livraison prévue</th>
                             <th data-type="number">Montant total</th>
                             <th>Statut</th>
                             <th>Actions</th>
@@ -86,6 +87,19 @@
                                 <td><a href="<?= BASE_URL ?>/gestionnaire/commands/<?= $order['id'] ?>" class="fw-semibold text-decoration-none">#<?= htmlspecialchars((string) $order['id']) ?></a></td>
                                 <td class="fw-semibold"><?= htmlspecialchars($order['customer_name']) ?></td>
                                 <td class="text-muted"><?= htmlspecialchars($order['date_commande']) ?></td>
+                                <td class="text-muted">
+                                    <?php if (!empty($order['date_livraison_prevue'])): ?>
+                                        <?= htmlspecialchars($order['date_livraison_prevue']) ?>
+                                        <?php
+                                        $statut = $order['most_recent_history']['status'] ?? 'Creee';
+                                        if (!in_array($statut, ['Validee', 'Annulee'], true) && strtotime($order['date_livraison_prevue']) < time()):
+                                        ?>
+                                            <span class="v-badge v-badge-red ms-1">En retard</span>
+                                        <?php endif; ?>
+                                    <?php else: ?>
+                                        —
+                                    <?php endif; ?>
+                                </td>
                                 <td><span class="v-badge v-badge-teal"><?= htmlspecialchars((string) $order['montant_total']) ?></span></td>
                                 <td><span class="badge bg-secondary"><?= $order['most_recent_history'] ? htmlspecialchars($order['most_recent_history']['status']) : 'Aucun statut' ?></span></td>
                                 <td>

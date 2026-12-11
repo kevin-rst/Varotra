@@ -122,6 +122,57 @@
             <?php endif; ?>
         </section>
 
+        <section class="v-card mb-4">
+            <div class="v-card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <h2 class="v-card-title mb-0">
+                    <i class="bi bi-clock-history text-danger"></i>
+                    Alertes de commandes en retard
+                </h2>
+                <?php if (!empty($overdueOrders)): ?>
+                    <span class="v-badge v-badge-red"><?= count($overdueOrders) ?> commande(s) en retard</span>
+                <?php else: ?>
+                    <span class="v-badge v-badge-green">Aucun retard</span>
+                <?php endif; ?>
+            </div>
+
+            <?php if (!empty($overdueOrders)): ?>
+                <div class="alert alert-danger d-flex align-items-center gap-2 mb-3" role="alert">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Attention : <?= count($overdueOrders) ?> commande(s) ont dépassé leur date de livraison prévue.</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Commande</th>
+                                <th>Client</th>
+                                <th>Statut</th>
+                                <th>Livraison prévue</th>
+                                <th>Montant total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($overdueOrders as $order): ?>
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <a href="<?= BASE_URL ?>/gestionnaire/commands/<?= (int) $order['id'] ?>" class="text-decoration-none">
+                                            #<?= (int) $order['id'] ?>
+                                        </a>
+                                    </td>
+                                    <td><?= e($order['client']) ?></td>
+                                    <td><span class="badge bg-secondary"><?= e($order['statut']) ?></span></td>
+                                    <td><span class="v-badge v-badge-red"><?= e($order['date_livraison_prevue']) ?></span></td>
+                                    <td><?= e(number_format((float) $order['montant_total'], 2, ',', ' ')) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php else: ?>
+                <div class="text-muted text-center py-3">Aucune commande en retard.</div>
+            <?php endif; ?>
+        </section>
+
         <section class="v-card">
             <div class="v-card-header">
                 <h2 class="v-card-title">

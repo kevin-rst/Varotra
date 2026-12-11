@@ -93,9 +93,12 @@ class OrderCollectionController
                     'id' => (string) $order['id'],
                     'customer_id' => (string) $order['customer_id'],
                     'date_commande' => date('Y-m-d\\TH:i', strtotime((string) $order['date_commande'])),
+                    'date_livraison_prevue' => !empty($order['date_livraison_prevue'])
+                        ? date('Y-m-d\\TH:i', strtotime((string) $order['date_livraison_prevue']))
+                        : '',
                     'montant_total' => (string) $order['montant_total'],
                 ],
-                'errors' => ['customer_id' => '', 'date_commande' => '', 'lines' => ''],
+                'errors' => ['customer_id' => '', 'date_commande' => '', 'date_livraison_prevue' => '', 'lines' => ''],
                 'lineErrors' => [],
                 'lineValues' => $lineValues,
             ]);
@@ -109,9 +112,10 @@ class OrderCollectionController
                 'id' => '',
                 'customer_id' => '',
                 'date_commande' => date('Y-m-d\\TH:i'),
+                'date_livraison_prevue' => date('Y-m-d\\TH:i', strtotime('+3 days')),
                 'montant_total' => '0.00',
             ],
-            'errors' => ['customer_id' => '', 'date_commande' => '', 'lines' => ''],
+            'errors' => ['customer_id' => '', 'date_commande' => '', 'date_livraison_prevue' => '', 'lines' => ''],
             'lineErrors' => [],
             'lineValues' => [],
         ]);
@@ -135,6 +139,7 @@ class OrderCollectionController
             'id' => $request->data->id ?? '',
             'customer_id' => $request->data->customer_id ?? '',
             'date_commande' => $request->data->date_commande ?? '',
+            'date_livraison_prevue' => $request->data->date_livraison_prevue ?? '',
             'lines' => $rawLines,
         ];
 
@@ -177,6 +182,7 @@ class OrderCollectionController
                 'id' => (string) ($input['id'] ?? ''),
                 'customer_id' => (string) ($res['values']['customer_id'] ?? ''),
                 'date_commande' => (string) ($input['date_commande'] ?? ''),
+                'date_livraison_prevue' => (string) ($input['date_livraison_prevue'] ?? ''),
                 'montant_total' => number_format((float) ($res['values']['montant_total'] ?? 0), 2, '.', ''),
             ],
             'errors' => $res['errors'],

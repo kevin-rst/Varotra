@@ -84,6 +84,7 @@ class OrderCollectionValidator
         $errors = [
             'customer_id' => '',
             'date_commande' => '',
+            'date_livraison_prevue' => '',
             'lines' => '',
         ];
 
@@ -91,6 +92,7 @@ class OrderCollectionValidator
             'id' => trim((string) ($input['id'] ?? '')),
             'customer_id' => trim((string) ($input['customer_id'] ?? '')),
             'date_commande' => trim((string) ($input['date_commande'] ?? '')),
+            'date_livraison_prevue' => trim((string) ($input['date_livraison_prevue'] ?? '')),
             'montant_total' => 0.0,
         ];
 
@@ -109,6 +111,14 @@ class OrderCollectionValidator
             $errors['date_commande'] = 'La date de commande est requise.';
         } elseif (!self::isValidDateTimeLocal($values['date_commande'])) {
             $errors['date_commande'] = 'La date de commande est invalide.';
+        }
+
+        if ($values['date_livraison_prevue'] !== '') {
+            if (!self::isValidDateTimeLocal($values['date_livraison_prevue'])) {
+                $errors['date_livraison_prevue'] = 'La date de livraison prévue est invalide.';
+            } elseif ($errors['date_commande'] === '' && $values['date_livraison_prevue'] < $values['date_commande']) {
+                $errors['date_livraison_prevue'] = 'La date de livraison prévue doit être postérieure à la date de commande.';
+            }
         }
 
         $rawLines = $input['lines'] ?? [];
@@ -234,6 +244,12 @@ class OrderCollectionValidator
 
         if ($values['date_commande'] !== '' && $errors['date_commande'] === '') {
             $values['date_commande'] = str_replace('T', ' ', $values['date_commande']) . ':00';
+        }
+
+        if ($values['date_livraison_prevue'] !== '' && $errors['date_livraison_prevue'] === '') {
+            $values['date_livraison_prevue'] = str_replace('T', ' ', $values['date_livraison_prevue']) . ':00';
+        } else {
+            $values['date_livraison_prevue'] = null;
         }
 
         $ok = true;

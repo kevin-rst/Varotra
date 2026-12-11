@@ -94,4 +94,45 @@ class DashboardModel
 
         return $this->db->query($query)->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getOverdueOrders(): array
+    {
+        $query = "
+            SELECT
+                oc.id,
+                oc.date_commande,
+                oc.date_livraison_prevue,
+                oc.montant_total,
+                c.nom AS client,
+                COALESCE(
+                    (
+                        SELECT os.libelle
+                        FROM order_history oh
+                        JOIN order_status os ON os.id = oh.status_id
+                        WHERE oh.order_id = oc.id
+                        ORDER BY oh.date_status DESC, oh.id DESC
+                        LIMIT 1
+                    ),
+                    'Creee'
+                ) AS statut
+            FROM order_collection oc
+            JOIN customer c ON c.id = oc.customer_id
+            WHERE oc.date_livraison_prevue IS NOT NULL
+              AND datetime(oc.date_livraison_prevue) < datetime('now')
+              AND COALESCE(
+                    (
+                        SELECT os.libelle
+                        FROM order_history oh
+                        JOIN order_status os ON os.id = oh.status_id
+                        WHERE oh.order_id = oc.id
+                        ORDER BY oh.date_status DESC, oh.id DESC
+                        LIMIT 1
+                    ),
+                    'Creee'
+                ) NOT IN ('Validee', 'Annulee')
+            ORDER BY datetime(oc.date_livraison_prevue) ASC
+        ";
+
+        return $this->db->query($query)->fetchAll(PDO::FETCH_ASSOC);
+    }
 }
