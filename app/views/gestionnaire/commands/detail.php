@@ -138,6 +138,41 @@
                 </table>
             </div>
         </div>
+
+        <div class="table-card mt-4 mb-4">
+            <div class="px-4 py-3 border-bottom">
+                <h2 class="v-card-title">
+                    <i class="bi bi-clock-history text-primary"></i>
+                    Historique des statuts
+                </h2>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Statut</th>
+                            <th>Date</th>
+                            <th>Utilisateur</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php if (empty($orderHistory)): ?>
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">Aucun historique de statut</td>
+                            </tr>
+                        <?php else: ?>
+                            <?php foreach ($orderHistory as $history): ?>
+                                <tr>
+                                    <td><span class="badge bg-secondary"><?= e($history['status']) ?></span></td>
+                                    <td><?= e($history['date_status']) ?></td>
+                                    <td><?= e($history['user_name']) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </main>
 </body>
 </html>

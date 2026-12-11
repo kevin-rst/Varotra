@@ -32,6 +32,7 @@ class OrderCollectionController
         }
 
         $order['most_recent_history'] = $orderHistoryModel->findMostRecentByOrderId((int) $id) ?: null;
+        $orderHistory = $orderHistoryModel->findByOrderId((int) $id);
         $order['can_be_edited'] = $model->canBeEdited($order['most_recent_history']);
         $lines = $model->findLinesByOrderId($id);
 
@@ -44,6 +45,7 @@ class OrderCollectionController
         $this->app->render($role . '/commands/detail', [
             'order' => $order,
             'orderLines' => $lines,
+            'orderHistory' => $orderHistory,
             'canEdit' => $canEdit,
         ]);
     }
