@@ -1,0 +1,6 @@
+[2026-12-11 07:45:32 UTC] TO: margaux@gmail.com | SUBJECT: Réinitialisation de votre mot de passe - Varotra
+Bonjour,
+
+Pour réinitialiser votre mot de passe, ouvrez ce lien (valable 30 minutes, usage unique) :
+http://localhost:8001/resetMdp?token=bf2fc61bd0169bfecd08e3d485d60b2e1d0d1f6aafbfca580da4e2ea988434bf
+------------------------------------------------------------

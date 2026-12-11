@@ -5,6 +5,7 @@ use flight\Engine;
 use app\services\Validator;
 use app\models\UserModel;
 use app\models\RoleModel;
+use app\models\PasswordResetModel;
 require_once __DIR__ . '/../utils/utils.php';
 
 class LoginController {
@@ -90,60 +91,119 @@ class LoginController {
 
     public function reset() {
         $pdo = $this->app->db();
-        $model = new UserModel($pdo);
+        $userModel = new UserModel($pdo);
+        $resetModel = new PasswordResetModel($pdo);
 
         $req = $this->app->request();
         $email = trim((string) ($req->data->email ?? ''));
+        $errors = ['email' => ''];
+        $success = false;
 
         if ($email === '') {
             $errors = ['email' => "L'email est obligatoire."];
-            $values = ['email' => ''];
-        } elseif (!$model->emailExists($email)) {
-            $errors = ['email' => "Vérifiez l'email."];
-            $values = ['email' => $email];
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors = ['email' => "Format d'adresse e-mail invalide."];
         } else {
             init_session();
+            $maxRequests = 3;
+            $windowMinutes = 15;
+            $now = time();
+            $windowStart = $now - ($windowMinutes * 60);
 
-            $_SESSION['reset_email'] = $email;
-            $this->app->redirect('/resetMdp');
-            return;
+            $user = $userModel->getUserByEmail($email);
+
+            $recentSessionAttempts = array_values(array_filter(
+                $_SESSION['reset_rate'][$email] ?? [],
+                fn($ts) => $ts >= $windowStart
+            ));
+
+            $isRateLimited = count($recentSessionAttempts) >= $maxRequests;
+            if ($user && $resetModel->countRecentByUserId((int) $user['id'], $windowMinutes) >= $maxRequests) {
+                $isRateLimited = true;
+            }
+
+            if ($isRateLimited) {
+                $errors = ['email' => "Trop de demandes de réinitialisation. Veuillez patienter {$windowMinutes} minutes."];
+            } else {
+                $recentSessionAttempts[] = $now;
+                $_SESSION['reset_rate'][$email] = $recentSessionAttempts;
+
+                if ($user) {
+                    $token = bin2hex(random_bytes(32));
+                    $tokenHash = hash('sha256', $token);
+                    $expiresAt = gmdate('Y-m-d H:i:s', $now + 1800);
+
+                    $resetModel->create((int) $user['id'], $tokenHash, $expiresAt);
+
+                    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+                    $host = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
+                    $resetUrl = $scheme . '://' . $host . BASE_URL . '/resetMdp?token=' . urlencode($token);
+
+                    logSimulatedMail(
+                        $email,
+                        'Réinitialisation de votre mot de passe - Varotra',
+                        "Bonjour,\n\nPour réinitialiser votre mot de passe, ouvrez ce lien (valable 30 minutes, usage unique) :\n{$resetUrl}"
+                    );
+                }
+
+                $success = 'Si cette adresse e-mail est associée à un compte, un lien de réinitialisation a été envoyé.';
+                $email = '';
+            }
         }
 
         $this->app->render('auth/mail_form', [
-            'values' => $values,
+            'values' => ['email' => $email],
             'errors' => $errors,
-            'success' => false,
+            'success' => $success,
         ]);
     }
 
     public function showMdpForm() {
+        $pdo = $this->app->db();
+        $resetModel = new PasswordResetModel($pdo);
+        $token = trim((string) ($this->app->request()->query->token ?? ''));
+        $check = $resetModel->validateToken($token);
+
         $this->app->render('auth/mdp_form', [
             'values' => ['password' => ''],
             'errors' => ['password' => ''],
+            'token' => $token,
+            'tokenError' => $check['ok'] ? '' : $check['error'],
             'success' => false,
         ]);
     }
 
     public function resetMdp() {
         $pdo = $this->app->db();
-        $model = new UserModel($pdo);
+        $userModel = new UserModel($pdo);
+        $resetModel = new PasswordResetModel($pdo);
 
         $req = $this->app->request();
+        $token = trim((string) ($req->data->token ?? ''));
         $password = (string) ($req->data->password ?? '');
+
+        $check = $resetModel->validateToken($token);
+        if (!$check['ok']) {
+            $this->app->render('auth/mdp_form', [
+                'values' => ['password' => ''],
+                'errors' => ['password' => ''],
+                'token' => $token,
+                'tokenError' => $check['error'],
+                'success' => false,
+            ]);
+            return;
+        }
 
         $res = Validator::validatePassword($password);
 
         if ($res['ok']) {
-            init_session();    
-
-            if (!isset($_SESSION['reset_email'])) {
-                $this->app->redirect('/reset');
-                return;
-            }
+            $userId = (int) $check['row']['user_id'];
             $passwordHash = password_hash($password, PASSWORD_DEFAULT);
-            $model->updatePassword($_SESSION['reset_email'], $passwordHash);
 
-            session_destroy();
+            $userModel->updatePasswordById($userId, $passwordHash);
+            $resetModel->markAsUsed((int) $check['row']['id']);
+            $resetModel->invalidateActiveForUser($userId);
+
             setFlash('success', 'Mot de passe réinitialisé avec succès.');
             $this->app->redirect('/login');
             return;
@@ -152,6 +212,8 @@ class LoginController {
         $this->app->render('auth/mdp_form', [
             'values' => ['password' => ''],
             'errors' => $res['errors'],
+            'token' => $token,
+            'tokenError' => '',
             'success' => false,
         ]);
     }
