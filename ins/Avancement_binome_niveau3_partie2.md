@@ -6,15 +6,15 @@
 
 ## Identité du binôme
 
-| Champ | Valeur |
-|---|---|
-| Membre 1 (nom, prénom) | … |
-| ETU 1 (numéro étudiant du membre 1) | … |
-| Membre 2 (nom, prénom) | … |
-| ETU 2 (numéro étudiant du membre 2) | … |
-| Contexte choisi (gargote, papeterie, autre) | … |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Champ                                       | Valeur |
+| ------------------------------------------- | ------ |
+| Membre 1 (nom, prénom)                     | …     |
+| ETU 1 (numéro étudiant du membre 1)       | …     |
+| Membre 2 (nom, prénom)                     | …     |
+| ETU 2 (numéro étudiant du membre 2)       | …     |
+| Contexte choisi (gargote, papeterie, autre) | …     |
+| Nom du projet                               | …     |
+| Adresse du dépôt Git                      | …     |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -34,26 +34,26 @@
 
 ## Vue d'ensemble
 
-| # | Étape | Statut | Date de fin |
-|---|---|---|---|
-| 1 | Corbeille et restauration | À faire | … |
-| 2 | Alertes du tableau de bord | À faire | … |
-| 3 | Préférences de l'utilisateur | À faire | … |
-| 4 | Gestion de la perte de connexion | À faire | … |
-| 5 | Contrôle qualité final | À faire | … |
-| 6 | Jalon final du niveau 3 et démonstration | À faire | … |
+| # | Étape                                    | Statut   | Date de fin |
+| - | ----------------------------------------- | -------- | ----------- |
+| 1 | Corbeille et restauration                 | À faire | …          |
+| 2 | Alertes du tableau de bord                | À faire | …          |
+| 3 | Préférences de l'utilisateur            | À faire | …          |
+| 4 | Gestion de la perte de connexion          | À faire | …          |
+| 5 | Contrôle qualité final                  | À faire | …          |
+| 6 | Jalon final du niveau 3 et démonstration | À faire | …          |
 
 ---
 
 ## Étape 1 : Corbeille et restauration
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Écran de la corbeille (éléments dont `deleted_at` est rempli) | [ ] | … | … |
-| Restauration d'un élément | [ ] | … | … |
-| Suppression définitive depuis la corbeille, réservée à l'administrateur | [ ] | … | … |
-| Restauration et suppression définitive écrites dans le journal | [ ] | … | … |
-| Règle appliquée aux données liées lors d'une restauration | [ ] | … | … |
+| Fonction                                                                    | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| --------------------------------------------------------------------------- | ---- | ---- | ---------------------------------------- |
+| Écran de la corbeille (éléments dont `deleted_at` est rempli)          | [ ]  | …   | …                                       |
+| Restauration d'un élément                                                 | [ ]  | …   | …                                       |
+| Suppression définitive depuis la corbeille, réservée à l'administrateur | [ ]  | …   | …                                       |
+| Restauration et suppression définitive écrites dans le journal            | [ ]  | …   | …                                       |
+| Règle appliquée aux données liées lors d'une restauration               | [ ]  | …   | …                                       |
 
 **Règle retenue pour les données liées (exemple : restaurer un client restaure-t-il ses commandes ?) et justification :**
 
@@ -67,13 +67,13 @@
 
 ## Étape 2 : Alertes du tableau de bord
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Alerte de stock bas, avec un seuil défini | [ ] | … | … |
-| Alerte de commandes en retard | [ ] | … | … |
-| Alertes affichées avec un texte et une icône, pas la couleur seule | [ ] | … | … |
-| Lien de chaque alerte vers la liste filtrée correspondante | [ ] | … | … |
-| Calcul des alertes réalisé côté base de données | [ ] | … | … |
+| Fonction                                                             | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| -------------------------------------------------------------------- | ---- | ---- | ---------------------------------------- |
+| Alerte de stock bas, avec un seuil défini                           | [ ]  | …   | …                                       |
+| Alerte de commandes en retard                                        | [ ]  | …   | …                                       |
+| Alertes affichées avec un texte et une icône, pas la couleur seule | [ ]  | …   | …                                       |
+| Lien de chaque alerte vers la liste filtrée correspondante          | [ ]  | …   | …                                       |
+| Calcul des alertes réalisé côté base de données                 | [ ]  | …   | …                                       |
 
 **Définitions retenues :**
 
@@ -90,13 +90,13 @@
 
 ## Étape 3 : Préférences de l'utilisateur
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Table des préférences (par exemple `UserPreference`) ajoutée au schéma | [ ] | … | … |
-| Choix de la langue (au moins deux langues pour les libellés principaux) | [ ] | … | … |
-| Activation et désactivation des notifications | [ ] | … | … |
-| Préférences enregistrées côté serveur | [ ] | … | … |
-| Préférences retrouvées après déconnexion puis connexion depuis un autre navigateur | [ ] | … | … |
+| Fonction                                                                                | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| --------------------------------------------------------------------------------------- | ---- | ---- | ---------------------------------------- |
+| Table des préférences (par exemple `UserPreference`) ajoutée au schéma            | [ ]  | …   | …                                       |
+| Choix de la langue (au moins deux langues pour les libellés principaux)                | [ ]  | …   | …                                       |
+| Activation et désactivation des notifications                                          | [ ]  | …   | …                                       |
+| Préférences enregistrées côté serveur                                              | [ ]  | …   | …                                       |
+| Préférences retrouvées après déconnexion puis connexion depuis un autre navigateur | [ ]  | …   | …                                       |
 
 **Organisation retenue pour les textes traduits (fichiers de langue, tableau, autre) et justification :**
 
@@ -106,13 +106,13 @@
 
 ## Étape 4 : Gestion de la perte de connexion
 
-| Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
-|---|---|---|---|
-| Message clair lorsqu'une requête échoue faute de réseau | [ ] | … | … |
-| Saisie du formulaire conservée après l'échec | [ ] | … | … |
-| Bouton pour réessayer | [ ] | … | … |
-| Détection de l'état en ligne ou hors ligne | [ ] | … | … |
-| Aucun doublon créé lorsque l'utilisateur réessaie | [ ] | … | … |
+| Fonction                                                   | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
+| ---------------------------------------------------------- | ---- | ---- | ---------------------------------------- |
+| Message clair lorsqu'une requête échoue faute de réseau | [ ]  | …   | …                                       |
+| Saisie du formulaire conservée après l'échec            | [ ]  | …   | …                                       |
+| Bouton pour réessayer                                     | [ ]  | …   | …                                       |
+| Détection de l'état en ligne ou hors ligne               | [ ]  | …   | …                                       |
+| Aucun doublon créé lorsque l'utilisateur réessaie       | [ ]  | …   | …                                       |
 
 **Méthode du test (par exemple coupure du réseau dans les outils du navigateur) et résultat :**
 
@@ -164,8 +164,8 @@
 Une ligne par usage significatif (génération de code, correction d'erreur, explication, idée de conception).
 
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
-|---|---|---|---|---|
-| … | … | … | … | … |
+| ------ | -------------- | ------------------------- | ------------------------ | ------------------------------------- |
+| …     | …             | …                        | …                       | …                                    |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
@@ -182,17 +182,17 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
-|---|---|---|---|---|
-| … | … | … | … | … |
+| ---- | ------ | --------- | -------------- | -------- |
+| …   | …     | …        | …             | …       |
 
 ---
 
 ## Répartition du travail pour la partie 2
 
-| Membre | Principales contributions |
-|---|---|
-| Membre 1 (ETU 1) | … |
-| Membre 2 (ETU 2) | … |
+| Membre           | Principales contributions |
+| ---------------- | ------------------------- |
+| Membre 1 (ETU 1) | …                        |
+| Membre 2 (ETU 2) | …                        |
 
 ---
 

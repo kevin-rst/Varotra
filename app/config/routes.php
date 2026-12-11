@@ -129,6 +129,13 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/validate/@id', [OrderCollectionController::class, 'validateOrder']);
 		});
 
+		$router->group('/corbeille', function(Router $router) {
+			$router->get('/clients', [CustomerController::class, 'trash']);
+			$router->post('/clients/restore/@id', [CustomerController::class, 'restore']);
+			$router->get('/products', [ProductController::class, 'trash']);
+			$router->post('/products/restore/@id', [ProductController::class, 'restore']);
+		});
+
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire', 'admin'])]);
 
 	$router->group('/utilisateur', function(Router $router) use ($app) {

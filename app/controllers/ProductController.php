@@ -176,12 +176,36 @@ class ProductController {
 
     public function supprimer($id)
     {
+        init_session();
         $model = new ProductModel($this->app->db());
         $model->deleteProduct($id);
 
-        init_session();
+        if (isset($_SESSION['user']['id'])) {
+            $model->logSuppression((int) $_SESSION['user']['id'], (int) $id);
+        }
+
+        setFlash('success', 'Produit déplacé dans la corbeille.');
         $role = $_SESSION['user']['role'];
 
         $this->app->redirect('/' . $role . '/products');
+    }
+
+    public function trash()
+    {
+        $model = new ProductModel($this->app->db());
+        $products = $model->getDeletedProducts();
+
+        $this->app->render('gestionnaire/products/corbeille', [
+            'products' => $products,
+        ]);
+    }
+
+    public function restore($id)
+    {
+        $model = new ProductModel($this->app->db());
+        $model->restoreProduct((int) $id);
+
+        setFlash('success', 'Produit restauré avec succès.');
+        $this->app->redirect('/gestionnaire/corbeille/products');
     }
 }

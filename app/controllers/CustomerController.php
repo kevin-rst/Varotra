@@ -171,12 +171,36 @@ class CustomerController {
 
     public function supprimer($id)
     {
+        init_session();
         $model = new CustomerModel($this->app->db());
         $model->deleteCustomer($id);
 
-        init_session();
+        if (isset($_SESSION['user']['id'])) {
+            $model->logSuppression((int) $_SESSION['user']['id'], (int) $id);
+        }
+
+        setFlash('success', 'Client déplacé dans la corbeille.');
         $role = $_SESSION['user']['role'];
 
         $this->app->redirect('/' . $role . '/clients');
+    }
+
+    public function trash()
+    {
+        $model = new CustomerModel($this->app->db());
+        $customers = $model->getDeletedCustomers();
+
+        $this->app->render('gestionnaire/clients/corbeille', [
+            'customers' => $customers,
+        ]);
+    }
+
+    public function restore($id)
+    {
+        $model = new CustomerModel($this->app->db());
+        $model->restoreCustomer((int) $id);
+
+        setFlash('success', 'Client restauré avec succès.');
+        $this->app->redirect('/gestionnaire/corbeille/clients');
     }
 }

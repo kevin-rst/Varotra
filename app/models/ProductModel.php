@@ -216,4 +216,29 @@ class ProductModel {
         $stmt = $this->db->prepare($query);
         $stmt->execute([$date, (int)$id]);
     }
+
+    public function logSuppression(int $userId, int $productId): bool
+    {
+        $query = "INSERT INTO suppression_produit (user_id, product_id, date_action) VALUES (?, ?, CURRENT_TIMESTAMP)";
+        $stmt = $this->db->prepare($query);
+        return $stmt->execute([$userId, $productId]);
+    }
+
+    public function getDeletedProducts(): array
+    {
+        $query = "
+            SELECT p.*
+            FROM v_product p
+            WHERE p.deleted_at IS NOT NULL
+            ORDER BY p.deleted_at DESC, p.id DESC
+        ";
+        return $this->db->query($query)->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function restoreProduct(int $id): bool
+    {
+        $query = "UPDATE product SET deleted_at = NULL WHERE id = ?";
+        $stmt = $this->db->prepare($query);
+        return $stmt->execute([$id]);
+    }
 }
