@@ -71,6 +71,118 @@
             </div>
         </div>
 
+        <section class="v-card mb-4">
+            <div class="v-card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <h2 class="v-card-title mb-0">
+                    <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+                    Alertes de stock bas
+                </h2>
+                <?php if (!empty($lowStockAlerts)): ?>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="v-badge v-badge-red"><?= count($lowStockAlerts) ?> produit(s) sous le seuil</span>
+                        <a href="<?= BASE_URL ?>/gestionnaire/products?low_stock=1" class="btn btn-sm btn-outline-warning">
+                            Voir la liste filtrée <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                <?php else: ?>
+                    <span class="v-badge v-badge-green">Tout est OK</span>
+                <?php endif; ?>
+            </div>
+
+            <?php if (!empty($lowStockAlerts)): ?>
+                <div class="alert alert-warning d-flex align-items-center gap-2 mb-3" role="alert">
+                    <i class="bi bi-bell-fill"></i>
+                    <span>Attention : <?= count($lowStockAlerts) ?> produit(s) ont un stock inférieur au seuil défini pour leur catégorie.</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Catégorie</th>
+                                <th>Produit</th>
+                                <th>Seuil</th>
+                                <th>Stock actuel</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($lowStockAlerts as $alert): ?>
+                                <tr>
+                                    <td><?= e($alert['categorie']) ?></td>
+                                    <td class="fw-semibold">
+                                        <a href="<?= BASE_URL ?>/gestionnaire/products/<?= (int) $alert['id'] ?>" class="text-decoration-none">
+                                            <?= e($alert['produit']) ?>
+                                        </a>
+                                    </td>
+                                    <td><?= (int) $alert['seuil'] ?></td>
+                                    <td>
+                                        <span class="v-badge v-badge-red"><?= (int) $alert['stock_actuel'] ?></span>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php else: ?>
+                <div class="text-muted text-center py-3">Aucun produit en alerte de stock bas.</div>
+            <?php endif; ?>
+        </section>
+
+        <section class="v-card mb-4">
+            <div class="v-card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <h2 class="v-card-title mb-0">
+                    <i class="bi bi-clock-history text-danger"></i>
+                    Alertes de commandes en retard
+                </h2>
+                <?php if (!empty($overdueOrders)): ?>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="v-badge v-badge-red"><?= count($overdueOrders) ?> commande(s) en retard</span>
+                        <a href="<?= BASE_URL ?>/gestionnaire/commands?overdue=1" class="btn btn-sm btn-outline-danger">
+                            Voir la liste filtrée <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                <?php else: ?>
+                    <span class="v-badge v-badge-green">Aucun retard</span>
+                <?php endif; ?>
+            </div>
+
+            <?php if (!empty($overdueOrders)): ?>
+                <div class="alert alert-danger d-flex align-items-center gap-2 mb-3" role="alert">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                    <span>Attention : <?= count($overdueOrders) ?> commande(s) ont dépassé leur date de livraison prévue.</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Commande</th>
+                                <th>Client</th>
+                                <th>Statut</th>
+                                <th>Livraison prévue</th>
+                                <th>Montant total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($overdueOrders as $order): ?>
+                                <tr>
+                                    <td class="fw-semibold">
+                                        <a href="<?= BASE_URL ?>/gestionnaire/commands/<?= (int) $order['id'] ?>" class="text-decoration-none">
+                                            #<?= (int) $order['id'] ?>
+                                        </a>
+                                    </td>
+                                    <td><?= e($order['client']) ?></td>
+                                    <td><span class="badge bg-secondary"><?= e($order['statut']) ?></span></td>
+                                    <td><span class="v-badge v-badge-red"><?= e($order['date_livraison_prevue']) ?></span></td>
+                                    <td><?= e(number_format((float) $order['montant_total'], 2, ',', ' ')) ?></td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php else: ?>
+                <div class="text-muted text-center py-3">Aucune commande en retard.</div>
+            <?php endif; ?>
+        </section>
+
         <section class="v-card">
             <div class="v-card-header">
                 <h2 class="v-card-title">

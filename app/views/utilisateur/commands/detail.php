@@ -51,6 +51,22 @@
                             <div class="detail-item-value"><?= e($order['date_commande']) ?></div>
                         </div>
                         <div class="detail-item">
+                            <div class="detail-item-label">Date de livraison prévue</div>
+                            <div class="detail-item-value">
+                                <?php if (!empty($order['date_livraison_prevue'])): ?>
+                                    <?= e($order['date_livraison_prevue']) ?>
+                                    <?php
+                                    $statut = $order['most_recent_history']['status'] ?? 'Creee';
+                                    if (!in_array($statut, ['Validee', 'Annulee'], true) && strtotime($order['date_livraison_prevue']) < time()):
+                                    ?>
+                                        <span class="v-badge v-badge-red ms-2">En retard</span>
+                                    <?php endif; ?>
+                                <?php else: ?>
+                                    <span class="text-muted">Non définie</span>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                        <div class="detail-item">
                             <div class="detail-item-label">Montant total</div>
                             <div class="detail-item-value text-primary fs-5"><?= e(number_format((float)$order['montant_total'], 2, '.', '')) ?> Ar</div>
                         </div>

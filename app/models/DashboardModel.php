@@ -74,4 +74,65 @@ class DashboardModel
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function getLowStockAlerts(): array
+    {
+        $query = "
+            SELECT
+                p.id,
+                p.nom AS produit,
+                p.stock AS stock_actuel,
+                c.libelle AS categorie,
+                c.seuil_stock_bas AS seuil
+            FROM product p
+            JOIN category c ON c.id = p.category_id
+            WHERE p.deleted_at IS NULL
+              AND p.actif = 1
+              AND p.stock < c.seuil_stock_bas
+            ORDER BY (c.seuil_stock_bas - p.stock) DESC, p.stock ASC, p.nom ASC
+        ";
+
+        return $this->db->query($query)->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function getOverdueOrders(): array
+    {
+        $query = "
+            SELECT
+                oc.id,
+                oc.date_commande,
+                oc.date_livraison_prevue,
+                oc.montant_total,
+                c.nom AS client,
+                COALESCE(
+                    (
+                        SELECT os.libelle
+                        FROM order_history oh
+                        JOIN order_status os ON os.id = oh.status_id
+                        WHERE oh.order_id = oc.id
+                        ORDER BY oh.date_status DESC, oh.id DESC
+                        LIMIT 1
+                    ),
+                    'Creee'
+                ) AS statut
+            FROM order_collection oc
+            JOIN customer c ON c.id = oc.customer_id
+            WHERE oc.date_livraison_prevue IS NOT NULL
+              AND datetime(oc.date_livraison_prevue) < datetime('now')
+              AND COALESCE(
+                    (
+                        SELECT os.libelle
+                        FROM order_history oh
+                        JOIN order_status os ON os.id = oh.status_id
+                        WHERE oh.order_id = oc.id
+                        ORDER BY oh.date_status DESC, oh.id DESC
+                        LIMIT 1
+                    ),
+                    'Creee'
+                ) NOT IN ('Validee', 'Annulee')
+            ORDER BY datetime(oc.date_livraison_prevue) ASC
+        ";
+
+        return $this->db->query($query)->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

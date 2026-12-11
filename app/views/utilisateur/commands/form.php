@@ -52,6 +52,12 @@
                         <input type="datetime-local" class="form-control <?= cls_invalid($errors, 'date_commande') ?>" id="date_commande" name="date_commande" value="<?= e($values['date_commande']) ?>" required>
                         <div class="invalid-feedback"><?= e($errors['date_commande'] ?? '') ?></div>
                     </div>
+
+                    <div class="col-md-6">
+                        <label for="date_livraison_prevue" class="form-label">Date de livraison prévue</label>
+                        <input type="datetime-local" class="form-control <?= cls_invalid($errors, 'date_livraison_prevue') ?>" id="date_livraison_prevue" name="date_livraison_prevue" value="<?= e($values['date_livraison_prevue'] ?? '') ?>">
+                        <div class="invalid-feedback"><?= e($errors['date_livraison_prevue'] ?? '') ?></div>
+                    </div>
                 </div>
             </div>
 

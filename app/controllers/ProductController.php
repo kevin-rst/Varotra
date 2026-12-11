@@ -123,6 +123,7 @@ class ProductController {
             'search_category' => $req->query->search_category ?? '',
             'search_stock_min' => $req->query->search_stock_min ?? '',
             'search_stock_max' => $req->query->search_stock_max ?? '',
+            'low_stock' => ($req->query->low_stock ?? '') === '1' ? '1' : '',
         ];
 
         $limit = 10;

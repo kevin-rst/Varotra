@@ -112,7 +112,7 @@ class OrderCollectionModel {
     public function findAll($filters, $limit, $offset)
     {
         [$where, $params] = $this->buildFilters($filters);
-        $sql = "SELECT id, customer_name, date_commande, montant_total
+        $sql = "SELECT id, customer_name, date_commande, date_livraison_prevue, montant_total
                 FROM v_order{$where}
                 ORDER BY id DESC
                 LIMIT :limit OFFSET :offset";
@@ -177,13 +177,14 @@ class OrderCollectionModel {
 
         try {
             $insertOrder = $this->db->prepare(
-                "INSERT INTO order_collection (customer_id, user_id, date_commande, montant_total) VALUES (?, ?, ?, ?)"
+                "INSERT INTO order_collection (customer_id, user_id, date_commande, date_livraison_prevue, montant_total) VALUES (?, ?, ?, ?, ?)"
             );
 
             $insertOrder->execute([
                 (int) $values['customer_id'],
                 $userId,
                 $values['date_commande'],
+                $values['date_livraison_prevue'] ?? null,
                 (float) $values['montant_total'],
             ]);
 
@@ -243,11 +244,12 @@ class OrderCollectionModel {
             $deleteLines->execute([$orderId]);
 
             $updateOrder = $this->db->prepare(
-                "UPDATE order_collection SET customer_id = ?, date_commande = ?, montant_total = ? WHERE id = ?"
+                "UPDATE order_collection SET customer_id = ?, date_commande = ?, date_livraison_prevue = ?, montant_total = ? WHERE id = ?"
             );
             $updateOrder->execute([
                 (int) $values['customer_id'],
                 $values['date_commande'],
+                $values['date_livraison_prevue'] ?? null,
                 (float) $values['montant_total'],
                 $orderId,
             ]);
@@ -313,6 +315,22 @@ class OrderCollectionModel {
         if ($filters['search_total_max'] !== '') {
             $conditions[] = 'montant_total <= :total_max';
             $params['total_max'] = $filters['search_total_max'];
+        }
+
+        if (!empty($filters['overdue'])) {
+            $conditions[] = "date_livraison_prevue IS NOT NULL
+                AND datetime(date_livraison_prevue) < datetime('now')
+                AND COALESCE(
+                    (
+                        SELECT os.libelle
+                        FROM order_history oh
+                        JOIN order_status os ON os.id = oh.status_id
+                        WHERE oh.order_id = v_order.id
+                        ORDER BY oh.date_status DESC, oh.id DESC
+                        LIMIT 1
+                    ),
+                    'Creee'
+                ) NOT IN ('Validee', 'Annulee')";
         }
 
         return [

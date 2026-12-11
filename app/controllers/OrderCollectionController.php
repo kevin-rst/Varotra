@@ -93,9 +93,12 @@ class OrderCollectionController
                     'id' => (string) $order['id'],
                     'customer_id' => (string) $order['customer_id'],
                     'date_commande' => date('Y-m-d\\TH:i', strtotime((string) $order['date_commande'])),
+                    'date_livraison_prevue' => !empty($order['date_livraison_prevue'])
+                        ? date('Y-m-d\\TH:i', strtotime((string) $order['date_livraison_prevue']))
+                        : '',
                     'montant_total' => (string) $order['montant_total'],
                 ],
-                'errors' => ['customer_id' => '', 'date_commande' => '', 'lines' => ''],
+                'errors' => ['customer_id' => '', 'date_commande' => '', 'date_livraison_prevue' => '', 'lines' => ''],
                 'lineErrors' => [],
                 'lineValues' => $lineValues,
             ]);
@@ -109,9 +112,10 @@ class OrderCollectionController
                 'id' => '',
                 'customer_id' => '',
                 'date_commande' => date('Y-m-d\\TH:i'),
+                'date_livraison_prevue' => date('Y-m-d\\TH:i', strtotime('+3 days')),
                 'montant_total' => '0.00',
             ],
-            'errors' => ['customer_id' => '', 'date_commande' => '', 'lines' => ''],
+            'errors' => ['customer_id' => '', 'date_commande' => '', 'date_livraison_prevue' => '', 'lines' => ''],
             'lineErrors' => [],
             'lineValues' => [],
         ]);
@@ -135,6 +139,7 @@ class OrderCollectionController
             'id' => $request->data->id ?? '',
             'customer_id' => $request->data->customer_id ?? '',
             'date_commande' => $request->data->date_commande ?? '',
+            'date_livraison_prevue' => $request->data->date_livraison_prevue ?? '',
             'lines' => $rawLines,
         ];
 
@@ -177,6 +182,7 @@ class OrderCollectionController
                 'id' => (string) ($input['id'] ?? ''),
                 'customer_id' => (string) ($res['values']['customer_id'] ?? ''),
                 'date_commande' => (string) ($input['date_commande'] ?? ''),
+                'date_livraison_prevue' => (string) ($input['date_livraison_prevue'] ?? ''),
                 'montant_total' => number_format((float) ($res['values']['montant_total'] ?? 0), 2, '.', ''),
             ],
             'errors' => $res['errors'],
@@ -196,16 +202,19 @@ class OrderCollectionController
             'search_total_max' => $request->query->search_total_max ?? '',
         ]);
 
+        $filters = $result['values'];
+        $filters['overdue'] = ($request->query->overdue ?? '') === '1' ? '1' : '';
+
         $limit = 10;
         $model = new OrderCollectionModel($this->app->db());
-        $totalOrders = $model->countAll($result['values']);
+        $totalOrders = $model->countAll($filters);
         $totalPages = max(1, (int) ceil($totalOrders / $limit));
         $requestedPage = $request->query->page ?? '1';
         $requestedPage = is_scalar($requestedPage) && ctype_digit((string) $requestedPage)
             ? (int) $requestedPage
             : 1;
         $page = min(max(1, $requestedPage), $totalPages);
-        $orders = $model->findAll($result['values'], $limit, ($page - 1) * $limit);
+        $orders = $model->findAll($filters, $limit, ($page - 1) * $limit);
 
         $orderHistoryModel = new OrderHistoryModel($this->app->db());
         foreach ($orders as &$order) {
@@ -230,7 +239,7 @@ class OrderCollectionController
             'page' => $page,
             'totalPages' => $totalPages,
             'totalOrders' => $totalOrders,
-            'filters' => $result['values'],
+            'filters' => $filters,
             'errors' => $result['errors'],
         ]);
     }

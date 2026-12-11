@@ -31,7 +31,8 @@ CREATE TABLE customer (
 
 CREATE TABLE category (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    libelle VARCHAR(50) NOT NULL UNIQUE
+    libelle VARCHAR(50) NOT NULL UNIQUE,
+    seuil_stock_bas INTEGER NOT NULL DEFAULT 10
 );
 
 CREATE TABLE product (
@@ -56,6 +57,7 @@ CREATE TABLE order_collection (
     customer_id INTEGER NOT NULL,
     user_id INTEGER,
     date_commande DATETIME NOT NULL,
+    date_livraison_prevue DATETIME DEFAULT NULL,
     montant_total DECIMAL(10, 2) NOT NULL,
     FOREIGN KEY (customer_id) REFERENCES customer(id),
     FOREIGN KEY (user_id) REFERENCES user(id)
@@ -144,7 +146,7 @@ FROM product p
 JOIN category c ON p.category_id = c.id;
 
 CREATE VIEW v_order AS
-SELECT o.id, o.customer_id, o.date_commande, o.montant_total, c.nom AS customer_name, c.email AS customer_email
+SELECT o.id, o.customer_id, o.date_commande, o.date_livraison_prevue, o.montant_total, c.nom AS customer_name, c.email AS customer_email
 FROM order_collection o
 JOIN customer c ON o.customer_id = c.id;
 

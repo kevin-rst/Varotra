@@ -64,6 +64,13 @@
             </form>
         </div>
 
+        <?php if (!empty($filters['overdue'])): ?>
+            <div class="alert alert-danger d-flex align-items-center justify-content-between gap-2 mb-3" role="alert">
+                <span><i class="bi bi-clock-history me-1"></i> Filtre actif : commandes en retard de livraison.</span>
+                <a href="<?= BASE_URL ?>/gestionnaire/commands" class="btn btn-sm btn-outline-dark">Voir toutes les commandes</a>
+            </div>
+        <?php endif; ?>
+
         <div class="table-card">
             <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom bg-light">
                 <span class="small fw-semibold text-muted"><?= (int) $totalOrders ?> commande(s)</span>
@@ -75,6 +82,7 @@
                             <th data-type="number">N° commande</th>
                             <th>Client</th>
                             <th data-type="date">Date</th>
+                            <th data-type="date">Livraison prévue</th>
                             <th data-type="number">Montant total</th>
                             <th>Statut</th>
                             <th>Actions</th>
@@ -86,6 +94,19 @@
                                 <td><a href="<?= BASE_URL ?>/gestionnaire/commands/<?= $order['id'] ?>" class="fw-semibold text-decoration-none">#<?= htmlspecialchars((string) $order['id']) ?></a></td>
                                 <td class="fw-semibold"><?= htmlspecialchars($order['customer_name']) ?></td>
                                 <td class="text-muted"><?= htmlspecialchars($order['date_commande']) ?></td>
+                                <td class="text-muted">
+                                    <?php if (!empty($order['date_livraison_prevue'])): ?>
+                                        <?= htmlspecialchars($order['date_livraison_prevue']) ?>
+                                        <?php
+                                        $statut = $order['most_recent_history']['status'] ?? 'Creee';
+                                        if (!in_array($statut, ['Validee', 'Annulee'], true) && strtotime($order['date_livraison_prevue']) < time()):
+                                        ?>
+                                            <span class="v-badge v-badge-red ms-1">En retard</span>
+                                        <?php endif; ?>
+                                    <?php else: ?>
+                                        —
+                                    <?php endif; ?>
+                                </td>
                                 <td><span class="v-badge v-badge-teal"><?= htmlspecialchars((string) $order['montant_total']) ?></span></td>
                                 <td><span class="badge bg-secondary"><?= $order['most_recent_history'] ? htmlspecialchars($order['most_recent_history']['status']) : 'Aucun statut' ?></span></td>
                                 <td>
