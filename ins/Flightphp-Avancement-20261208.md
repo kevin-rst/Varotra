@@ -37,14 +37,14 @@
 | #  | Étape                                         | Statut   | Date de fin |
 | -- | ---------------------------------------------- | -------- | ----------- |
 | 1  | Produits et catégories                        | Terminé | 2026-12-08  |
-| 2  | Commandes et lignes de commande                | En cours | …          |
+| 2  | Commandes et lignes de commande                | Terminé | 2026-12-08  |
 | 3  | Tri, recherche et filtres                      | Terminé | 2026-12-08  |
-| 4  | Formulaires complets                           | En cours | …          |
-| 5  | Suppression logique et suppression définitive | En cours | …          |
-| 6  | Tableau de bord                                | À faire | …          |
+| 4  | Formulaires complets                           | Terminé | 2026-12-08  |
+| 5  | Suppression logique et suppression définitive | Terminé | 2026-12-11  |
+| 6  | Tableau de bord                                | Terminé | 2026-12-08  |
 | 7  | Profil et paramètres                          | Terminé | 2026-12-08  |
 | 8  | Navigation et retours à l'utilisateur         | Terminé | 2026-12-07  |
-| 9  | Design finalisé                               | À faire | …          |
+| 9  | Design finalisé                               | Terminé | 2026-12-08  |
 | 10 | Jalon final et démonstration                  | À faire | …          |
 
 ---
@@ -127,9 +127,9 @@ Cet utilisateur ne peut juste pas modifier la commande de l'utilisateur proprié
 
 ## Étape 5 : Suppression logique et suppression définitive
 
-- [ ] Champ `deleted_at` présent sur les entités concernées
-- [ ] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
-- [ ] Les listes et les recherches ignorent les lignes supprimées
+- [X] Champ `deleted_at` présent sur les entités concernées
+- [X] La suppression normale remplit `deleted_at` au lieu d'effacer la ligne
+- [X] Les listes et les recherches ignorent les lignes supprimées
 - [ ] Suppression définitive réservée à l'administrateur
 - [ ] Règle appliquée aux données liées (blocage, cascade ou autre) documentée
 
@@ -137,6 +137,8 @@ Cet utilisateur ne peut juste pas modifier la commande de l'utilisateur proprié
 
 Suppression logique: ajout d'une colonne "actif" pour les entités concernées.
 Avec activate() et deactivate() la colonne devient 0 ou 1 et insertion d'une ligne dans audit_log.
+
+NB: **Modification**: ajout de la colonne deleted_at et les autres règles de gestion qui va avec
 
 ---
 
@@ -146,7 +148,7 @@ Avec activate() et deactivate() la colonne devient 0 ou 1 et insertion d'une lig
 | -------------------------------------------- | ---- | ---------- | ---------------------------------------- |
 | Commandes du jour                            | [ x] | 2026-12-08 | 1                                        |
 | Chiffre d'affaires                           | [ x] | 2026-12-08 | 1                                        |
-| Commandes en attente                         | [ ]  | …         | …                                       |
+| Commandes en attente                         | [x]  | 2026-12-11 | 2                                        |
 | Choix de la période                         | [ x] | 2026-12-08 | 1                                        |
 | Graphique d'évolution adapté à la donnée | [ x] | 2026-12-08 | 1                                        |
 | Totaux identiques à ceux des listes         | [ x] | 2026-12-08 | 1                                        |
@@ -189,13 +191,13 @@ SELECT
 
 ## Étape 8 : Navigation et retours à l'utilisateur
 
-- [ ] Fil d'Ariane sur les écrans de détail et de formulaire
+- [X] Fil d'Ariane sur les écrans de détail et de formulaire
 - [X] Retour arrière et rafraîchissement sans perte de contexte
 - [X] Message de succès et d'erreur après chaque action
 - [ ] Indicateur de chargement ou retour visuel après une action
-- [ ] État « liste vide » avec consigne
+- [X] État « liste vide » avec consigne
 - [ ] Aucune trace technique affichée à l'utilisateur
-- [ ] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
+- [X] Messages accompagnés d'un texte ou d'une icône, pas seulement de la couleur
 
 **Écrans testés avec le bouton « retour » du navigateur et le rafraîchissement :** …
 
@@ -203,10 +205,10 @@ SELECT
 
 ## Étape 9 : Design finalisé
 
-- [ ] Charte d'une page (logo, couleur principale, couleur d'accent, ton des messages)
-- [ ] Composants cohérents (trois niveaux de boutons au maximum, champs et tableaux homogènes)
+- [X] Charte d'une page (logo, couleur principale, couleur d'accent, ton des messages)
+- [X] Composants cohérents (trois niveaux de boutons au maximum, champs et tableaux homogènes)
 - [ ] Contraste du texte vérifié avec un outil (valeur mesurée : …)
-- [ ] Affichage correct sur téléphone
+- [X] Affichage correct sur téléphone
 - [ ] Parcours « prendre une commande » testé auprès d'au moins une personne extérieure au binôme
 
 **Remarques de la personne qui a testé et corrections apportées :**
@@ -261,19 +263,28 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 
 Une ligne par séance de travail.
 
-| Date       | Durée | Réalisé                              | Reste à faire                                                      | Blocages |
-| ---------- | ------ | -------------------------------------- | ------------------------------------------------------------------- | -------- |
-| 2026-12-08 | ...    | Produit/ détails                      | formulaire<br />liste<br />activation                               | …       |
-| 2026-12-08 | ...    | Produit/liste                          | formulaire<br />activation                                          |          |
-| 2026-12-08 | ...    | Produit/liste-pagination et filtre     | formulaire<br />activation                                          |          |
-| 2026-12-08 | ...    | Produit/formulaire - insert and update | activation                                                          |          |
-| 2026-12-08 | ...    | Produit/activate and deactivate        |                                                                     |          |
-| 2026-12-08 |        | Fixation des git conflicts             |                                                                     |          |
-| 2026-12-08 |        | Commande/liste                         | formulaire<br />detail<br />update<br />annulation<br />suppression |          |
-| 2026-12-08 |        | Commande/fiche                         | formulaire<br />update<br />annulation<br />suppression             |          |
-| 2026-12-08 |        | Commande/update-ajout                  | annulation<br />suppression                                         |          |
-| 2026-12-08 |        | User/CRUD                              | audit_log                                                           |          |
-| 2026-12-08 |        | audit_log/liste + filtre               | design                                                              |          |
+| Date       | Durée | Réalisé                                                          | Reste à faire                                                      | Blocages |
+| ---------- | ------ | ------------------------------------------------------------------ | ------------------------------------------------------------------- | -------- |
+| 2026-12-08 | ...    | Produit/ détails                                                  | formulaire<br />liste<br />activation                               | …       |
+| 2026-12-08 | ...    | Produit/liste                                                      | formulaire<br />activation                                          |          |
+| 2026-12-08 | ...    | Produit/liste-pagination et filtre                                 | formulaire<br />activation                                          |          |
+| 2026-12-08 | ...    | Produit/formulaire - insert and update                             | activation                                                          |          |
+| 2026-12-08 | ...    | Produit/activate and deactivate                                    |                                                                     |          |
+| 2026-12-08 |        | Fixation des git conflicts                                         |                                                                     |          |
+| 2026-12-08 |        | Commande/liste                                                     | formulaire<br />detail<br />update<br />annulation<br />suppression |          |
+| 2026-12-08 |        | Commande/fiche                                                     | formulaire<br />update<br />annulation<br />suppression             |          |
+| 2026-12-08 |        | Commande/update-ajout                                              | annulation<br />suppression                                         |          |
+| 2026-12-08 |        | User/CRUD                                                          | audit_log                                                           |          |
+| 2026-12-08 |        | audit_log/liste + filtre                                           | design                                                              |          |
+| 2026-12-11 |        | Ajout d'une colonne deleted_at                                     | suppression<br />masquer les produits déjà supprimés202          |          |
+| 2026-12-11 |        | ajout de la table "order_history" et d'une table "order_status"    | Ajout du bouton "annuler" et "valider"                              |          |
+| 2026-12-11 |        | création de la route "gestionnaire/client/delete/@id"             | fonction de suppression<br />Appele de la fonction                  |          |
+| 2026-12-11 |        | création fonction : findMostRecentByOrderId()                     |                                                                     |          |
+| 2026-12-11 |        | CustomerModel: creation de la fonction deleteCustomer($id)         | Appel de la fonction                                                |          |
+| 2026-12-11 |        | Affichage de la statut courante d'une commande                     | Masquer bouton modifier si la commande est annulée ou validée     |          |
+| 2026-12-11 |        | Appel de la fonction dans CustomerController avec "supprimer(id)"  | Test                                                                |          |
+| 2026-12-11 |        | Masquer "modifier" si le statut courant est "annulé" ou "validé" |                                                                     |          |
+| 2026-12-11 |        | Meme processus mais pour PRODUIT                                   |                                                                     |          |
 
 ---
 
@@ -288,10 +299,10 @@ Une ligne par séance de travail.
 
 ## Bilan du binôme
 
-**Points réussis :** …
+**Points réussis :**  Commandes, Produits, design discuté
 
-**Difficultés principales du projet :** …
+**Difficultés principales du projet :**  Design, dashboard
 
-**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :** …
+**Notions apprises sur les fondamentaux du web (routes, données envoyées, accès à la base) :**  Toujours vérifier les vues utilisées pour des fonctions en cas d'ajout d'une colonne dans la table principale.
 
 **Points à reprendre avec l'enseignant :** …
