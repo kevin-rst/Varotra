@@ -18,6 +18,10 @@
                 <h1>Détails du produit</h1>
                 <div class="page-breadcrumb">Accueil / Produits / <span>Détail</span></div>
             </div>
+            <a href="<?= BASE_URL ?>/utilisateur/products/delete/<?= e($product['id']) ?>" class="btn btn-primary btn-sm">
+                <i class="bi bi-trash"></i>
+                Supprimer
+            </a>
             <a href="<?= BASE_URL ?>/utilisateur/products" class="btn btn-outline-secondary btn-sm">
                 <i class="bi bi-arrow-left"></i>
                 Retour à la liste

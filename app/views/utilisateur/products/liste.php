@@ -65,11 +65,12 @@
                             <th data-type="number">Prix unitaire</th>
                             <th>Catégorie</th>
                             <th data-type="number">Stock</th>
-                            <th>Détail</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($products as $product): ?>
+                        <?php foreach ($products as $product): 
+                            if ( $product['deleted_at'] == null ): ?>
                             <tr>
                                 <td><a href="<?= BASE_URL ?>/utilisateur/products/<?= $product['id'] ?>" class="fw-semibold text-decoration-none">#<?= htmlspecialchars($product['id']) ?></a></td>
                                 <td class="fw-semibold"><?= htmlspecialchars($product['nom']) ?></td>
@@ -81,12 +82,17 @@
                                     </span>
                                 </td>
                                 <td>
-                                    <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/products/<?= $product['id'] ?>" title="Détails">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
+                                    <div class="td-actions">
+                                        <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/products/delete/<?= $product['id'] ?>" title="Supprimer">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
+                                        <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/products/<?= $product['id'] ?>" title="Détails">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                    </div>
                                 </td>
                             </tr>
-                        <?php endforeach; ?>
+                        <?php endif; endforeach; ?>
                         <?php if (empty($products)): ?>
                             <tr><td colspan="6" class="text-center text-muted py-4">Aucun produit trouvé.</td></tr>
                         <?php endif; ?>

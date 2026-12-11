@@ -42,6 +42,10 @@
                         <i class="bi bi-pencil"></i>
                         Modifier
                     </a>
+                    <a href="<?= BASE_URL ?>/utilisateur/clients/delete/<?= e($client['id']) ?>" class="btn btn-primary btn-sm">
+                        <i class="bi bi-trash"></i>
+                        Supprimer
+                    </a>
                     <?php if ($client['actif']): ?>
                         <a href="<?= BASE_URL ?>/utilisateur/clients/deactivate/<?= $client['id'] ?>" class="btn btn-outline-danger btn-sm">
                             <i class="bi bi-slash-circle"></i>

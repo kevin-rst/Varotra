@@ -191,4 +191,13 @@ class CustomerModel {
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function deleteCustomer($id)
+    {
+        $date = date('Y-m-d');
+        $query = "UPDATE customer SET deleted_at = ? WHERE id = ?";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$date, (int)$id]);
+    }
 }

@@ -69,7 +69,8 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($customers as $customer): ?>
+                        <?php foreach ($customers as $customer): 
+                            if ( $customer['deleted_at'] == null ): ?>
                             <tr>
                                 <td><a href="<?= BASE_URL ?>/utilisateur/clients/<?= htmlspecialchars($customer['id']) ?>" class="fw-semibold text-decoration-none">#<?= htmlspecialchars($customer['id']) ?></a></td>
                                 <td class="fw-semibold"><?= htmlspecialchars($customer['nom']) ?></td>
@@ -84,6 +85,9 @@
                                         <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/clients/showForm/<?= $customer['id'] ?>" title="Modifier">
                                             <i class="bi bi-pencil"></i>
                                         </a>
+                                        <a class="action-btn" href="<?= BASE_URL ?>/utilisateur/clients/delete/<?= $customer['id'] ?>" title="Supprimer">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
                                         <?php if ($customer['actif']): ?>
                                             <a class="action-btn del" href="<?= BASE_URL ?>/utilisateur/clients/deactivate/<?= $customer['id'] ?>" title="Désactiver">
                                                 <i class="bi bi-slash-circle"></i>
@@ -96,7 +100,7 @@
                                     </div>
                                 </td>
                             </tr>
-                        <?php endforeach; ?>
+                        <?php endif; endforeach; ?>
                         <?php if (empty($customers)): ?>
                             <tr><td colspan="6" class="text-center text-muted py-4">Aucun client trouvé.</td></tr>
                         <?php endif; ?>
