@@ -36,11 +36,11 @@
 
 | # | Étape                                    | Statut   | Date de fin |
 | - | ----------------------------------------- | -------- | ----------- |
-| 1 | Corbeille et restauration                 | En cours |             |
-| 2 | Alertes du tableau de bord                | À faire | …          |
-| 3 | Préférences de l'utilisateur            | En cours |             |
-| 4 | Gestion de la perte de connexion          | À faire | …          |
-| 5 | Contrôle qualité final                  | À faire | …          |
+| 1 | Corbeille et restauration                 | Terminé | 2026-12-11  |
+| 2 | Alertes du tableau de bord                | Terminé | 2026-12-11  |
+| 3 | Préférences de l'utilisateur            | Terminé | 2026-12-11  |
+| 4 | Gestion de la perte de connexion          | En cours | …          |
+| 5 | Contrôle qualité final                  | En cours | …          |
 | 6 | Jalon final du niveau 3 et démonstration | À faire | …          |
 
 ---
