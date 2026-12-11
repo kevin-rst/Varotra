@@ -6,15 +6,15 @@
 
 ## Identité du binôme
 
-| Champ                                       | Valeur                                                               |
-| ------------------------------------------- | -------------------------------------------------------------------- |
-| Membre 1 (user git)                         | ainamanoa                                                            |
-| ETU 1 (numéro étudiant du membre 1)       | 4079                                                                 |
-| Membre 2 (user git)                         | kevin-rst                                                            |
-| ETU 2 (numéro étudiant du membre 2)       | 4170                                                                 |
-| Contexte choisi (gargote, papeterie, autre) | shopping en ligne                                                    |
-| Nom du projet                               | Varotra                                                              |
-| Adresse du dépôt Git                      | [github.com/kevin-rst/Varotra](https://github.com/kevin-rst/Varotra)  |
+| Champ                                       | Valeur                                                              |
+| ------------------------------------------- | ------------------------------------------------------------------- |
+| Membre 1 (user git)                         | ainamanoa                                                           |
+| ETU 1 (numéro étudiant du membre 1)       | 4079                                                                |
+| Membre 2 (user git)                         | kevin-rst                                                           |
+| ETU 2 (numéro étudiant du membre 2)       | 4170                                                                |
+| Contexte choisi (gargote, papeterie, autre) | shopping en ligne                                                   |
+| Nom du projet                               | Varotra                                                             |
+| Adresse du dépôt Git                      | [github.com/kevin-rst/Varotra](https://github.com/kevin-rst/Varotra) |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
@@ -90,11 +90,11 @@
 
 | Fonction                                                                | Fait | Date       | Réalisé par (ETU 1, ETU 2 ou les deux) |
 | ----------------------------------------------------------------------- | ---- | ---------- | ---------------------------------------- |
-| Table `AuditLog` ajoutée au schéma                                  | [ x] | 2026-12-07 | 1-2                                      |
+| Table `AuditLog` ajoutée au schéma                                  | [x]  | 2026-12-07 | 1-2                                      |
 | Connexions échouées enregistrées                                     | [ ]  | …         | …                                       |
-| Suppressions (logiques et définitives) enregistrées                   | [x ] | 2026-12-08 | 2                                        |
-| Changements de rôle enregistrés                                       | [ x] | 2026-12-08 | 2                                        |
-| Écran `/admin/journal` réservé à l'administrateur                 | [ x] | 2026-12-08 | 2                                        |
+| Suppressions (logiques et définitives) enregistrées                   | [x]  | 2026-12-08 | 2                                        |
+| Changements de rôle enregistrés                                       | [x]  | 2026-12-08 | 2                                        |
+| Écran `/admin/journal` réservé à l'administrateur                 | [x]  | 2026-12-08 | 2                                        |
 | Liste paginée avec filtre par action, utilisateur et date              | [ ]  | …         | …                                       |
 | Aucune donnée sensible écrite dans le journal (mots de passe, jetons) | [ ]  | …         | …                                       |
 
@@ -127,14 +127,14 @@
 
 ## Étape 5 : Tests de sécurité de la partie 1
 
-| Test                                                   | Résultat attendu                         | Résultat constaté         |
-| ------------------------------------------------------ | ----------------------------------------- | --------------------------- |
-| Jeton de réinitialisation expiré                     | Refusé avec un message clair             | …                          |
-| Jeton de réinitialisation déjà utilisé             | Refusé                                   | …                          |
-| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | …                          |
-| Plusieurs demandes rapprochées                        | Limite appliquée                         | …                          |
-| Accès au journal avec un compte non administrateur    | Refus (403)                               | Redirigé vers la page 403  |
-| Changement de statut non autorisé par un utilisateur  | Refus                                     | Redirigé vers la page 403  |
+| Test                                                   | Résultat attendu                         | Résultat constaté        |
+| ------------------------------------------------------ | ----------------------------------------- | -------------------------- |
+| Jeton de réinitialisation expiré                     | Refusé avec un message clair             | …                         |
+| Jeton de réinitialisation déjà utilisé             | Refusé                                   | …                         |
+| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | …                         |
+| Plusieurs demandes rapprochées                        | Limite appliquée                         | …                         |
+| Accès au journal avec un compte non administrateur    | Refus (403)                               | Redirigé vers la page 403 |
+| Changement de statut non autorisé par un utilisateur  | Refus                                     | Redirigé vers la page 403 |
 
 **Autres tests réalisés :** …
 

@@ -82,7 +82,7 @@ CREATE TABLE order_history (
 
 CREATE TABLE audit_log (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL,
+    user_id INTEGER,
     action VARCHAR(255) NOT NULL,
     date_action DATETIME NOT NULL,
     FOREIGN KEY (user_id) REFERENCES user(id)
