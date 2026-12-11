@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1><?= !empty($values['id']) ? 'Modifier le produit' : 'Ajouter un nouveau produit' ?></h1>
+                <h1><?= e(t(!empty($values['id']) ? 'title_products_edit' : 'title_products_add')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Produits / <span><?= !empty($values['id']) ? 'Modifier' : 'Nouveau' ?></span></div>
             </div>
             <a href="<?= BASE_URL ?>/gestionnaire/products" class="btn btn-outline-secondary btn-sm">

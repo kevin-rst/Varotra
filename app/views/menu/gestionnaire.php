@@ -11,47 +11,47 @@ $userName = $_SESSION['user']['nom'] ?? 'Gestionnaire';
         </div>
         <div>
             <div class="brand-name">Varotra</div>
-            <div class="brand-sub">Gestion commerciale</div>
+            <div class="brand-sub"><?= e(t('brand_sub_gestionnaire')) ?></div>
         </div>
     </a>
 
-    <div class="sidebar-section">Navigation</div>
+    <div class="sidebar-section"><?= e(t('nav_section_navigation')) ?></div>
     <nav class="sidebar-nav">
         <a href="<?= BASE_URL ?>/gestionnaire" class="nav-item">
             <i class="bi bi-house"></i>
-            <span>Accueil</span>
+            <span><?= e(t('nav_home')) ?></span>
         </a>
         <a href="<?= BASE_URL ?>/gestionnaire/dashboard" class="nav-item">
             <i class="bi bi-speedometer2"></i>
-            <span>Dashboard</span>
+            <span><?= e(t('nav_dashboard')) ?></span>
         </a>
     </nav>
 
-    <div class="sidebar-section">Commerce</div>
+    <div class="sidebar-section"><?= e(t('nav_section_commerce')) ?></div>
     <nav class="sidebar-nav">
         <a href="<?= BASE_URL ?>/gestionnaire/products" class="nav-item">
             <i class="bi bi-box-seam"></i>
-            <span>Produits</span>
+            <span><?= e(t('nav_products')) ?></span>
         </a>
         <a href="<?= BASE_URL ?>/gestionnaire/clients" class="nav-item">
             <i class="bi bi-people"></i>
-            <span>Clients</span>
+            <span><?= e(t('nav_clients')) ?></span>
         </a>
         <a href="<?= BASE_URL ?>/gestionnaire/commands" class="nav-item">
             <i class="bi bi-receipt"></i>
-            <span>Commandes</span>
+            <span><?= e(t('nav_commands')) ?></span>
         </a>
     </nav>
 
-    <div class="sidebar-section">Compte</div>
+    <div class="sidebar-section"><?= e(t('nav_section_account')) ?></div>
     <nav class="sidebar-nav">
         <a href="<?= BASE_URL ?>/gestionnaire/profile" class="nav-item">
             <i class="bi bi-person-circle"></i>
-            <span>Profil</span>
+            <span><?= e(t('nav_profile')) ?></span>
         </a>
         <a href="<?= BASE_URL ?>/logout" class="nav-item">
             <i class="bi bi-box-arrow-right"></i>
-            <span>Déconnexion</span>
+            <span><?= e(t('nav_logout')) ?></span>
         </a>
     </nav>
 
@@ -60,7 +60,7 @@ $userName = $_SESSION['user']['nom'] ?? 'Gestionnaire';
             <div class="avatar"><?= e(strtoupper(substr((string) $userName, 0, 2))) ?></div>
             <div class="user-info">
                 <div class="name"><?= e($userName) ?></div>
-                <div class="role">Gestionnaire</div>
+                <div class="role"><?= e(t('role_gestionnaire')) ?></div>
             </div>
         </a>
     </div>
@@ -71,15 +71,15 @@ $userName = $_SESSION['user']['nom'] ?? 'Gestionnaire';
     <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Menu">
         <i class="bi bi-list fs-5"></i>
     </button>
-    <div class="topbar-title">Varotra — Gestionnaire</div>
+    <div class="topbar-title"><?= e(t('topbar_gestionnaire')) ?></div>
     <div class="topbar-actions">
         <a href="<?= BASE_URL ?>/gestionnaire/profile" class="btn btn-sm btn-outline-secondary">
             <i class="bi bi-person-circle"></i>
-            <span class="d-none d-sm-inline">Profil</span>
+            <span class="d-none d-sm-inline"><?= e(t('nav_profile')) ?></span>
         </a>
         <a href="<?= BASE_URL ?>/logout" class="btn btn-sm btn-outline-danger">
             <i class="bi bi-box-arrow-right"></i>
-            <span class="d-none d-sm-inline">Déconnexion</span>
+            <span class="d-none d-sm-inline"><?= e(t('nav_logout')) ?></span>
         </a>
     </div>
 </header>

@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Liste des commandes</h1>
+                <h1><?= e(t('title_commands_list')) ?></h1>
                 <div class="page-breadcrumb">Accueil / <span>Commandes</span></div>
             </div>
             <a href="<?= BASE_URL ?>/gestionnaire/commands/showForm" class="btn btn-primary btn-sm">

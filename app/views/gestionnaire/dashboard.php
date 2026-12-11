@@ -16,7 +16,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Dashboard gestionnaire</h1>
+                <h1><?= e(t('title_gestionnaire_dashboard')) ?></h1>
                 <div class="page-breadcrumb">Accueil / <span>Dashboard</span></div>
             </div>
             <a href="<?= BASE_URL ?>/gestionnaire/commands/showForm" class="btn btn-primary btn-sm">

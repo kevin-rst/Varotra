@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Accueil gestionnaire</h1>
+                <h1><?= e(t('title_gestionnaire_home')) ?></h1>
                 <div class="page-breadcrumb">Varotra / <span>Accueil</span></div>
             </div>
         </div>

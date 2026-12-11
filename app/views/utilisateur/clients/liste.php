@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Liste des clients</h1>
+                <h1><?= e(t('title_clients_list')) ?></h1>
                 <div class="page-breadcrumb">Accueil / <span>Clients</span></div>
             </div>
             <a href="<?= BASE_URL ?>/utilisateur/clients/showForm" class="btn btn-primary btn-sm">

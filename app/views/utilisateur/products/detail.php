@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Détails du produit</h1>
+                <h1><?= e(t('title_products_detail')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Produits / <span>Détail</span></div>
             </div>
             <a href="<?= BASE_URL ?>/utilisateur/products/delete/<?= e($product['id']) ?>" class="btn btn-primary btn-sm">

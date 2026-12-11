@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Détails du produit</h1>
+                <h1><?= e(t('title_products_detail')) ?></h1>
                 <div class="page-breadcrumb">Accueil / Produits / <span>Détail</span></div>
             </div>
             <a href="<?= BASE_URL ?>/gestionnaire/products" class="btn btn-outline-secondary btn-sm">

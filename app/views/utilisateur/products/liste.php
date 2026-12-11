@@ -15,7 +15,7 @@
     <main>
         <div class="page-header">
             <div>
-                <h1>Liste des produits</h1>
+                <h1><?= e(t('title_products_list')) ?></h1>
                 <div class="page-breadcrumb">Accueil / <span>Produits</span></div>
             </div>
         </div>

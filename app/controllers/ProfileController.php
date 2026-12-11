@@ -6,6 +6,7 @@ require_once __DIR__ . '/../utils/utils.php';
 
 use flight\Engine;
 use app\models\UserModel;
+use app\models\UserPreferenceModel;
 use app\models\EmailVerificationModel;
 use app\models\NotificationModel;
 use app\services\Validator;
@@ -23,12 +24,17 @@ class ProfileController {
         init_session();
 
         $userModel = new UserModel($this->app->db());
+        $prefModel = new UserPreferenceModel($this->app->db());
 
-        $utilisateur = $userModel->findById($_SESSION['user']['id']); 
+        $userId = (int) $_SESSION['user']['id'];
+        $utilisateur = $userModel->findById($userId); 
+        $preferences = $prefModel->getByUserId($userId);
+        $_SESSION['user']['lang'] = $preferences['language'];
 
         $role = $_SESSION['user']['role'];
         $this->app->render($role . '/profiles/index', [
-            'utilisateur' => $utilisateur
+            'utilisateur' => $utilisateur,
+            'preferences' => $preferences
         ]);
     }
 
@@ -146,5 +152,27 @@ class ProfileController {
             'errors' => $res['errors'],
             'success' => false
         ]);
+    }
+
+    public function savePreferences()
+    {
+        init_session();
+
+        $userId = (int) ($_SESSION['user']['id'] ?? 0);
+        $role = (string) ($_SESSION['user']['role'] ?? 'utilisateur');
+        $rawLang = strtolower(trim((string) ($this->app->request()->data->language ?? '')));
+
+        if (!in_array($rawLang, UserPreferenceModel::SUPPORTED_LANGUAGES, true)) {
+            setFlash('error', 'Langue sélectionnée invalide.');
+            $this->app->redirect('/' . $role . '/profile');
+            return;
+        }
+
+        $prefModel = new UserPreferenceModel($this->app->db());
+        $prefModel->upsertLanguage($userId, $rawLang);
+        $_SESSION['user']['lang'] = $rawLang;
+
+        setFlash('success', 'Préférence de langue enregistrée.');
+        $this->app->redirect('/' . $role . '/profile');
     }
 }
