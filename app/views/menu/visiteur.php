@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../../utils/utils.php';
 $flashSuccess = getFlash('success');
 $flashError = getFlash('error');
+$presence = getPresenceStatus();
 ?>
 <aside class="sidebar" id="appSidebar">
     <a href="<?= BASE_URL ?>/visiteur" class="sidebar-brand">
@@ -56,6 +57,7 @@ $flashError = getFlash('error');
     </button>
     <div class="topbar-title">Varotra — Catalogue</div>
     <div class="topbar-actions">
+        <span class="v-badge <?= e($presence['class']) ?>"><?= e($presence['label']) ?></span>
         <a href="<?= BASE_URL ?>/login" class="btn btn-sm btn-primary">
             <i class="bi bi-box-arrow-in-right"></i>
             <span>Se connecter</span>

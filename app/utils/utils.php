@@ -47,3 +47,12 @@ function buildAppUrl(string $pathWithQuery): string {
     $host = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
     return $scheme . '://' . $host . BASE_URL . $pathWithQuery;
 }
+
+function getPresenceStatus(): array {
+    init_session();
+    $role = $_SESSION['user']['role'] ?? 'visiteur';
+    if ($role === 'visiteur' || empty($_SESSION['user']['id'])) {
+        return ['label' => 'Hors ligne', 'class' => 'v-badge-red'];
+    }
+    return ['label' => 'En ligne', 'class' => 'v-badge-green'];
+}
