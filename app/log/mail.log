@@ -16,3 +16,21 @@ Bonjour,
 Pour vérifier votre adresse e-mail et activer toutes les fonctionnalités de votre compte, ouvrez ce lien (valable 24 heures, usage unique) :
 http://localhost:8001/verify-email?token=424afe91270ba34676782d27cef2235cbb3fbb9b34183927f080aad08a083ec0
 ------------------------------------------------------------
+[2026-12-11 08:36:23 UTC] TO: user@gmail.com | SUBJECT: Réinitialisation de votre mot de passe - Varotra
+Bonjour,
+
+Pour réinitialiser votre mot de passe, ouvrez ce lien (valable 30 minutes, usage unique) :
+http://localhost:8000/resetMdp?token=d10815347a1bffa8951c00c339f7fa7730c11faa13d1568bf58c0736efa0837c
+------------------------------------------------------------
+[2026-12-11 08:37:31 UTC] TO: user2@gmail.com | SUBJECT: Vérification de votre adresse e-mail - Varotra
+Bonjour,
+
+Pour vérifier votre adresse e-mail et activer toutes les fonctionnalités de votre compte, ouvrez ce lien (valable 24 heures, usage unique) :
+http://localhost:8000/verify-email?token=a759c9ee197862a3aa14cd04ffe7e6ca80e31cd9853888733f32e548d5bb24e4
+------------------------------------------------------------
+[2026-12-11 08:37:44 UTC] TO: user2@gmail.com | SUBJECT: Vérification de votre adresse e-mail - Varotra
+Bonjour,
+
+Pour vérifier votre adresse e-mail et activer toutes les fonctionnalités de votre compte, ouvrez ce lien (valable 24 heures, usage unique) :
+http://localhost:8000/verify-email?token=7f389d0b90613fc0e0b1172fff5972067444e8a3bb1d9c25259e83990daafdd7
+------------------------------------------------------------

@@ -129,7 +129,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/validate/@id', [OrderCollectionController::class, 'validateOrder']);
 		});
 
-	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire'])]);
+	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire', 'admin'])]);
 
 	$router->group('/utilisateur', function(Router $router) use ($app) {
 		$router->get('', function () use ($app) {
@@ -172,7 +172,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/validate/@id', [OrderCollectionController::class, 'validateOrder']);
 		});
 
-	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
+	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur', 'admin'])]);
 
 	$router->group('/visiteur', function(Router $router) use ($app) {
 		$router->get('', [VisiteurController::class, 'index']);
