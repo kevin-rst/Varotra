@@ -35,21 +35,34 @@ require_once(__DIR__ . '/../../utils/utils.php');
             </div>
         <?php endif; ?>
 
-        <form action="<?= BASE_URL ?>/resetMdp" method="post">
-            <div class="mb-4">
-                <label for="password" class="form-label">Nouveau mot de passe</label>
-                <div class="input-icon-wrap">
-                    <i class="bi bi-lock"></i>
-                    <input type="password" id="password" name="password" class="form-control <?= cls_invalid($errors, 'password') ?>" value="<?= e($values['password'] ?? '') ?>" placeholder="Votre nouveau mot de passe">
-                    <div class="invalid-feedback" id="password-error"><?= e($errors['password'] ?? '') ?></div>
-                </div>
+        <?php if (!empty($tokenError)): ?>
+            <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+                <i class="bi bi-exclamation-triangle-fill"></i>
+                <span><?= e($tokenError) ?></span>
             </div>
+            <div class="d-grid mt-3">
+                <a href="<?= BASE_URL ?>/reset" class="btn btn-outline-primary">
+                    Demander un nouveau lien
+                </a>
+            </div>
+        <?php else: ?>
+            <form action="<?= BASE_URL ?>/resetMdp" method="post">
+                <input type="hidden" name="token" value="<?= e($token ?? '') ?>">
+                <div class="mb-4">
+                    <label for="password" class="form-label">Nouveau mot de passe</label>
+                    <div class="input-icon-wrap">
+                        <i class="bi bi-lock"></i>
+                        <input type="password" id="password" name="password" class="form-control <?= cls_invalid($errors, 'password') ?>" value="<?= e($values['password'] ?? '') ?>" placeholder="Votre nouveau mot de passe">
+                        <div class="invalid-feedback" id="password-error"><?= e($errors['password'] ?? '') ?></div>
+                    </div>
+                </div>
 
-            <button type="submit" class="btn btn-primary w-100 py-2">
-                <i class="bi bi-check-lg"></i>
-                Réinitialiser le mot de passe
-            </button>
-        </form>
+                <button type="submit" class="btn btn-primary w-100 py-2">
+                    <i class="bi bi-check-lg"></i>
+                    Réinitialiser le mot de passe
+                </button>
+            </form>
+        <?php endif; ?>
 
         <div class="auth-footer">
             <a href="<?= BASE_URL ?>/login"><i class="bi bi-arrow-left me-1"></i>Retour à la connexion</a>

@@ -21,3 +21,21 @@ function getFlash($key) {
 
     return null;
 }
+
+function logSimulatedMail(string $to, string $subject, string $body): void {
+    $logDir = __DIR__ . '/../log';
+    if (!is_dir($logDir)) {
+        mkdir($logDir, 0775, true);
+    }
+
+    $entry = sprintf(
+        "[%s] TO: %s | SUBJECT: %s\n%s\n%s\n",
+        gmdate('Y-m-d H:i:s') . ' UTC',
+        $to,
+        $subject,
+        $body,
+        str_repeat('-', 60)
+    );
+
+    file_put_contents($logDir . '/mail.log', $entry, FILE_APPEND | LOCK_EX);
+}

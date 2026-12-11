@@ -106,6 +106,16 @@ CREATE TABLE suppression_client (
     FOREIGN KEY (customer_id) REFERENCES customer(id)
 );
 
+CREATE TABLE password_reset (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    token_hash VARCHAR(64) NOT NULL UNIQUE,
+    expires_at DATETIME NOT NULL,
+    used_at DATETIME DEFAULT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES user(id)
+);
+
 CREATE VIEW v_product AS
 SELECT 
     p.id, p.nom, p.description, p.prix_unitaire, p.actif, c.id AS category_id, c.libelle AS category, p.stock, p.deleted_at
