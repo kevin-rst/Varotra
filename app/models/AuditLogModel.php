@@ -13,8 +13,13 @@ class AuditLogModel
         $this->db = $db;
     }
 
-    public function findLogs(string $keyword = '', ?int $lineFrom = null, ?int $lineTo = null): array
-    {
+    public function findLogs(
+        string $keyword = '',
+        ?string $dateFrom = null,
+        ?string $dateTo = null,
+        int $limit = 10,
+        int $offset = 0
+    ): array {
         $conditions = [];
         $params = [];
 
@@ -26,6 +31,26 @@ class AuditLogModel
             $params['keyword'] = '%' . $keyword . '%';
         }
 
+        if ($dateFrom !== null && $dateFrom !== '') {
+            $conditions[] = 'datetime(al.date_action) >= datetime(:date_from)';
+            $params['date_from'] = $dateFrom;
+        }
+
+        if ($dateTo !== null && $dateTo !== '') {
+            $conditions[] = 'datetime(al.date_action) <= datetime(:date_to)';
+            $params['date_to'] = $dateTo;
+        }
+
+        $where = $conditions ? ' WHERE ' . implode(' AND ', $conditions) : '';
+
+        $countSql = "SELECT COUNT(*)
+                     FROM audit_log al
+                     LEFT JOIN user u ON u.id = al.user_id
+                     LEFT JOIN role r ON r.id = u.role_id{$where}";
+        $countStmt = $this->db->prepare($countSql);
+        $countStmt->execute($params);
+        $totalMatching = (int) $countStmt->fetchColumn();
+
         $sql = "SELECT
                     al.id,
                     al.date_action,
@@ -35,30 +60,21 @@ class AuditLogModel
                     u.email AS user_email,
                     r.libelle AS user_role
                 FROM audit_log al
-                JOIN user u ON u.id = al.user_id
-                JOIN role r ON r.id = u.role_id";
-
-        if ($conditions) {
-            $sql .= ' WHERE ' . implode(' AND ', $conditions);
-        }
-
-        $sql .= ' ORDER BY al.date_action DESC, al.id DESC';
+                LEFT JOIN user u ON u.id = al.user_id
+                LEFT JOIN role r ON r.id = u.role_id{$where}
+                ORDER BY al.date_action DESC, al.id DESC
+                LIMIT :limit OFFSET :offset";
 
         $stmt = $this->db->prepare($sql);
-        $stmt->execute($params);
-        $logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-        $totalMatching = count($logs);
-
-        if ($lineFrom !== null || $lineTo !== null) {
-            $fromIndex = max(0, ($lineFrom ?? 1) - 1);
-            $toIndex = $lineTo === null ? $totalMatching : min($lineTo, $totalMatching);
-            $length = max(0, $toIndex - $fromIndex);
-            $logs = array_slice($logs, $fromIndex, $length);
+        foreach ($params as $key => $value) {
+            $stmt->bindValue(':' . $key, $value);
         }
+        $stmt->bindValue(':limit', $limit, PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, PDO::PARAM_INT);
+        $stmt->execute();
 
         return [
-            'logs' => $logs,
+            'logs' => $stmt->fetchAll(PDO::FETCH_ASSOC),
             'totalMatching' => $totalMatching,
         ];
     }
@@ -68,5 +84,21 @@ class AuditLogModel
         $sql = 'SELECT COUNT(*) FROM audit_log';
 
         return (int) $this->db->query($sql)->fetchColumn();
+    }
+
+    public function logFailedLogin(?int $userId, string $email): void
+    {
+        $email = trim($email);
+        $email = preg_replace('/[\r\n\x00]/', '', $email) ?? '';
+        $email = mb_substr($email, 0, 254);
+
+        $action = $email !== ''
+            ? "Échec de connexion pour l'adresse : {$email}"
+            : 'Échec de connexion avec des identifiants incomplets';
+
+        $stmt = $this->db->prepare(
+            'INSERT INTO audit_log (user_id, action, date_action) VALUES (?, ?, datetime(\'now\'))'
+        );
+        $stmt->execute([$userId, $action]);
     }
 }

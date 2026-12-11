@@ -5,6 +5,7 @@ use flight\Engine;
 use app\services\Validator;
 use app\models\UserModel;
 use app\models\RoleModel;
+use app\models\AuditLogModel;
 require_once __DIR__ . '/../utils/utils.php';
 
 class LoginController {
@@ -29,6 +30,7 @@ class LoginController {
         $pdo = $this->app->db();
         $model = new UserModel($pdo);
         $rolemodel = new RoleModel($pdo);
+        $auditLogModel = new AuditLogModel($pdo);
 
         $req = $this->app->request();
 
@@ -64,6 +66,11 @@ class LoginController {
             $this->app->redirect($url);
             return;
         }
+
+        $attemptedUser = $model->getUserByEmail((string) $input['email']);
+        $attemptedUserId = $attemptedUser ? (int) $attemptedUser['id'] : null;
+
+        (new AuditLogModel($pdo))->logFailedLogin($attemptedUserId, (string) $input['email']);
 
         $this->app->render('auth/login', [
             'values' => ['email' => $input['email']],
