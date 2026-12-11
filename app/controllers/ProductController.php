@@ -173,4 +173,15 @@ class ProductController {
 
         $this->app->redirect($role . '/products');
     }
+
+    public function supprimer($id)
+    {
+        $model = new ProductModel($this->app->db());
+        $model->deleteProduct($id);
+
+        init_session();
+        $role = $_SESSION['user']['role'];
+
+        $this->app->redirect('/' . $role . '/products');
+    }
 }

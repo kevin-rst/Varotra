@@ -92,6 +92,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('', [CustomerController::class, 'list']);
 			$router->get('/deactivate/@id', [CustomerController::class, 'basculer']);
 			$router->get('/activate/@id', [CustomerController::class, 'basculer']);
+			$router->get('/delete/@id', [CustomerController::class, 'supprimer']);
 		});
 
 		$router->group('/profile', function(Router $router) {
@@ -110,6 +111,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('', [ProductController::class, 'list']);
 			$router->get('/deactivate/@id', [ProductController::class, 'basculer']);
 			$router->get('/activate/@id', [ProductController::class, 'basculer']);
+			$router->get('/delete/@id', [ProductController::class, 'supprimer']);
 		});
     
 		$router->group('/commands', function(Router $router) {
@@ -137,6 +139,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('', [CustomerController::class, 'list']);
 			$router->get('/deactivate/@id', [CustomerController::class, 'basculer']);
 			$router->get('/activate/@id', [CustomerController::class, 'basculer']);
+			$router->get('/delete/@id', [CustomerController::class, 'supprimer']);
 		});
 
 		$router->group('/profile', function(Router $router) {
@@ -152,6 +155,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('', [ProductController::class, 'list']);
 			$router->get('/deactivate/@id', [ProductController::class, 'basculer']);
 			$router->get('/activate/@id', [ProductController::class, 'basculer']);
+			$router->get('/delete/@id', [ProductController::class, 'supprimer']);
 		});
 
 		$router->group('/commands', function(Router $router) {

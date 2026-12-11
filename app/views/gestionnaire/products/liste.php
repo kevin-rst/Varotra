@@ -73,7 +73,8 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($products as $product): ?>
+                        <?php foreach ($products as $product): 
+                            if ($product['deleted_at'] == null): ?>
                             <tr>
                                 <td><a href="<?= BASE_URL ?>/gestionnaire/products/<?= $product['id'] ?>" class="fw-semibold text-decoration-none">#<?= htmlspecialchars($product['id']) ?></a></td>
                                 <td class="fw-semibold"><?= htmlspecialchars($product['nom']) ?></td>
@@ -92,6 +93,9 @@
                                         <a class="action-btn" href="<?= BASE_URL ?>/gestionnaire/products/showForm/<?= $product['id'] ?>" title="Modifier">
                                             <i class="bi bi-pencil"></i>
                                         </a>
+                                        <a class="action-btn" href="<?= BASE_URL ?>/gestionnaire/products/delete/<?= $product['id'] ?>" title="Supprimer">
+                                            <i class="bi bi-trash"></i>
+                                        </a>
                                         <?php if ($product['actif']): ?>
                                             <a class="action-btn del" href="<?= BASE_URL ?>/gestionnaire/products/deactivate/<?= $product['id'] ?>" title="Désactiver">
                                                 <i class="bi bi-slash-circle"></i>
@@ -104,7 +108,7 @@
                                     </div>
                                 </td>
                             </tr>
-                        <?php endforeach; ?>
+                        <?php endif; endforeach; ?>
                         <?php if (empty($products)): ?>
                             <tr><td colspan="6" class="text-center text-muted py-4">Aucun produit trouvé.</td></tr>
                         <?php endif; ?>

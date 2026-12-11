@@ -207,4 +207,13 @@ class ProductModel {
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function deleteProduct($id)
+    {
+        $date = date('Y-m-d');
+        $query = "UPDATE product SET deleted_at = ? WHERE id = ?";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$date, (int)$id]);
+    }
 }

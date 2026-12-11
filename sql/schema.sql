@@ -23,7 +23,8 @@ CREATE TABLE customer (
     email VARCHAR(50) NOT NULL UNIQUE,
     telephone VARCHAR(15) NOT NULL UNIQUE,
     adresse VARCHAR(100) NOT NULL,
-    actif BOOLEAN NOT NULL DEFAULT 1 CHECK (actif IN (0, 1))
+    actif BOOLEAN NOT NULL DEFAULT 1 CHECK (actif IN (0, 1)),
+    deleted_at DATE
 );
 
 CREATE TABLE category (
@@ -39,6 +40,7 @@ CREATE TABLE product (
     category_id INTEGER NOT NULL,
     stock INTEGER NOT NULL DEFAULT 0,
     actif BOOLEAN NOT NULL DEFAULT 1 CHECK (actif IN (0, 1)),
+    deleted_at DATE,
     FOREIGN KEY (category_id) REFERENCES category(id)
 );
 
@@ -106,7 +108,7 @@ CREATE TABLE suppression_client (
 
 CREATE VIEW v_product AS
 SELECT 
-    p.id, p.nom, p.description, p.prix_unitaire, p.actif, c.id AS category_id, c.libelle AS category, p.stock
+    p.id, p.nom, p.description, p.prix_unitaire, p.actif, c.id AS category_id, c.libelle AS category, p.stock, p.deleted_at
 FROM product p
 JOIN category c ON p.category_id = c.id;
 
@@ -114,3 +116,6 @@ CREATE VIEW v_order AS
 SELECT o.id, o.customer_id, o.date_commande, o.montant_total, c.nom AS customer_name, c.email AS customer_email
 FROM order_collection o
 JOIN customer c ON o.customer_id = c.id;
+
+ALTER TABLE product ADD COLUMN deleted_at DATE;
+ALTER TABLE customer ADD COLUMN deleted_at DATE;

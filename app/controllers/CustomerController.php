@@ -168,4 +168,15 @@ class CustomerController {
             'success' => false
         ]);
     }
+
+    public function supprimer($id)
+    {
+        $model = new CustomerModel($this->app->db());
+        $model->deleteCustomer($id);
+
+        init_session();
+        $role = $_SESSION['user']['role'];
+
+        $this->app->redirect('/' . $role . '/clients');
+    }
 }
