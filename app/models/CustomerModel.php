@@ -200,4 +200,29 @@ class CustomerModel {
         $stmt = $this->db->prepare($query);
         $stmt->execute([$date, (int)$id]);
     }
+
+    public function logSuppression(int $userId, int $customerId): bool
+    {
+        $query = "INSERT INTO suppression_client (user_id, customer_id, date_action) VALUES (?, ?, CURRENT_TIMESTAMP)";
+        $stmt = $this->db->prepare($query);
+        return $stmt->execute([$userId, $customerId]);
+    }
+
+    public function getDeletedCustomers(): array
+    {
+        $query = "
+            SELECT c.*
+            FROM customer c
+            WHERE c.deleted_at IS NOT NULL
+            ORDER BY c.deleted_at DESC, c.id DESC
+        ";
+        return $this->db->query($query)->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function restoreCustomer(int $id): bool
+    {
+        $query = "UPDATE customer SET deleted_at = NULL WHERE id = ?";
+        $stmt = $this->db->prepare($query);
+        return $stmt->execute([$id]);
+    }
 }

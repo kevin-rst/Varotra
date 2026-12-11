@@ -41,6 +41,23 @@ $userName = $_SESSION['user']['nom'] ?? 'Gestionnaire';
             <i class="bi bi-receipt"></i>
             <span><?= e(t('nav_commands')) ?></span>
         </a>
+        <a href="#corbeilleSubmenu" class="nav-item d-flex align-items-center justify-content-between" data-bs-toggle="collapse" role="button" aria-expanded="false" aria-controls="corbeilleSubmenu">
+            <span class="d-flex align-items-center gap-2">
+                <i class="bi bi-trash3"></i>
+                <span>Corbeille</span>
+            </span>
+            <i class="bi bi-chevron-down small"></i>
+        </a>
+        <div class="collapse" id="corbeilleSubmenu">
+            <a href="<?= BASE_URL ?>/gestionnaire/corbeille/clients" class="nav-item ps-4">
+                <i class="bi bi-people"></i>
+                <span>Clients</span>
+            </a>
+            <a href="<?= BASE_URL ?>/gestionnaire/corbeille/products" class="nav-item ps-4">
+                <i class="bi bi-box-seam"></i>
+                <span>Produits</span>
+            </a>
+        </div>
     </nav>
 
     <div class="sidebar-section"><?= e(t('nav_section_account')) ?></div>

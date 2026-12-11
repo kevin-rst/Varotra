@@ -4,6 +4,7 @@ namespace app\controllers;
 use flight\Engine;
 use app\models\CustomerModel;
 use app\models\OrderCollectionModel;
+use app\models\AuditLogModel;
 use app\services\CustomerValidator;
 require_once __DIR__ . '/../utils/utils.php';
 
@@ -171,12 +172,51 @@ class CustomerController {
 
     public function supprimer($id)
     {
-        $model = new CustomerModel($this->app->db());
+        init_session();
+        $pdo = $this->app->db();
+        $model = new CustomerModel($pdo);
+        $customer = $model->findById((int) $id);
         $model->deleteCustomer($id);
 
-        init_session();
+        $userId = isset($_SESSION['user']['id']) ? (int) $_SESSION['user']['id'] : null;
+        if ($userId !== null) {
+            $model->logSuppression($userId, (int) $id);
+        }
+
+        $auditLogModel = new AuditLogModel($pdo);
+        $label = $customer ? " ({$customer['nom']})" : '';
+        $auditLogModel->logAction($userId, "Suppression logique du client #{$id}{$label}");
+
+        setFlash('success', 'Client déplacé dans la corbeille.');
         $role = $_SESSION['user']['role'];
 
         $this->app->redirect('/' . $role . '/clients');
+    }
+
+    public function trash()
+    {
+        $model = new CustomerModel($this->app->db());
+        $customers = $model->getDeletedCustomers();
+
+        $this->app->render('gestionnaire/clients/corbeille', [
+            'customers' => $customers,
+        ]);
+    }
+
+    public function restore($id)
+    {
+        init_session();
+        $pdo = $this->app->db();
+        $model = new CustomerModel($pdo);
+        $customer = $model->findById((int) $id);
+        $model->restoreCustomer((int) $id);
+
+        $userId = isset($_SESSION['user']['id']) ? (int) $_SESSION['user']['id'] : null;
+        $auditLogModel = new AuditLogModel($pdo);
+        $label = $customer ? " ({$customer['nom']})" : '';
+        $auditLogModel->logAction($userId, "Restauration du client #{$id}{$label}");
+
+        setFlash('success', 'Client restauré avec succès.');
+        $this->app->redirect('/gestionnaire/corbeille/clients');
     }
 }
