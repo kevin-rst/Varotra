@@ -52,7 +52,26 @@
                 </div>
                 <div class="detail-item">
                     <div class="detail-item-label">Email</div>
-                    <div class="detail-item-value"><?= htmlspecialchars($utilisateur['email']) ?></div>
+                    <div class="detail-item-value">
+                        <?= htmlspecialchars($utilisateur['email']) ?>
+                        <?php if (!empty($utilisateur['email_verified_at'])): ?>
+                            <span class="v-badge v-badge-green ms-2">Vérifiée</span>
+                        <?php else: ?>
+                            <span class="v-badge v-badge-red ms-2">Non vérifiée</span>
+                        <?php endif; ?>
+                        <?php if (!empty($utilisateur['pending_email'])): ?>
+                            <div class="small text-muted mt-1">
+                                Nouvelle adresse en attente de confirmation : <strong><?= htmlspecialchars($utilisateur['pending_email']) ?></strong>
+                            </div>
+                        <?php endif; ?>
+                        <?php if (empty($utilisateur['email_verified_at']) || !empty($utilisateur['pending_email'])): ?>
+                            <form action="<?= BASE_URL ?>/email/resend" method="post" class="mt-2">
+                                <button type="submit" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-envelope-arrow-up"></i> Renvoyer le lien de vérification
+                                </button>
+                            </form>
+                        <?php endif; ?>
+                    </div>
                 </div>
                 <div class="detail-item">
                     <div class="detail-item-label">Statut du compte</div>

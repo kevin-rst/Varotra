@@ -37,7 +37,7 @@
 | # | Étape                                             | Statut   | Date de fin |
 | - | -------------------------------------------------- | -------- | ----------- |
 | 1 | Mot de passe oublié                               | À faire | …          |
-| 2 | Vérification de l'adresse e-mail                  | À faire | …          |
+| 2 | Vérification de l'adresse e-mail                  | Terminé | 2026-12-11 |
 | 3 | Journal des actions sensibles                      | À faire | …          |
 | 4 | Historique des changements de statut des commandes | Terminé | 2026-12-11  |
 | 5 | Tests de sécurité de la partie 1                 | À faire | …          |
@@ -73,16 +73,16 @@
 
 | Fonction                                                               | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 | ---------------------------------------------------------------------- | ---- | ---- | ---------------------------------------- |
-| Champ de suivi de la vérification (par exemple `email_verified_at`) | [ ]  | …   | …                                       |
-| Lien de vérification envoyé à l'inscription                         | [ ]  | …   | …                                       |
-| Renvoi possible du lien                                                | [ ]  | …   | …                                       |
-| Accès limité tant que l'adresse n'est pas vérifiée                 | [ ]  | …   | …                                       |
-| Changement d'adresse : nouvelle adresse vérifiée avant remplacement  | [ ]  | …   | …                                       |
-| Ancienne adresse conservée jusqu'à la confirmation                   | [ ]  | …   | …                                       |
+| Champ de suivi de la vérification (par exemple `email_verified_at`) | [x]  | 2026-12-11 | 1 et 2                                   |
+| Lien de vérification envoyé à l'inscription                         | [x]  | 2026-12-11 | 1 et 2                                   |
+| Renvoi possible du lien                                                | [x]  | 2026-12-11 | 1 et 2                                   |
+| Accès limité tant que l'adresse n'est pas vérifiée                 | [x]  | 2026-12-11 | 1 et 2                                   |
+| Changement d'adresse : nouvelle adresse vérifiée avant remplacement  | [x]  | 2026-12-11 | 1 et 2                                   |
+| Ancienne adresse conservée jusqu'à la confirmation                   | [x]  | 2026-12-11 | 1 et 2                                   |
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
 
-…
+Tant que `email_verified_at` est nul, l'utilisateur peut accéder à l'espace visiteur (`/visiteur`), à la page de vérification (`/email/verify-notice`, `/email/resend`, `/verify-email`), à son profil (`/*/profile`) pour corriger son adresse ou renvoyer le lien, et à la déconnexion (`/logout`). Toutes les autres routes protégées (clients, produits, commandes, tableaux de bord, administration) sont bloquées par `AuthMiddleware` avec redirection vers `/email/verify-notice`, afin d'empêcher toute opération commerciale par un compte dont l'adresse e-mail n'est pas confirmée tout en permettant à l'utilisateur de finaliser sa vérification.
 
 ---
 
@@ -171,7 +171,7 @@ Une ligne par séance de travail.
 
 | Date | Durée | Réalisé | Reste à faire | Blocages |
 | ---- | ------ | --------- | -------------- | -------- |
-| …   | …     | …        | …             | …       |
+| 2026-12-11 | 1h00 | Étape 2 (vérification d'adresse e-mail) : ajout de `email_verified_at` et `pending_email` sur `user`, table `email_verification`, `EmailVerificationModel`, `EmailVerificationController`, envoi simulé à l'inscription, renvoi du lien (limité à 3 / 15 min), restriction d'accès via `AuthMiddleware`, et changement d'adresse avec conservation de l'ancienne jusqu'à confirmation | Finaliser les filtres/logs de l'étape 3, tests de sécurité de l'étape 5 et jalon de l'étape 6 | Aucun |
 
 ---
 

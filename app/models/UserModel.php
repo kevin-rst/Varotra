@@ -213,4 +213,34 @@ class UserModel {
         $stmt = $this->db->prepare($query);
         return $stmt->execute([$newPasswordHash, (int)$id]);
     }
+
+    public function isEmailVerified(int $id): bool
+    {
+        $stmt = $this->db->prepare("SELECT email_verified_at FROM user WHERE id = ? LIMIT 1");
+        $stmt->execute([$id]);
+        $val = $stmt->fetchColumn();
+        return $val !== false && $val !== null && $val !== '';
+    }
+
+    public function markEmailVerified(int $id): bool
+    {
+        $stmt = $this->db->prepare("UPDATE user SET email_verified_at = CURRENT_TIMESTAMP WHERE id = ?");
+        return $stmt->execute([$id]);
+    }
+
+    public function setPendingEmail(int $id, string $nom, string $pendingEmail): bool
+    {
+        $stmt = $this->db->prepare("UPDATE user SET nom = ?, pending_email = ? WHERE id = ?");
+        return $stmt->execute([$nom, $pendingEmail, $id]);
+    }
+
+    public function confirmPendingEmail(int $id, string $newEmail): bool
+    {
+        $stmt = $this->db->prepare("
+            UPDATE user
+            SET email = ?, pending_email = NULL, email_verified_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+        ");
+        return $stmt->execute([$newEmail, $id]);
+    }
 }

@@ -11,6 +11,8 @@ CREATE TABLE user (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nom VARCHAR(20) NOT NULL,
     email VARCHAR(50) NOT NULL UNIQUE,
+    pending_email VARCHAR(50) DEFAULT NULL,
+    email_verified_at DATETIME DEFAULT NULL,
     mot_de_passe VARCHAR(255) NOT NULL,
     role_id INTEGER NOT NULL,
     actif BOOLEAN NOT NULL DEFAULT 1 CHECK (actif IN (0, 1)),
@@ -109,6 +111,17 @@ CREATE TABLE suppression_client (
 CREATE TABLE password_reset (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER NOT NULL,
+    token_hash VARCHAR(64) NOT NULL UNIQUE,
+    expires_at DATETIME NOT NULL,
+    used_at DATETIME DEFAULT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES user(id)
+);
+
+CREATE TABLE email_verification (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    email VARCHAR(50) NOT NULL,
     token_hash VARCHAR(64) NOT NULL UNIQUE,
     expires_at DATETIME NOT NULL,
     used_at DATETIME DEFAULT NULL,

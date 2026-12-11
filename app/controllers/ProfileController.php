@@ -6,6 +6,7 @@ require_once __DIR__ . '/../utils/utils.php';
 
 use flight\Engine;
 use app\models\UserModel;
+use app\models\EmailVerificationModel;
 use app\models\NotificationModel;
 use app\services\Validator;
 
@@ -91,10 +92,20 @@ class ProfileController {
         $role = $_SESSION['user']['role'];
 
         if ($res['ok']) {
-            $userModel->updateProfile($res['values']);
+            $userId = (int) $res['values']['id'];
+            $currentUser = $userModel->findById($userId);
 
-            setFlash('success', 'Profil modifié avec succès.');
-            $this->app->redirect($role . '/profile');
+            if ($currentUser && $res['values']['email'] !== $currentUser['email']) {
+                $userModel->setPendingEmail($userId, (string) $res['values']['nom'], (string) $res['values']['email']);
+                $verificationModel = new EmailVerificationModel($this->app->db());
+                EmailVerificationController::sendVerificationLink($verificationModel, $userId, (string) $res['values']['email'], true);
+                setFlash('success', 'Nom mis à jour. Un lien de confirmation a été envoyé à votre nouvelle adresse ; votre ancienne adresse reste conservée jusqu’à confirmation.');
+            } else {
+                $userModel->updateProfile($res['values']);
+                setFlash('success', 'Profil modifié avec succès.');
+            }
+
+            $this->app->redirect('/' . $role . '/profile');
             return;
         }
 

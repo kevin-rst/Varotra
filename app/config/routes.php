@@ -14,6 +14,7 @@ use app\controllers\OrderCollectionController;
 use app\controllers\DashboardController;
 use app\controllers\AuditLogController;
 use app\controllers\AdminUserController;
+use app\controllers\EmailVerificationController;
 use app\middlewares\SecurityHeadersMiddleware;
 use app\middlewares\AuthMiddleware;
 use app\middlewares\RoleMiddleware;
@@ -43,6 +44,10 @@ $router->group('', function(Router $router) use ($app) {
 
 	$router->post('/resetMdp', [ LoginController::class, 'resetMdp' ]);
 	$router->get('/resetMdp', [ LoginController::class, 'showMdpForm' ]);
+
+	$router->get('/verify-email', [ EmailVerificationController::class, 'verify' ]);
+	$router->get('/email/verify-notice', [ EmailVerificationController::class, 'showNotice' ]);
+	$router->post('/email/resend', [ EmailVerificationController::class, 'resend' ]);
 
 	$router->get('/logout', [ LoginController::class, 'logout' ]);
 

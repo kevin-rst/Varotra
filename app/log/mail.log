@@ -10,3 +10,9 @@ Bonjour,
 Pour réinitialiser votre mot de passe, ouvrez ce lien (valable 30 minutes, usage unique) :
 http://localhost:8000/resetMdp?token=db3dffcbfaf93cd4a66222837733a95249ddb20269f497fe2e0e05bdef6b104d
 ------------------------------------------------------------
+[2026-12-11 08:21:53 UTC] TO: test1@gmail.com | SUBJECT: Vérification de votre adresse e-mail - Varotra
+Bonjour,
+
+Pour vérifier votre adresse e-mail et activer toutes les fonctionnalités de votre compte, ouvrez ce lien (valable 24 heures, usage unique) :
+http://localhost:8001/verify-email?token=424afe91270ba34676782d27cef2235cbb3fbb9b34183927f080aad08a083ec0
+------------------------------------------------------------

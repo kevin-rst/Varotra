@@ -39,3 +39,9 @@ function logSimulatedMail(string $to, string $subject, string $body): void {
 
     file_put_contents($logDir . '/mail.log', $entry, FILE_APPEND | LOCK_EX);
 }
+
+function buildAppUrl(string $pathWithQuery): string {
+    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost:8000';
+    return $scheme . '://' . $host . BASE_URL . $pathWithQuery;
+}

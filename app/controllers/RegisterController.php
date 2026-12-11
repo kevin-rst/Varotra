@@ -9,6 +9,7 @@ use app\services\Validator;
 use app\models\UserModel;
 use app\services\UserService;
 use app\models\RoleModel;
+use app\models\EmailVerificationModel;
 
 class RegisterController
 {
@@ -57,8 +58,11 @@ class RegisterController
             $_SESSION['user']['id'] = $user['id'];
             $_SESSION['user']['role'] = 'utilisateur';
 
-            setFlash('success', 'Inscription réussie.');
-            $this->app->redirect('/utilisateur');
+            $verificationModel = new EmailVerificationModel($pdo);
+            EmailVerificationController::sendVerificationLink($verificationModel, (int) $user['id'], (string) $user['email'], false);
+
+            setFlash('success', 'Inscription réussie. Un lien de vérification a été envoyé à votre adresse e-mail.');
+            $this->app->redirect('/email/verify-notice');
             return;
         }
 
