@@ -118,6 +118,8 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/showForm/@id', [OrderCollectionController::class, 'showForm']);
       		$router->get('/@id', [OrderCollectionController::class, 'show']);
 			$router->get('', [OrderCollectionController::class, 'list']);
+			$router->get('/cancel/@id', [OrderCollectionController::class, 'cancelOrder']);
+			$router->get('/validate/@id', [OrderCollectionController::class, 'validateOrder']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['gestionnaire'])]);
@@ -158,6 +160,7 @@ $router->group('', function(Router $router) use ($app) {
 			$router->get('/showForm/@id', [OrderCollectionController::class, 'showForm']);
      		$router->get('/@id', [OrderCollectionController::class, 'show']);
 			$router->get('', [OrderCollectionController::class, 'list']);
+			$router->get('/validate/@id', [OrderCollectionController::class, 'validateOrder']);
 		});
 
 	}, [AuthMiddleware::class, new RoleMiddleware($app, ['utilisateur'])]);
