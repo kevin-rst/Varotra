@@ -56,6 +56,16 @@ class CommandeModel
 
             $orderId = (int) $pdo->lastInsertId();
 
+            $insertHistory = $pdo->prepare(
+                "INSERT INTO order_history (order_id, status_id, date_status, user_id) VALUES (?, ?, ?, ?)"
+            );
+            $insertHistory->execute([
+                $orderId,
+                (int) $data['status_id'],
+                $data['date_commande'],
+                (int) $data['user_id'],
+            ]);
+
             $insertLine = $pdo->prepare(
                 "INSERT INTO order_line (order_id, product_id, quantite, prix_unitaire) VALUES (?, ?, ?, ?)"
             );
@@ -143,6 +153,16 @@ class CommandeModel
                 $pdo->rollBack();
                 return false;
             }
+
+            $insertHistory = $pdo->prepare(
+                "INSERT INTO order_history (order_id, status_id, date_status, user_id) VALUES (?, ?, ?, ?)"
+            );
+            $insertHistory->execute([
+                $id,
+                (int) $data['status_id'],
+                $data['date_commande'],
+                (int) $data['user_id'],
+            ]);
 
             $insertLine = $pdo->prepare(
                 "INSERT INTO order_line (order_id, product_id, quantite, prix_unitaire) VALUES (?, ?, ?, ?)"
