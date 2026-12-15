@@ -21,10 +21,10 @@ class CommandeControllerV1
     public static function lire($id)
     {
         $commande = CommandeModel::trouver($id);
-        $commande['status'] = CommandeModel::findMostRecentStatusById($id)['status'] ?? null;
-        $commande = CommandePresenterV1::presenter($commande); 
-
+        
         if ($commande) {
+            $commande['status'] = CommandeModel::findMostRecentStatusById($id)['status'] ?? null;
+            $commande = CommandePresenterV1::presenter($commande); 
             Reponse::ok($commande);
         } else {
             Reponse::erreur('Commande '.$id.' non trouvée', 404);
