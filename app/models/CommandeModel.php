@@ -25,7 +25,10 @@ class CommandeModel
                   JOIN customer c ON c.id = oc.customer_id
                   WHERE oc.id = ?";
         
-        return $pdo->prepare($query)->execute([(int)$id]) ? $pdo->fetch() : null;
+        $stmt = $pdo->prepare($query);
+        $stmt->execute([(int)$id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
     }
 
     public static function creer(array $data): int

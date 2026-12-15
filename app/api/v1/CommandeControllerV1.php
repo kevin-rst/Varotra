@@ -3,13 +3,14 @@
 namespace app\api\v1;
 use app\models\CommandeModel;
 use Flight;
+use app\api\Reponse;
 
 class CommandeControllerV1
 {
     public static function lister()
     {
         $liste = CommandeModel::lister();
-        Flight::json($liste);
+        Reponse::ok($liste);
     }
 
     public static function lire($id)
@@ -17,11 +18,9 @@ class CommandeControllerV1
         $commande = CommandeModel::trouver($id);
 
         if ($commande) {
-            Flight::json($commande);
+            Reponse::ok($commande);
         } else {
-            Flight::json([
-                'erreur' => 'Commande'.$id.'non trouvée'
-            ], 404); 
+            Reponse::erreur('Commande '.$id.' non trouvée', 404);
         }
     }
 }
