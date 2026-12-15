@@ -1,4 +1,8 @@
 <?php
+
+namespace app\models;
+use Flight;
+
 class CommandeModel
 {
     public static function lister(): array
@@ -18,13 +22,108 @@ class CommandeModel
         // TODO : INSERT, retourne l'id créé
     }
 
+    public function findLinesByOrderId($orderId)
+    {
+        $query = "SELECT ol.id, ol.product_id, ol.quantite, ol.prix_unitaire,
+                         p.nom AS product_nom,
+                         (ol.quantite * ol.prix_unitaire) AS sous_total
+                  FROM order_line ol
+                  JOIN product p ON p.id = ol.product_id
+                  WHERE ol.order_id = ?
+                  ORDER BY ol.id ASC";
+
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([(int)$orderId]);
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
     public static function modifier(int $id, array $data): bool
     {
         // TODO : UPDATE, retourne false si aucune ligne modifiée
+        $pdo = Flight::db();
+        $pdo->beginTransaction();
+
+        try {
+            $existingLines = $this->findLinesByOrderId($id);
+
+            $restoreStock = $pdo->prepare("UPDATE product SET stock = stock + ? WHERE id = ?");
+            foreach ($existingLines as $line) {
+                $restoreStock->execute([
+                    (int) $line['quantite'],
+                    (int) $line['product_id'],
+                ]);
+            }
+
+            $deleteLines = $pdo->prepare("DELETE FROM order_line WHERE order_id = ?");
+            $deleteLines->execute([$id]);
+
+            $updateOrder = $pdo->prepare(
+                "UPDATE order_collection SET customer_id = ?, date_commande = ?, date_livraison_prevue = ?, montant_total = ? WHERE id = ?"
+            );
+            $updateOrder->execute([
+                (int) $data['customer_id'],
+                $data['date_commande'],
+                $data['date_livraison_prevue'] ?? null,
+                (float) $data['montant_total'],
+                $id,
+            ]);
+
+            if ($updateOrder->rowCount() === 0) {
+                $pdo->rollBack();
+                return false;
+            }
+
+            $insertLine = $pdo->prepare(
+                "INSERT INTO order_line (order_id, product_id, quantite, prix_unitaire) VALUES (?, ?, ?, ?)"
+            );
+            $decreaseStock = $pdo->prepare("UPDATE product SET stock = stock - ? WHERE id = ?");
+
+            foreach ($data['lines'] as $line) {
+                $insertLine->execute([
+                    $id,
+                    (int) $line['product_id'],
+                    (int) $line['quantite'],
+                    (float) $line['prix_unitaire'],
+                ]);
+
+                $decreaseStock->execute([
+                    (int) $line['quantite'],
+                    (int) $line['product_id'],
+                ]);
+            }
+
+            $pdo->commit();
+            return true;
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
     }
 
     public static function supprimer(int $id): bool
     {
         // TODO : DELETE
+        $pdo = Flight::db();
+        $pdo->beginTransaction();
+
+        try {
+            $existingLines = $this->findLinesByOrderId($id);
+
+            $deleteLines = $pdo->prepare("DELETE FROM order_line WHERE order_id = ?");
+            $deleteLines->execute([$id]);
+
+            $deleteOrder = $pdo->prepare("DELETE FROM order_collection WHERE id = ?");
+            $deleteOrder->execute([$id]);
+
+            $pdo->commit();
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            throw $e;
+        }
     }
 }
