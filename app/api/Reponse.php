@@ -17,6 +17,12 @@ class Reponse
 
     public static function erreurValidation(array $erreurs, int $code = 400): void
     {
-        Flight::json(['erreurs' => $erreurs], $code);
+        $messages = [];
+        foreach ($erreurs as $champ => $message) {
+            $label = str_replace('_', ' ', (string) $champ);
+            $messages[] = $label . ' : ' . lcfirst((string) $message);
+        }
+
+        Flight::json(['erreur' => implode('; ', $messages)], $code);
     }
 }
