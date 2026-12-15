@@ -8,9 +8,18 @@ class CommandeModel
                    ->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public static function trouver(int $id): ?array
+    public static function trouver($id)
     {
         // TODO : requête préparée, retourne null si absent
+
+        $pdo = Flight::db();
+        $query = "SELECT oc.*, c.nom AS customer_nom, c.email AS customer_email,
+                         c.telephone AS customer_telephone, c.adresse AS customer_adresse
+                  FROM order_collection oc
+                  JOIN customer c ON c.id = oc.customer_id
+                  WHERE oc.id = ?";
+        
+        return $pdo->prepare($query)->execute([(int)$id]) ? $pdo->fetch() : null;
     }
 
     public static function creer(array $data): int
