@@ -16,6 +16,13 @@ Flight::group('/api/v1', function () {
     Flight::route('POST /commandes',     [CommandeControllerV1::class, 'creer']);
 });
 
+Flight::group('/api/v2', function () {
+    Flight::route('GET /commandes',      [CommandeControllerV1::class, 'lister']);
+    Flight::route('GET /commandes/@id',  [CommandeControllerV1::class, 'lire']);
+    Flight::route('PUT /commandes/@id',  [CommandeControllerV1::class, 'modifier']);
+    Flight::route('POST /commandes',     [CommandeControllerV1::class, 'creer']);
+});
+
 Flight::map('notFound', function () {
     if (str_starts_with(Flight::request()->url, '/api')) {
         Reponse::erreur('Route introuvable', 404);
