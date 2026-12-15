@@ -2,7 +2,6 @@
 
 namespace app\models;
 use Flight;
-
 require_once __DIR__ . '/../utils/utils.php';
 
 class CommandeModel
