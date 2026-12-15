@@ -23,4 +23,27 @@ class CommandeControllerV1
             Reponse::erreur('Commande '.$id.' non trouvée', 404);
         }
     }
+
+    public static function creer()
+    {
+        $data = json_decode(Flight::request()->getBody(), true);
+
+        if (!is_array($data)) {
+            Reponse::erreur('Données JSON invalides', 400);
+            return;
+        }
+
+        try {
+            $id = CommandeModel::creer($data);
+
+            if ($id) {
+                $commande = CommandeModel::trouver($id);
+                Flight::response()->header('Location', "/api/v1/commandes/$id");
+                Reponse::ok($commande, 201);
+            }
+            
+        } catch (\Exception $e) {
+            Reponse::erreur('Erreur lors de la création de la commande: ' . $e->getMessage(), 500);
+        }
+    }
 }
