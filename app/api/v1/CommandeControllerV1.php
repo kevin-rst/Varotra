@@ -40,7 +40,7 @@ class CommandeControllerV1
 
         $erreurs = CommandeModel::valider($data);
         if (!empty($erreurs)) {
-            Reponse::erreur($erreurs, 400);
+            Reponse::erreurValidation($erreurs);
             return;
         }
 
@@ -79,6 +79,13 @@ class CommandeControllerV1
         }
 
         try {
+
+            $erreurs = CommandeModel::valider($data);
+            if (!empty($erreurs)) {
+                Reponse::erreurValidation($erreurs);
+                return;
+            }
+
             $id = CommandeModel::creer($data);
 
             if ($id) {
