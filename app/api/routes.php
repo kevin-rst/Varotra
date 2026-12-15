@@ -2,15 +2,8 @@
 
 require_once __DIR__ . '/../utils/utils.php';
 
-use flight\Engine;
-use flight\net\Router;
 use Fight;
-use app\controllers\api\v1\CommandeControllerV1;
-
-/** 
- * @var Router $router
- * @var Engine $app
- */
+use app\api\v1\CommandeControllerV1;
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware
 
