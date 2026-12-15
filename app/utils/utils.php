@@ -56,3 +56,9 @@ function getPresenceStatus(): array {
     }
     return ['label' => 'En ligne', 'class' => 'v-badge-green'];
 }
+
+function estDateValide(string $date): bool {
+    $dt = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
+
+    return $dt !== false && $dt->format('Y-m-d') === $date;
+}
