@@ -1,7 +1,6 @@
 <?php
 
 namespace app\api\v2;
-
 use app\models\CommandeModel;
 use Flight;
 use app\api\Reponse;
@@ -69,7 +68,13 @@ class CommandeControllerV2
 
         $erreurs = CommandeModel::valider($data);
         if (!empty($erreurs)) {
-            Reponse::erreurValidation($erreurs);
+            Flight::json([
+                'erreur' => [
+                    'code' => "VALIDATION",
+                    'message' => "Erreur de validation",
+                    'champs' => $erreurs
+                ]
+            ]);
             return;
         }
 
@@ -95,7 +100,13 @@ class CommandeControllerV2
 
             $erreurs = CommandeModel::valider($data);
             if (!empty($erreurs)) {
-                Reponse::erreurValidation($erreurs);
+                Flight::json([
+                    'erreur' => [
+                        'code' => "VALIDATION",
+                        'message' => "Erreur de validation",
+                        'champs' => $erreurs
+                    ]
+                ]);
                 return;
             }
 
