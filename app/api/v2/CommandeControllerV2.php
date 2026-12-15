@@ -1,21 +1,29 @@
 <?php
 
-namespace app\api\v1;
+namespace app\api\v2;
+
 use app\models\CommandeModel;
 use Flight;
 use app\api\Reponse;
+use app\api\v2\CommandePresenterV2;
 
-class CommandeControllerV1
+class CommandeControllerV2
 {
     public static function lister()
     {
         $liste = CommandeModel::lister();
+        foreach ($liste as &$commande) {
+            $commande['status'] = CommandeModel::findMostRecentStatusById($commande['id'])['status'] ?? null;
+            $commande = CommandePresenterV2::presenter($commande);
+        }
         Reponse::ok($liste);
     }
 
     public static function lire($id)
     {
         $commande = CommandeModel::trouver($id);
+        $commande['status'] = CommandeModel::findMostRecentStatusById($id)['status'] ?? null;
+        $commande = CommandePresenterV2::presenter($commande); 
 
         if ($commande) {
             Reponse::ok($commande);

@@ -4,18 +4,25 @@ namespace app\api\v1;
 use app\models\CommandeModel;
 use Flight;
 use app\api\Reponse;
+use app\api\v1\CommandePresenterV1;
 
 class CommandeControllerV1
 {
     public static function lister()
     {
         $liste = CommandeModel::lister();
+        foreach ($liste as &$commande) {
+            $commande['status'] = CommandeModel::findMostRecentStatusById($commande['id'])['status'] ?? null;
+            $commande = CommandePresenterV1::presenter($commande);
+        }
         Reponse::ok($liste);
     }
 
     public static function lire($id)
     {
         $commande = CommandeModel::trouver($id);
+        $commande['status'] = CommandeModel::findMostRecentStatusById($id)['status'] ?? null;
+        $commande = CommandePresenterV1::presenter($commande); 
 
         if ($commande) {
             Reponse::ok($commande);
