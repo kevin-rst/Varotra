@@ -48,7 +48,7 @@ class CommandeModel
 
             $insertOrder->execute([
                 (int) $data['customer_id'],
-                (int) $_SESSION['user_id'],
+                (int) $data['user_id'],
                 $data['date_commande'],
                 $data['date_livraison_prevue'] ?? null,
                 (float) $data['montant_total'],
@@ -75,17 +75,17 @@ class CommandeModel
                 ]);
             }
 
-            $this->logAction(
-                (int) $_SESSION['user_id'],
-                "Ajout commande #{$orderId} - client #" . (int) $data['customer_id'] . " - total " . (float) $data['montant_total']
-            );
+            // self::logAction(
+            //     (int) $_SESSION['user_id'],
+            //     "Ajout commande #{$orderId} - client #" . (int) $data['customer_id'] . " - total " . (float) $data['montant_total']
+            // );
 
-            $this->db->commit();
+            $pdo->commit();
 
             return $orderId;
         } catch (\Throwable $e) {
-            if ($this->db->inTransaction()) {
-                $this->db->rollBack();
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
             }
             throw $e;
         }
@@ -209,7 +209,7 @@ class CommandeModel
         }
     }
 
-    private function logAction(int $userId, string $action): void
+    private static function logAction(int $userId, string $action): void
     {
         $query = "INSERT INTO audit_log (user_id, action, date_action) VALUES (?, ?, datetime('now'))";
         $stmt = $this->db->prepare($query);
