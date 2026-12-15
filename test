@@ -1,26 +1,39 @@
-# Modification
-curl -i -X PUT http://localhost:8000/api/v1/commandes/6 \
+curl -i -X POST http://localhost:8000/api/v1/commandes \
   -H "Content-Type: application/json" \
-  -d '{"customer_id":2,"montant_total": 18000, "lines":[],"date_commande":"2026-12-15","date_livraison_prevue":"2026-12-20"}'
+  -d '{"customer_id":1,"user_id":3, "status_id":1, "montant_total": 15000, "lines":[],"date_commande":"2026-12-15","date_livraison_prevue":"2026-12-20"}'  
+
+HTTP/1.1 201 Created
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 09:22:18 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Set-Cookie: tracy-session=dfdfe267fc; expires=Wed, 15 Dec 2027 15:22:18 GMT; Max-Age=31557600; path=/; HttpOnly
+Set-Cookie: PHPSESSID=p4oak7a16st0kl4bb26v0cld55; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: /api/v1/commandes/9
+Content-Type: application/json
+
+{"id":9,"customer_id":1,"date_commande":"2026-12-15","montant_total":15000,"user_id":3,"date_livraison_prevue":"2026-12-20","customer_nom":"Jean Dupont","customer_email":"jeanDupont@gmail.com","customer_telephone":"0330000000","customer_adresse":"Ambohimalaza Miray"}
+
+
+# Modification
+curl -i -X PUT http://localhost:8000/api/v1/commandes/9 \
+  -H "Content-Type: application/json" \
+  -d '{"customer_id":2,"user_id":3,"status_id":2, "montant_total": 18000, "lines":[], "date_commande":"2026-12-15","date_livraison_prevue":"2026-12-20"}'
 
 HTTP/1.1 200 OK
 Host: localhost:8000
-Date: Tue, 15 Dec 2026 08:38:44 GMT
+Date: Tue, 15 Dec 2026 09:23:09 GMT
 Connection: close
 X-Powered-By: PHP/8.3.6
-Set-Cookie: tracy-session=f683a5a19c; expires=Wed, 15 Dec 2027 14:38:44 GMT; Max-Age=31557600; path=/; HttpOnly
+Set-Cookie: tracy-session=37e68e162c; expires=Wed, 15 Dec 2027 15:23:09 GMT; Max-Age=31557600; path=/; HttpOnly
 Content-Type: application/json
 
-{"id":6,"customer_id":2,"date_commande":"2026-12-15","montant_total":18000,"user_id":3,"date_livraison_prevue":"2026-12-20","customer_nom":"Alice Martin","customer_email":"alice.martin@gmail.com","customer_telephone":"0330000001","customer_adresse":"Analakely"}
+{"id":9,"customer_id":2,"date_commande":"2026-12-15","montant_total":18000,"user_id":3,"date_livraison_prevue":"2026-12-20","customer_nom":"Alice Martin","customer_email":"alice.martin@gmail.com","customer_telephone":"0330000001","customer_adresse":"Analakely"}
 
 
 # Suppression
-curl -i -X DELETE http://localhost:8000/api/v1/commandes/8
+curl -i -X DELETE http://localhost:8000/api/v1/commandes/9
 
-HTTP/1.1 204 No Content
-Host: localhost:8000
-Date: Tue, 15 Dec 2026 08:41:30 GMT
-Connection: close
-X-Powered-By: PHP/8.3.6
-Set-Cookie: tracy-session=9bfd3d9c61; expires=Wed, 15 Dec 2027 14:41:30 GMT; Max-Age=31557600; path=/; HttpOnly
-Content-Type: application/json
