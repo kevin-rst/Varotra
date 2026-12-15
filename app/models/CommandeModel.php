@@ -2,6 +2,7 @@
 
 namespace app\models;
 use Flight;
+use PDO;
 require_once __DIR__ . '/../utils/utils.php';
 
 class CommandeModel
@@ -9,7 +10,7 @@ class CommandeModel
     public static function lister(): array
     {
         $pdo = Flight::db();
-        return $pdo->query('SELECT * FROM commandes ORDER BY id')
+        return $pdo->query('SELECT * FROM order_collection ORDER BY id')
                    ->fetchAll(PDO::FETCH_ASSOC);
     }
 
