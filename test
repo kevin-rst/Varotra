@@ -1,0 +1,31 @@
+# Création
+curl -i -X POST http://localhost:8000/api/v1/commandes \
+  -H "Content-Type: application/json" \
+  -d '{"client":"Rakoto","montant":15000,"statut":"en_attente","date_cmd":"2026-12-15"}'
+
+# Modification
+curl -i -X PUT http://localhost:8000/api/v1/commandes/6 \
+  -H "Content-Type: application/json" \
+  -d '{"customer_id":2,"montant_total": 18000, "lines":[],"date_commande":"2026-12-15","date_livraison_prevue":"2026-12-20"}'
+
+HTTP/1.1 200 OK
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 08:38:44 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Set-Cookie: tracy-session=f683a5a19c; expires=Wed, 15 Dec 2027 14:38:44 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json
+
+{"id":6,"customer_id":2,"date_commande":"2026-12-15","montant_total":18000,"user_id":3,"date_livraison_prevue":"2026-12-20","customer_nom":"Alice Martin","customer_email":"alice.martin@gmail.com","customer_telephone":"0330000001","customer_adresse":"Analakely"}
+
+
+# Suppression
+curl -i -X DELETE http://localhost:8000/api/v1/commandes/8
+
+HTTP/1.1 204 No Content
+Host: localhost:8000
+Date: Tue, 15 Dec 2026 08:41:30 GMT
+Connection: close
+X-Powered-By: PHP/8.3.6
+Set-Cookie: tracy-session=9bfd3d9c61; expires=Wed, 15 Dec 2027 14:41:30 GMT; Max-Age=31557600; path=/; HttpOnly
+Content-Type: application/json

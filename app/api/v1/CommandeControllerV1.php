@@ -23,4 +23,43 @@ class CommandeControllerV1
             Reponse::erreur('Commande '.$id.' non trouvée', 404);
         }
     }
+
+    public static function modifier($id)
+    {
+        $data = json_decode(Flight::request()->getBody(), true);
+        if (!is_array($data)) {
+            Reponse::erreur('Corps JSON invalide', 400);
+            return;
+        }
+
+        $commande = CommandeModel::trouver($id);
+        if (!$commande) {
+            Reponse::erreur('Commande '.$id.' non trouvée', 404);
+            return;
+        }
+
+        $result = CommandeModel::modifier((int)$id, $data);
+        if ($result) {
+            $commande = CommandeModel::trouver($id);
+            Reponse::ok($commande);
+        } else {
+            Reponse::erreur('Erreur lors de la modification de la commande '.$id, 500);
+        }
+    }
+
+    public function supprimer($id)
+    {
+        $commande = CommandeModel::trouver($id);
+        if (!$commande) {
+            Reponse::erreur('Commande '.$id.' non trouvée', 404);
+            return;
+        }
+
+        $result = CommandeModel::supprimer((int)$id);
+        if ($result) {
+            Reponse::ok(['message' => 'Commande '.$id.' supprimée avec succès'], 204);
+        } else {
+            Reponse::erreur('Erreur lors de la suppression de la commande '.$id, 500);
+        }
+    }
 }
