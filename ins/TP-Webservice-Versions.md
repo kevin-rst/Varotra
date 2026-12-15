@@ -348,6 +348,9 @@ public static function valider(array $data): array
 ```bash
 curl -i -X POST http://localhost:8000/api/v1/commandes \
   -H "Content-Type: application/json" -d '{"client":"","montant":-5}'
+
+curl -i -X POST http://localhost:8001/api/v1/commandes \
+  -H "Content-Type: application/json" -d '{"customer_id":"","montant_total":-5}'
 ```
 
 Réponse attendue : `400` et un message d'erreur JSON.

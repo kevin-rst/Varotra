@@ -38,6 +38,12 @@ class CommandeControllerV1
             return;
         }
 
+        $erreurs = CommandeModel::valider($data);
+        if (!empty($erreurs)) {
+            Reponse::erreur($erreurs, 400);
+            return;
+        }
+
         $result = CommandeModel::modifier((int)$id, $data);
         if ($result) {
             $commande = CommandeModel::trouver($id);

@@ -198,4 +198,24 @@ class CommandeModel
 
         return true;
     }
+
+    public static function valider(array $data): array
+    {
+        $erreurs = [];
+
+        $customerModel = new CustomerModel(Flight::db());
+        $customer = $customerModel->findById($data['customer_id'] ?? null);
+
+        if (empty($data['customer_id'])) $erreurs['customer_id'] = 'Le client est requis.';
+        if (!$customer) $erreurs['customer_id'] = 'Client introuvable.';
+        if (!isset($data['montant_total']) || $data['montant_total'] < 0) $erreurs['montant_total'] = 'Entier positif attendu';
+        
+        $statusModel = new OrderStatusModel(Flight::db());
+        $status = $statusModel->findById($data['status_id'] ?? null);
+
+        if (!$status) $erreurs['status_id'] = 'Statut invalide.';
+        if (!estDateValide($data['date_commande'] ?? '')) $erreurs['date_commande'] = 'Le format de la date est invalide, (YYYY-MM-DD attendu).';
+
+        return $erreurs;
+    }
 }
