@@ -1,18 +1,3 @@
-HTTP/1.1 201 Created
-Host: localhost:8001
-Date: Tue, 15 Dec 2026 08:36:10 GMT
-Connection: close
-X-Powered-By: PHP/8.3.6
-Set-Cookie: tracy-session=de47c8b21d; expires=Wed, 15 Dec 2027 14:36:10 GMT; Max-Age=31557600; path=/; HttpOnly
-Set-Cookie: PHPSESSID=gios54ctj1rhvqaf0tajqjdqed; path=/
-Expires: Thu, 19 Nov 1981 08:52:00 GMT
-Cache-Control: no-store, no-cache, must-revalidate
-Pragma: no-cache
-Location: /api/v1/commandes/8
-Content-Type: application/json
-
-{"id":8,"customer_id":1,"date_commande":"2026-12-15","montant_total":15000,"user_id":1,"date_livraison_prevue":"2026-12-16","customer_nom":"Jean Dupont","customer_email":"jeanDupont@gmail.com","customer_telephone":"0330000000","customer_adresse":"Ambohimal
-
 # Suivi — TP Webservices REST avec versions
 
 **Binôme** : ETU004079 - ETU004170
@@ -80,7 +65,7 @@ Content-Type: application/json
 
 {"erreur":"Commande 99999 non trouv\u00e9e"}
 
-Commande: curl -i http://localhost:8001/api/v1/inconnu         
+Commande: curl -i http://localhost:8001/api/v1/inconnu       
 
 Réponse:
 HTTP/1.1 404 Not Found
