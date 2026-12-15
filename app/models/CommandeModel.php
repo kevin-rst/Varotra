@@ -91,8 +91,9 @@ class CommandeModel
         }
     }
 
-    public function findLinesByOrderId($orderId)
+    public static function findLinesByOrderId($orderId)
     {
+        $pdo = Flight::db();
         $query = "SELECT ol.id, ol.product_id, ol.quantite, ol.prix_unitaire,
                          p.nom AS product_nom,
                          (ol.quantite * ol.prix_unitaire) AS sous_total
@@ -101,7 +102,7 @@ class CommandeModel
                   WHERE ol.order_id = ?
                   ORDER BY ol.id ASC";
 
-        $stmt = $this->db->prepare($query);
+        $stmt = $pdo->prepare($query);
         $stmt->execute([(int)$orderId]);
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -114,7 +115,7 @@ class CommandeModel
         $pdo->beginTransaction();
 
         try {
-            $existingLines = $this->findLinesByOrderId($id);
+            $existingLines = self::findLinesByOrderId($id);
 
             $restoreStock = $pdo->prepare("UPDATE product SET stock = stock + ? WHERE id = ?");
             foreach ($existingLines as $line) {
@@ -162,14 +163,6 @@ class CommandeModel
                 ]);
             }
 
-            init_session();
-            $userId = $_SESSION['user']['id'] ?? null;
-
-            $this->logAction(
-                $userId,
-                "Modification commande #{$id} - client #" . (int) $data['customer_id'] . " - total " . (float) $data['montant_total']
-            );
-
             $pdo->commit();
             return true;
         } catch (\Throwable $e) {
@@ -187,18 +180,13 @@ class CommandeModel
         $pdo->beginTransaction();
 
         try {
-            $existingLines = $this->findLinesByOrderId($id);
+            $existingLines = self::findLinesByOrderId($id);
 
             $deleteLines = $pdo->prepare("DELETE FROM order_line WHERE order_id = ?");
             $deleteLines->execute([$id]);
 
             $deleteOrder = $pdo->prepare("DELETE FROM order_collection WHERE id = ?");
             $deleteOrder->execute([$id]);
-
-            $this->logAction(
-                $_SESSION['user']['id'] ?? null,
-                "Suppression commande #{$id}"
-            );
 
             $pdo->commit();
         } catch (\Throwable $e) {
@@ -207,12 +195,7 @@ class CommandeModel
             }
             throw $e;
         }
-    }
 
-    private static function logAction(int $userId, string $action): void
-    {
-        $query = "INSERT INTO audit_log (user_id, action, date_action) VALUES (?, ?, datetime('now'))";
-        $stmt = $this->db->prepare($query);
-        $stmt->execute([$userId, $action]);
+        return true;
     }
 }
