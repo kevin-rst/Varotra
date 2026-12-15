@@ -4,6 +4,8 @@ require_once __DIR__ . '/../utils/utils.php';
 
 use flight\Engine;
 use flight\net\Router;
+use Fight;
+use app\controllers\api\v1\CommandeControllerV1;
 
 /** 
  * @var Router $router
@@ -11,6 +13,8 @@ use flight\net\Router;
  */
 
 // This wraps all routes in the group with the SecurityHeadersMiddleware
-$router->group('', function(Router $router) use ($app) {
 
+Flight::group('/api/v1', function () {
+    Flight::route('GET /commandes',      [CommandeControllerV1::class, 'lister']);
+    Flight::route('GET /commandes/@id',  [CommandeControllerV1::class, 'lire']);
 });
