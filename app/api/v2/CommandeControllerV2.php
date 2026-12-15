@@ -1,11 +1,11 @@
 <?php
 
-namespace app\api\v1;
+namespace app\api\v2;
 use app\models\CommandeModel;
 use Flight;
 use app\api\Reponse;
 
-class CommandeControllerV1
+class CommandeControllerV2
 {
     public static function lister()
     {
@@ -40,7 +40,13 @@ class CommandeControllerV1
 
         $erreurs = CommandeModel::valider($data);
         if (!empty($erreurs)) {
-            Reponse::erreurValidation($erreurs);
+            Flight::json([
+                'erreur' => [
+                    'code' => "VALIDATION",
+                    'message' => "Erreur de validation",
+                    'champs' => $erreurs
+                ]
+            ]);
             return;
         }
 
@@ -66,7 +72,13 @@ class CommandeControllerV1
 
             $erreurs = CommandeModel::valider($data);
             if (!empty($erreurs)) {
-                Reponse::erreurValidation($erreurs);
+                Flight::json([
+                    'erreur' => [
+                        'code' => "VALIDATION",
+                        'message' => "Erreur de validation",
+                        'champs' => $erreurs
+                    ]
+                ]);
                 return;
             }
 

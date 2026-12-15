@@ -1,4 +1,4 @@
-curl -i -X POST http://localhost:8000/api/v1/commandes \
+curl -i -X POST http://localhost:8001/api/v2/commandes \
   -H "Content-Type: application/json" \
   -d '{"customer_id":"","user_id":3, "status_id":1, "montant_total": -5, "lines":[],"date_commande":"2026-12-15","date_livraison_prevue":"2026-12-20"}'  
 
