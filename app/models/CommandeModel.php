@@ -3,6 +3,8 @@
 namespace app\models;
 use Flight;
 
+require_once __DIR__ . '/../utils/utils.php';
+
 class CommandeModel
 {
     public static function lister(): array
@@ -93,6 +95,14 @@ class CommandeModel
                 ]);
             }
 
+            init_session();
+            $userId = $_SESSION['user']['id'] ?? null;
+
+            $this->logAction(
+                $userId,
+                "Modification commande #{$id} - client #" . (int) $data['customer_id'] . " - total " . (float) $data['montant_total']
+            );
+
             $pdo->commit();
             return true;
         } catch (\Throwable $e) {
@@ -118,6 +128,11 @@ class CommandeModel
             $deleteOrder = $pdo->prepare("DELETE FROM order_collection WHERE id = ?");
             $deleteOrder->execute([$id]);
 
+            $this->logAction(
+                $_SESSION['user']['id'] ?? null,
+                "Suppression commande #{$id}"
+            );
+
             $pdo->commit();
         } catch (\Throwable $e) {
             if ($pdo->inTransaction()) {
@@ -125,5 +140,12 @@ class CommandeModel
             }
             throw $e;
         }
+    }
+
+    private function logAction(int $userId, string $action): void
+    {
+        $query = "INSERT INTO audit_log (user_id, action, date_action) VALUES (?, ?, datetime('now'))";
+        $stmt = $this->db->prepare($query);
+        $stmt->execute([$userId, $action]);
     }
 }
