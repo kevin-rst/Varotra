@@ -5,7 +5,7 @@ use Flight;
 
 class DeprecationMiddleware
 {
-    public function before(): void
+    public function before()
     {
         $r = Flight::response();
         $r->header('Deprecation', 'true');
