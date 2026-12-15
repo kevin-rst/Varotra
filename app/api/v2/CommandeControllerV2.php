@@ -42,11 +42,13 @@ class CommandeControllerV2
     public static function lire($id)
     {
         $commande = CommandeModel::trouver($id);
-        $commande['status'] = CommandeModel::findMostRecentStatusById($id)['status'] ?? null;
-        $commande = CommandePresenterV2::presenter($commande); 
-
+        
         if ($commande) {
-            Reponse::ok($commande);
+            $commande['status'] = CommandeModel::findMostRecentStatusById($id)['status'] ?? null;
+            $commande = CommandePresenterV2::presenter($commande); 
+            Reponse::ok([
+                'data' => $commande
+            ]);
         } else {
             Reponse::erreur('Commande '.$id.' non trouvée', 404);
         }
@@ -74,7 +76,7 @@ class CommandeControllerV2
                     'message' => "Erreur de validation",
                     'champs' => $erreurs
                 ]
-            ]);
+            ], 400);
             return;
         }
 
@@ -106,7 +108,7 @@ class CommandeControllerV2
                         'message' => "Erreur de validation",
                         'champs' => $erreurs
                     ]
-                ]);
+                ], 400);
                 return;
             }
 
