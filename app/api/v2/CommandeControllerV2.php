@@ -11,12 +11,33 @@ class CommandeControllerV2
 {
     public static function lister()
     {
-        $liste = CommandeModel::lister();
+        $query = Flight::request()->query;
+        $statut = isset($query->statut) && is_scalar($query->statut) && $query->statut !== ''
+            ? (string) $query->statut
+            : null;
+        $page = isset($query->page) && filter_var($query->page, FILTER_VALIDATE_INT) !== false
+            ? max(1, (int) $query->page)
+            : 1;
+        $limite = isset($query->limite) && filter_var($query->limite, FILTER_VALIDATE_INT) !== false
+            ? max(1, (int) $query->limite)
+            : 10;
+        $decalage = ($page - 1) * $limite;
+
+        $liste = CommandeModel::lister($statut, $limite, $decalage);
         foreach ($liste as &$commande) {
             $commande['status'] = CommandeModel::findMostRecentStatusById($commande['id'])['status'] ?? null;
             $commande = CommandePresenterV2::presenter($commande);
         }
-        Reponse::ok($liste);
+        unset($commande);
+
+        Reponse::ok([
+            'data' => $liste,
+            'meta' => [
+                'page' => $page,
+                'limite' => $limite,
+                'total' => CommandeModel::compter($statut),
+            ],
+        ]);
     }
 
     public static function lire($id)

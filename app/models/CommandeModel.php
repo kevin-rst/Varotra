@@ -22,11 +22,74 @@ class CommandeModel
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public static function lister(): array
+    public static function lister(?string $statut = null, ?int $limite = null, int $decalage = 0): array
     {
         $pdo = Flight::db();
-        return $pdo->query('SELECT * FROM order_collection ORDER BY id')
-                   ->fetchAll(PDO::FETCH_ASSOC);
+        $sql = 'SELECT * FROM order_collection';
+        if ($statut !== null) {
+            $sql .= ' WHERE EXISTS (
+                SELECT 1
+                FROM order_history oh
+                JOIN order_status os ON os.id = oh.status_id
+                WHERE oh.order_id = order_collection.id
+                  AND oh.id = (
+                      SELECT oh2.id
+                      FROM order_history oh2
+                      WHERE oh2.order_id = order_collection.id
+                      ORDER BY oh2.date_status DESC, oh2.id DESC
+                      LIMIT 1
+                  )
+                  AND os.libelle = :statut
+            )';
+        }
+        $sql .= ' ORDER BY id';
+
+        if ($limite !== null) {
+            $sql .= ' LIMIT :limite OFFSET :decalage';
+        }
+
+        $stmt = $pdo->prepare($sql);
+        if ($statut !== null) {
+            $stmt->bindValue(':statut', $statut, PDO::PARAM_STR);
+        }
+        if ($limite !== null) {
+            $stmt->bindValue(':limite', max(1, $limite), PDO::PARAM_INT);
+            $stmt->bindValue(':decalage', max(0, $decalage), PDO::PARAM_INT);
+        }
+        $stmt->execute();
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public static function compter(?string $statut = null): int
+    {
+        $pdo = Flight::db();
+        $sql = 'SELECT COUNT(*) FROM order_collection';
+
+        if ($statut !== null) {
+            $sql .= ' WHERE EXISTS (
+                SELECT 1
+                FROM order_history oh
+                JOIN order_status os ON os.id = oh.status_id
+                WHERE oh.order_id = order_collection.id
+                  AND oh.id = (
+                      SELECT oh2.id
+                      FROM order_history oh2
+                      WHERE oh2.order_id = order_collection.id
+                      ORDER BY oh2.date_status DESC, oh2.id DESC
+                      LIMIT 1
+                  )
+                  AND os.libelle = :statut
+            )';
+        }
+
+        $stmt = $pdo->prepare($sql);
+        if ($statut !== null) {
+            $stmt->bindValue(':statut', $statut, PDO::PARAM_STR);
+        }
+        $stmt->execute();
+
+        return (int) $stmt->fetchColumn();
     }
 
     public static function trouver($id)
@@ -34,11 +97,7 @@ class CommandeModel
         // TODO : requête préparée, retourne null si absent
 
         $pdo = Flight::db();
-        $query = "SELECT oc.*, c.nom AS customer_nom, c.email AS customer_email,
-                         c.telephone AS customer_telephone, c.adresse AS customer_adresse
-                  FROM order_collection oc
-                  JOIN customer c ON c.id = oc.customer_id
-                  WHERE oc.id = ?";
+        $query = "SELECT * FROM order_collection WHERE id = ?";
         
         $stmt = $pdo->prepare($query);
         $stmt->execute([(int)$id]);
