@@ -149,6 +149,3 @@ CREATE VIEW v_order AS
 SELECT o.id, o.customer_id, o.date_commande, o.date_livraison_prevue, o.montant_total, c.nom AS customer_name, c.email AS customer_email
 FROM order_collection o
 JOIN customer c ON o.customer_id = c.id;
-
-ALTER TABLE product ADD COLUMN deleted_at DATE;
-ALTER TABLE customer ADD COLUMN deleted_at DATE;
