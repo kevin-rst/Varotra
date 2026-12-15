@@ -21,3 +21,5 @@ curl -i -X PUT http://localhost:8000/api/v1/commandes/9 \
 # Suppression
 curl -i -X DELETE http://localhost:8000/api/v1/commandes/9
 
+
+curl -i http://localhost:8001/api/v1/commandes/999
